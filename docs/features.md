@@ -64,6 +64,12 @@ removes a song for good, along with its link, views and likes.
 
 The song bar (Play song, name, Save, **Tempo**, undo/redo, Loops, **Song
 settings**, New, Open) stays visible at the top of the screen while you scroll;
+Turn on **Song settings → Low CPU mode** if several loops cause crackling or
+stutters. It skips oversampling on clean synth notes and uses 2× instead of 4×
+on notes that start with Drive. Held notes keep their current processing until
+they end. The choice stays in this browser when storage is available. It leaves
+your song, shared links, tempo and pad count unchanged.
+
 **Song settings** opens the song's effects:
 delay, reverb, sends, bitcrusher, sidechain and compressor. Under it, **Tracks** lists the synth (with a row per loop pad) and the drums,
 next to the arrangement: a column per section. Pick

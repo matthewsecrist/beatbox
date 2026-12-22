@@ -2,6 +2,7 @@ import { expect, type Mock, test, vi } from 'vitest'
 
 import type { SynthParams } from '../types.js'
 
+import { setLowCpu } from '../playback_quality.js'
 import { createSynth } from './engine.js'
 
 interface FakeNode {
@@ -19,6 +20,7 @@ interface FakeNode {
   offset: FakeParam
   onended?: () => void
   outputs: (FakeNode | FakeParam)[]
+  oversample?: OverSampleType
   Q: FakeParam
   start?: Mock<AudioScheduledSourceNode['start']>
   stop?: Mock<AudioScheduledSourceNode['stop']>
@@ -747,18 +749,17 @@ test("each sound plays through its own effects, the live controls' and each loop
   expect(pad2).toBe(pad) // one per sound, shared by its notes
   expect(live).not.toBe(pad)
 
-  // input -> crusher, which feeds the dry path, the echo and the reverb.
+  // Only the active sends are connected after the dry output.
   const liveCrush = next(live)
   const padCrush = next(pad)
-  expect(liveCrush?.curve).toBe(null) // off
-  expect(new Set(padCrush?.curve).size).toBe(5) // 2-bit
-  const [, liveEcho, liveRoom] = liveCrush?.outputs ?? []
-  const [, padEcho, padRoom] = padCrush?.outputs ?? []
-  expect(liveEcho && 'gain' in liveEcho ? liveEcho.gain.value : null).toBe(0.4)
-  expect(padEcho && 'gain' in padEcho ? padEcho.gain.value : null).toBe(0) // the default: off
-  // The reverb's impulse is only made for a sound whose reverb is up.
-  expect(next(liveRoom && 'outputs' in liveRoom ? liveRoom : undefined)?.buffer).toBe(null)
-  expect(next(padRoom && 'outputs' in padRoom ? padRoom : undefined)?.buffer).not.toBe(null)
+  expect(liveCrush?.curve).toBe(null)
+  expect(new Set(padCrush?.curve).size).toBe(5)
+  expect(liveCrush?.outputs).toHaveLength(2)
+  expect(padCrush?.outputs).toHaveLength(2)
+  expect(next(liveCrush, 1)?.gain.value).toBe(0.4)
+  expect(next(next(liveCrush, 1))?.kind).toBe('delay')
+  expect(next(padCrush, 1)?.gain.value).toBe(0.5)
+  expect(next(next(padCrush, 1))?.buffer).toBeTruthy()
 
   // A quarter note at 120 BPM, then at 60.
   const line = nodes.find((n) => n.kind === 'delay') as
@@ -928,4 +929,44 @@ test('single-ended bends stay on pitch outside their ramp; keyboard and zero ben
     [0, 1.5]
   ])
   expect(out?.offset.linearRampToValueAtTime.mock.calls).toStrictEqual([[-1200, 2]])
+})
+
+test('eight dry pads skip idle sends and can enable them later at the current tempo', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({}, () => ctx)
+  for (let i = 0; i < 8; i++) synth.noteOn(60, 0, `pad${i}:60`, {})
+  const sends = () => nodes.filter((n) => n.kind === 'delay' || n.kind === 'convolver')
+  expect(sends()).toHaveLength(0)
+  expect(voiceFilters(nodes)).toHaveLength(8)
+  synth.setTempo(120)
+  const wet = { fx_delay_mix: 0.5, fx_delay_time: '1/4', fx_reverb_mix: 0.2 } as const
+  synth.setOwnParams('pad0:', wet)
+  expect(sends()).toHaveLength(2)
+  expect(sends().find((n) => n.kind === 'delay')?.delayTime?.value).toBe(0.5)
+  expect(sends().find((n) => n.kind === 'convolver')?.buffer).toBeTruthy()
+  synth.setOwnParams('pad0:', {})
+  synth.setOwnParams('pad0:', wet)
+  expect(sends()).toHaveLength(2)
+})
+
+test('Low CPU keeps all eight pads, matching dry and wet processing for each note', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({}, () => ctx)
+  const rates = () => nodes.filter((n) => n.kind === 'shaper' && n.curve).map((n) => n.oversample)
+  try {
+    setLowCpu(true)
+    for (let i = 0; i < 8; i++) synth.noteOn(60, 0, `pad${i}:60`, {})
+    expect(voiceFilters(nodes)).toHaveLength(8)
+    expect(rates()).toStrictEqual([])
+    synth.setOwnParams('pad0:', { drive: 0.5, drive_mix: 0.5 })
+    expect(rates()).toStrictEqual(['none'])
+    synth.noteOn(64, 0, 'pad0:64', { drive: 0.5, drive_mix: 0.5 })
+    expect(rates()).toStrictEqual(['none', '2x', '2x'])
+    setLowCpu(false)
+    synth.noteOn(72)
+    expect(rates()).toStrictEqual(['none', '2x', '2x', '4x'])
+    synth.close()
+  } finally {
+    setLowCpu(false)
+  }
 })

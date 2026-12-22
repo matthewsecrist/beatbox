@@ -11,6 +11,7 @@ import {
   settle
 } from '../audio.js'
 import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
+import { lowCpu } from '../playback_quality.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
 
@@ -147,22 +148,16 @@ const CHORD = 0.005 // s: notes starting this close together are one chord
 // A sound's own effects (the `fx_*` params), shared by the voices playing it:
 // in -> crusher -> master, and from the crusher into a chorus, an echo and a
 // reverb at their mixes. Each echo comes back a little darker, as the song's delay does.
-// The chorus (and its LFO) and the reverb's impulse are only made once their mix is up.
+// Build sends on first use. Keep them when muted so existing tails can finish.
 interface SoundFx {
   // The chorus, then the gain blending it in.
   chorus: null | { mix: GainNode; unit: Chorus }
   crush: Crusher
-  delay: DelayNode
-  delaySend: GainNode
-  delayTime: number
-  feedback: GainNode
+  echo: null | { delay: DelayNode; feedback: GainNode; send: GainNode; time: number }
   input: GainNode
   // The params it was last set to (for the delay time when the tempo changes).
   p: SynthParams
-  reverb: ConvolverNode
-  reverbSend: GainNode
-  // The size the reverb's impulse was made for; 0 before it's made.
-  size: number
+  room: null | { reverb: ConvolverNode; send: GainNode; size: number }
 }
 
 // Drive: the oscillators are scaled so their loudest possible peak sits at 1, pushed
@@ -258,7 +253,8 @@ function driveGains(
 // they stay lined up with each other.
 const DC_BLOCK = 5 // Hz
 
-// The clean copy stays oversampled to keep its timing and tone unchanged.
+// Match oversampling on both paths for the lifetime of a note to avoid phase
+// cancellation. Low CPU skips the linear shaper for notes that start clean.
 // A clean note needs no distortion branch; a held note adds it when Drive is enabled.
 interface DriveShape {
   push: GainNode
@@ -272,7 +268,7 @@ interface DriveStage {
   dry: GainNode
   level: GainNode
   shape: DriveShape | null
-  straight: WaveShaperNode
+  straight: null | WaveShaperNode
 }
 
 function addDriveShape(ctx: BaseAudioContext, stage: DriveStage, p: SynthParams): DriveShape {
@@ -284,7 +280,7 @@ function addDriveShape(ctx: BaseAudioContext, stage: DriveStage, p: SynthParams)
   }
   shape.shaper.curve = curve(p.drive_type)
   // Keeps the added harmonics from folding back as hiss.
-  shape.shaper.oversample = '4x'
+  shape.shaper.oversample = stage.straight?.oversample ?? 'none'
   shape.push.gain.value = DRIVE_MAX ** p.drive / DRIVE_MAX
   shape.wet.gain.value = 0
   stage.level.connect(shape.push).connect(shape.shaper).connect(shape.wet).connect(stage.dc)
@@ -293,24 +289,29 @@ function addDriveShape(ctx: BaseAudioContext, stage: DriveStage, p: SynthParams)
 }
 
 function createDrive(ctx: BaseAudioContext, p: SynthParams, into: AudioNode): DriveStage {
+  const light = lowCpu()
+  const driven = p.drive > 0 && p.drive_mix > 0
   const stage: DriveStage = {
     dc: ctx.createBiquadFilter(),
     dry: ctx.createGain(),
     level: ctx.createGain(),
     shape: null,
-    straight: ctx.createWaveShaper()
+    straight: light && !driven ? null : ctx.createWaveShaper()
   }
-  stage.straight.curve = STRAIGHT
-  stage.straight.oversample = '4x'
+  if (stage.straight) {
+    stage.straight.curve = STRAIGHT
+    stage.straight.oversample = light ? '2x' : '4x'
+    stage.level.connect(stage.straight).connect(stage.dry)
+  } else stage.level.connect(stage.dry)
   stage.dc.type = 'highpass'
   stage.dc.frequency.value = DC_BLOCK
   stage.dc.Q.value = 0 // no bump at the corner
-  stage.level.connect(stage.straight).connect(stage.dry).connect(stage.dc)
+  stage.dry.connect(stage.dc)
   stage.dc.connect(into)
   const g = driveGains(p, p.sound_mode)
   stage.level.gain.value = g.level
   stage.dry.gain.value = 1 / g.level
-  if (p.drive > 0 && p.drive_mix > 0) {
+  if (driven) {
     const shape = addDriveShape(ctx, stage, p)
     shape.push.gain.value = g.push
     shape.wet.gain.value = g.wet
@@ -477,31 +478,8 @@ export function createSynth(
     const { ctx, master } = ensureContext()
     const input = ctx.createGain()
     const crush = createCrusher(ctx, p.fx_crush)
-    const delaySend = ctx.createGain()
-    const delay = ctx.createDelay(MAX_DELAY)
-    const damping = ctx.createBiquadFilter()
-    damping.type = 'lowpass'
-    damping.frequency.value = DAMPING
-    const feedback = ctx.createGain()
-    const reverbSend = ctx.createGain()
-    const reverb = ctx.createConvolver()
     input.connect(crush.node).connect(master)
-    crush.node.connect(delaySend).connect(delay).connect(damping).connect(feedback).connect(delay)
-    damping.connect(master)
-    crush.node.connect(reverbSend).connect(reverb).connect(master)
-    const fx: SoundFx = {
-      chorus: null,
-      crush,
-      delay,
-      delaySend,
-      delayTime: 0,
-      feedback,
-      input,
-      p,
-      reverb,
-      reverbSend,
-      size: 0
-    }
+    const fx: SoundFx = { chorus: null, crush, echo: null, input, p, room: null }
     applyFx(fx, p, true)
     fxs.set(name, fx)
     return fx
@@ -534,16 +512,43 @@ export function createSynth(
         fx.chorus.unit.set(chorusOf(p), now)
       if (now || previous.fx_chorus_mix !== p.fx_chorus_mix) to(fx.chorus.mix.gain, p.fx_chorus_mix)
     }
-    if (now || previous.fx_delay_mix !== p.fx_delay_mix) to(fx.delaySend.gain, p.fx_delay_mix)
-    if (now || previous.fx_delay_feedback !== p.fx_delay_feedback)
-      to(fx.feedback.gain, p.fx_delay_feedback)
-    const delayTime = Math.min(MAX_DELAY, (DELAY_BEATS[p.fx_delay_time] * 60) / bpm)
-    if (now || fx.delayTime !== delayTime) to(fx.delay.delayTime, delayTime)
-    fx.delayTime = delayTime
-    if (now || previous.fx_reverb_mix !== p.fx_reverb_mix) to(fx.reverbSend.gain, p.fx_reverb_mix)
-    if (p.fx_reverb_mix > 0 && fx.size !== p.fx_reverb_size) {
-      fx.size = p.fx_reverb_size
-      fx.reverb.buffer = impulse(ctx, fx.size)
+    if (p.fx_delay_mix > 0 && !fx.echo) {
+      const send = ctx.createGain()
+      const delay = ctx.createDelay(MAX_DELAY)
+      const damping = ctx.createBiquadFilter()
+      const feedback = ctx.createGain()
+      damping.type = 'lowpass'
+      damping.frequency.value = DAMPING
+      const time = Math.min(MAX_DELAY, (DELAY_BEATS[p.fx_delay_time] * 60) / bpm)
+      delay.delayTime.value = time
+      feedback.gain.value = p.fx_delay_feedback
+      send.gain.value = now ? p.fx_delay_mix : 0
+      fx.crush.node.connect(send).connect(delay).connect(damping).connect(feedback).connect(delay)
+      damping.connect(ensureContext().master)
+      fx.echo = { delay, feedback, send, time }
+    }
+    if (fx.echo) {
+      const echo = fx.echo
+      if (previous.fx_delay_mix !== p.fx_delay_mix) to(echo.send.gain, p.fx_delay_mix)
+      if (previous.fx_delay_feedback !== p.fx_delay_feedback)
+        to(echo.feedback.gain, p.fx_delay_feedback)
+      const time = Math.min(MAX_DELAY, (DELAY_BEATS[p.fx_delay_time] * 60) / bpm)
+      if (echo.time !== time) to(echo.delay.delayTime, time)
+      echo.time = time
+    }
+    if (p.fx_reverb_mix > 0 && !fx.room) {
+      const send = ctx.createGain()
+      const reverb = ctx.createConvolver()
+      send.gain.value = now ? p.fx_reverb_mix : 0
+      fx.crush.node.connect(send).connect(reverb).connect(ensureContext().master)
+      fx.room = { reverb, send, size: 0 }
+    }
+    if (fx.room) {
+      if (previous.fx_reverb_mix !== p.fx_reverb_mix) to(fx.room.send.gain, p.fx_reverb_mix)
+      if (p.fx_reverb_mix > 0 && fx.room.size !== p.fx_reverb_size) {
+        fx.room.size = p.fx_reverb_size
+        fx.room.reverb.buffer = impulse(ctx, fx.room.size)
+      }
     }
     fx.p = p
   }
@@ -850,7 +855,7 @@ export function createSynth(
         drive.level,
         ...(drive.shape ? [drive.shape.push, drive.shape.shaper, drive.shape.wet] : []),
         drive.dc,
-        drive.straight,
+        ...(drive.straight ? [drive.straight] : []),
         drive.dry,
         filter,
         amp,
