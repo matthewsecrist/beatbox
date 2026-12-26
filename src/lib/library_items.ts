@@ -1,4 +1,4 @@
-import type { NoteBend, TrackId } from './types.js'
+import type { BeatsPerBar, NoteBend, TrackId } from './types.js'
 
 // The Loop Browser's content; `library.ts` turns it into loops and patterns.
 //
@@ -16,8 +16,12 @@ import type { NoteBend, TrackId } from './types.js'
 // `src/lib/drums/kits.ts`, percussion included): `x` hit, `X` accented hit, `o`
 // soft hit (half velocity), `?` hit half the time, `2` `3` `4` that many hits in
 // the step (a ratchet roll), `.` rest. Tracks left out are silent.
+//
+// With `beatsPerBar: 3` a loop or beat is in 3/4: 12 steps a bar instead of 16.
+// The Loop Browser offers it only to songs in 3/4 (and the rest only to 4/4 ones).
 
 export interface BeatSpec {
+  beatsPerBar?: BeatsPerBar
   genre: string
   name: string
   tracks: BeatTracks
@@ -26,6 +30,7 @@ export interface BeatSpec {
 export type BeatTracks = Partial<Record<TrackId, string>>
 
 export interface LoopSpec {
+  beatsPerBar?: BeatsPerBar
   bends?: Record<number, NoteBend>
   genre: string
   instrument: 'Arp' | 'Bass' | 'Chords' | 'Lead'
@@ -1442,6 +1447,127 @@ export const LOOP_SPECS: LoopSpec[] = [
     name: 'Garage Vocal Chop',
     score: 'C5 . . Eb5 . . G4 . . . Bb4 - . C5 . . | C5 . . Eb5 . . F5~ - - Eb5 . . Bb4 - - .',
     sound: 'Vibrato Lead'
+  },
+
+  // Waltz (3/4)
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Bass',
+    name: 'Waltz Step Bass',
+    score: [
+      'C3 - - - - - . . G3 - - .',
+      'A2 - - - - - . . E3 - - .',
+      'F2 - - - - - . . C3 - - .',
+      'G2 - - - - - . . D3 - - .',
+      'C3 - - - - - . . G3 - - .',
+      'A2 - - - - - . . E3 - - .',
+      'D3 - - - - - . . A3 - - .',
+      'G2 - - - - - . . D3 - - .'
+    ].join(' | '),
+    sound: 'Sub Pluck Bass'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Bass',
+    name: 'Ballroom Bass',
+    score: [
+      'F2 - - - - - . . C3 - - .',
+      'G2 - - - - - . . D3 - - .',
+      'E2 - - - - - . . B2 - - .',
+      'A2 - - - - - . . E3 - - .',
+      'D3 - - - - - . . A3 - - .',
+      'G2 - - - - - . . D3 - - .',
+      'C3 - - - - - . . G3 - - .',
+      'C3 - - - - - . . G2 - - .'
+    ].join(' | '),
+    sound: 'Sub Pluck Bass'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Chords',
+    name: 'Oom Pah Pah',
+    score: [
+      '. . . . E4+G4+C5 - . . E4+G4+C5 - . .',
+      '. . . . E4+A4+C5 - . . E4+A4+C5 - . .',
+      '. . . . F4+A4+C5 - . . F4+A4+C5 - . .',
+      '. . . . D4+G4+B4 - . . D4+G4+B4 - . .',
+      '. . . . E4+G4+C5 - . . E4+G4+C5 - . .',
+      '. . . . E4+A4+C5 - . . E4+A4+C5 - . .',
+      '. . . . F4+A4+D5 - . . F4+A4+D5 - . .',
+      '. . . . D4+G4+B4 - . . D4+G4+B4 - . .'
+    ].join(' | '),
+    sound: 'Electric Piano'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Chords',
+    name: 'Ballroom Pah Pah',
+    score: [
+      '. . . . F4+A4+C5 - . . F4+A4+C5 - . .',
+      '. . . . D4+G4+B4 - . . D4+G4+B4 - . .',
+      '. . . . E4+G4+B4 - . . E4+G4+B4 - . .',
+      '. . . . E4+A4+C5 - . . E4+A4+C5 - . .',
+      '. . . . F4+A4+D5 - . . F4+A4+D5 - . .',
+      '. . . . D4+G4+B4 - . . D4+G4+B4 - . .',
+      '. . . . E4+G4+C5 - . . E4+G4+C5 - . .',
+      '. . . . E4+G4+C5 - . . E4+G4+C5 - . .'
+    ].join(' | '),
+    sound: 'Electric Piano'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Lead',
+    name: 'Carousel Melody',
+    score: [
+      'G4 - - - E5 - - - D5 - - -',
+      'C5 - - - - - - - A4 - - -',
+      'A4 - - - C5 - - - F5 - - -',
+      'D5 - - - - - - - - - . .',
+      'E5 - - - G5 - - - E5 - - -',
+      'C5 - - - - - - - E5 - - -',
+      'F5 - - - E5 - - - D5 - - -',
+      'D5 - - - - - - - B4 - - -'
+    ].join(' | '),
+    sound: 'Bell'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Lead',
+    name: 'Ballroom Melody',
+    score: [
+      'A5 - - - - - G5 - F5 - - -',
+      'G5 - - - - - - - D5 - - -',
+      'G5 - - - - - F5 - E5 - - -',
+      'E5 - - - - - - - C5 - - -',
+      'F5 - - - E5 - - - D5 - - -',
+      'B4 - - - D5 - - - G5 - - -',
+      'E5 - - - - - - - - - - -',
+      'C5 - - - - - - - . . . .'
+    ].join(' | '),
+    sound: 'Flute'
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    instrument: 'Arp',
+    name: 'Music Box Turn',
+    score: [
+      'C5 . E5 . G5 . E5 . G5 . E5 .',
+      'A4 . C5 . E5 . C5 . E5 . C5 .',
+      'F4 . A4 . C5 . A4 . C5 . A4 .',
+      'G4 . B4 . D5 . B4 . D5 . B4 .',
+      'C5 . E5 . G5 . E5 . G5 . E5 .',
+      'A4 . C5 . E5 . C5 . E5 . C5 .',
+      'D5 . F5 . A5 . F5 . A5 . F5 .',
+      'G4 . B4 . D5 . B4 . D5 . B4 .'
+    ].join(' | '),
+    sound: 'Glass Pluck'
   }
 ]
 
@@ -2190,5 +2316,48 @@ export const BEAT_SPECS: BeatSpec[] = [
       kick: 'X...X...X...X...',
       ohat: '..x...x...x...x.'
     }
+  },
+
+  // Waltz (3/4)
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    name: 'First Waltz',
+    tracks: { chat: 'x.x.x.x.x.x.', kick: 'X...........', snare: '....x...x...' }
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    name: 'Carousel Waltz',
+    tracks: { kick: 'X.........o.', rim: '....x...x...', shaker: 'x.o.x.o.x.o.' }
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    name: 'Jazz Waltz',
+    tracks: {
+      chat: '....x.......',
+      kick: 'x.....o.....',
+      ride: 'X...x..ox...',
+      snare: '.......o..?.'
+    }
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    name: 'Big Top Waltz',
+    tracks: {
+      chat: 'x.x.x.x.x.x.',
+      clap: '....x...x...',
+      crash: 'x...........',
+      kick: 'X.....x.....',
+      snare: '....X...X...'
+    }
+  },
+  {
+    beatsPerBar: 3,
+    genre: 'Waltz',
+    name: 'Three-Step Hip-Hop',
+    tracks: { chat: 'x.xxx.x.x.x3', kick: 'X.....x..x..', snare: '........X...' }
   }
 ]

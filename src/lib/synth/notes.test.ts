@@ -194,3 +194,9 @@ test('oversize bends meet at zero, preserving their ratio; zero offsets take no 
   expect(bendDurations({ ...bend, in: { duration: 128, semitones: 0 } }, 1)).toStrictEqual([0, 1])
   expect(bendDurations(undefined, 1)).toStrictEqual([0, 0])
 })
+
+test('a loop opens in whole bars of the song’s time signature', () => {
+  const loop = { events: [], length: 3 } // 6 beats at 120
+  expect(notesFromLoop(loop, 120).beats).toBe(8)
+  expect(notesFromLoop(loop, 120, 3).beats).toBe(6)
+})

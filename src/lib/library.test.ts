@@ -9,8 +9,9 @@ import { notesFromLoop } from './synth/notes.js'
 import { BEATS_PER_BAR } from './transport.js'
 
 test('every library loop and beat can be saved in a song, under its own name', () => {
-  const store = new SongStore()
   for (const [i, item] of LIBRARY.entries()) {
+    const store = new SongStore()
+    store.setBeatsPerBar(item.beatsPerBar)
     if (item.type === 'Loop') store.setLoop(libraryLoop(item, i % 8, 140))
     else store.setPattern(3, beatPattern(item))
     const parsed = songSchema.safeParse({ ...store.toSongDoc(), name: 'Library' })
@@ -70,6 +71,7 @@ test('a ghost note in brackets plays at half velocity, chords and slides too', (
   // On a pad, the ghost note keeps its velocity.
   const loop = libraryLoop(
     {
+      beatsPerBar: 4,
       genre: 'Test',
       instrument: 'Bass',
       name: 'Ghost',
@@ -88,7 +90,7 @@ test('a ghost note in brackets plays at half velocity, chords and slides too', (
 })
 
 test('a library loop lasts its bars at the song tempo, with every note inside', () => {
-  const item = LIBRARY.find((l) => l.type === 'Loop' && l.bars === 4)
+  const item = LIBRARY.find((l) => l.type === 'Loop' && l.bars === 4 && l.beatsPerBar === 4)
   expect(item?.type).toBe('Loop')
   if (item?.type !== 'Loop') return
   const loop = libraryLoop(item, 0, 120) // 0.5 s per beat
@@ -124,6 +126,7 @@ test.each([
 test('beat marks become accented, soft, chance and ratchet steps; bad marks fail', () => {
   const beat = (kick: string): LibraryBeat => ({
     bars: 1,
+    beatsPerBar: 4,
     genre: 'Test',
     instrument: 'Drums',
     name: 'Test',
@@ -146,6 +149,7 @@ test('beat marks become accented, soft, chance and ratchet steps; bad marks fail
 test('filters: any label within a facet, every facet and search word together', () => {
   const beat = (name: string, genre: string): LibraryItem => ({
     bars: 1,
+    beatsPerBar: 4,
     genre,
     instrument: 'Drums',
     name,
@@ -158,6 +162,7 @@ test('filters: any label within a facet, every facet and search word together', 
     beat('Floor', 'House'),
     {
       bars: 2,
+      beatsPerBar: 4,
       genre: 'Dubstep',
       instrument: 'Bass',
       name: 'Growl',
@@ -176,4 +181,23 @@ test('filters: any label within a facet, every facet and search word together', 
   expect(names('growl WOBBLE', {})).toStrictEqual(['Growl'])
   expect(names('wobble', { type: ['Beat'] })).toStrictEqual([])
   expect(names('', { genre: [] })).toHaveLength(items.length)
+})
+
+test('a 3/4 item has 12 steps a bar and three beats, on a pad and as a pattern', () => {
+  const bar = `C3 ${Array<string>(11).fill('-').join(' ')}`
+  expect(parseScore(`${bar} | ${bar}`, 3)).toStrictEqual({
+    bars: 2,
+    notes: [
+      [48, 0, 3],
+      [48, 3, 3]
+    ]
+  })
+  expect(() => parseScore(`${bar} - - - -`, 3)).toThrow('Bar 1 has 16 steps')
+
+  const waltzes = LIBRARY.filter((i) => i.beatsPerBar === 3)
+  expect(waltzes.length).toBeGreaterThan(0)
+  for (const item of waltzes) {
+    if (item.type === 'Beat') expect(beatPattern(item).kick).toHaveLength(12)
+    else expect(libraryLoop(item, 0, 60).length).toBe(item.bars * 3)
+  }
 })

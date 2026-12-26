@@ -96,6 +96,14 @@
   // announces it, a moment before its first beat).
   let sectionBpm: null | number = $state(null)
   $effect(() => transport.setBpm(store.drums.bpm))
+  // A new time signature (picked, undone or redone) moves every bar line, so
+  // whatever is playing stops first.
+  $effect(() => {
+    const { beatsPerBar } = store.drums
+    if (transport.beatsPerBar === beatsPerBar) return
+    window.dispatchEvent(new CustomEvent('beatbox:transport', { detail: { play: false } }))
+    transport.setBeatsPerBar(beatsPerBar)
+  })
   $effect(() => effects.set($state.snapshot(store.effects), sectionBpm ?? store.drums.bpm))
 
   // Tap along to set the song tempo; each tap's event time, so a busy page doesn't skew it.
@@ -432,7 +440,7 @@
       </button>
     {/if}
 
-    <!-- Settings for the whole song: its effects (delay, reverb, sends, bitcrusher, sidechain, master). -->
+    <!-- Settings for the whole song: its time signature and effects (delay, reverb, sends, bitcrusher, sidechain, master). -->
     <!-- On a phone the menus drop down across the whole bar (static, so they place
        against it) and scroll within the screen. -->
     <details id="song-settings" class="group relative shrink-0 max-sm:static sm:order-1">

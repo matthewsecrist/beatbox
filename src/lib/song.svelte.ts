@@ -3,6 +3,7 @@ import * as Y from 'yjs'
 import type {
   Automation,
   AutomationTarget,
+  BeatsPerBar,
   DrumGrid,
   DrumPattern,
   Drums,
@@ -25,11 +26,12 @@ import type {
   VoiceTweak
 } from './types.js'
 
-import { gridOf, MAX_BARS, STEPS } from './drums/engine.js'
+import { gridOf, MAX_BARS, STEPS, stepsPerBar } from './drums/engine.js'
 import { KIT_SOUNDS, TRACKS } from './drums/kits.js'
 import { DEFAULT_EFFECTS } from './effects.js'
 import { DEFAULT_PERFORMANCE } from './synth/arp.js'
 import { DEFAULT_PARAMS, LFO_DEPTH_MAX } from './synth/engine.js'
+import { BEATS_PER_BAR } from './transport.js'
 
 // The open song as a Yjs document. The instruments read the reactive mirrors
 // below and change the song only through the methods here, so every edit, from
@@ -40,7 +42,7 @@ import { DEFAULT_PARAMS, LFO_DEPTH_MAX } from './synth/engine.js'
 //   synth        Y.Map      param -> number | wave (missing = default)
 //   performance  Y.Map      arp, arp_rate, chord (missing = default)
 //   effects      Y.Map      delay/reverb settings and send levels (missing = default)
-//   drums        Y.Map      bpm, volume, swing, humanize, crush, kit, voices (track -> VoiceTweak: tune,
+//   drums        Y.Map      bpm, beatsPerBar (time signature), volume, swing, humanize, crush, kit, voices (track -> VoiceTweak: tune,
 //                           decay and any library instrument in place of the kit's; plain JSON),
 //                           bars (per pattern: how many bars it is, 1-4),
 //                           lengths (per pattern: track -> steps it loops over; plain JSON),
@@ -64,8 +66,8 @@ export const fillOf = (pattern: number): number => FILL + pattern
 // A step with default settings, switched off.
 export const STEP: DrumStep = { accent: false, on: false, probability: 1, ratchet: 1, velocity: 1 }
 
-const row = (on: number[]): DrumStep[] =>
-  Array.from({ length: STEPS }, (_, i) => ({ ...STEP, on: on.includes(i) }))
+const row = (on: number[], steps = STEPS): DrumStep[] =>
+  Array.from({ length: steps }, (_, i) => ({ ...STEP, on: on.includes(i) }))
 
 // Every track's tweaks: the saved ones, defaults for the rest.
 const fillVoices = (saved: Voices = {}): Record<TrackId, VoiceTweak> =>
@@ -81,6 +83,17 @@ export const DEFAULT_PATTERN: DrumPattern = {
   kick: row([0, 4, 8, 12]),
   snare: row([4, 12])
 }
+
+// The same for 3/4, one two three: kick on 1, snare on 2 and 3, hats on the 8ths.
+export const DEFAULT_WALTZ: DrumPattern = {
+  ...(Object.fromEntries(TRACKS.map(({ id }) => [id, row([], 12)])) as DrumPattern),
+  chat: row([0, 2, 4, 6, 8, 10], 12),
+  kick: row([0], 12),
+  snare: row([4, 8], 12)
+}
+
+export const defaultPattern = (beatsPerBar: BeatsPerBar): DrumPattern =>
+  beatsPerBar === 3 ? DEFAULT_WALTZ : DEFAULT_PATTERN
 
 // A section as the arranger sees it: with a stable id for keyed rendering (not saved).
 export type ArrangementSection = Section & { id: string; name: string }
@@ -111,6 +124,7 @@ export class SongStore {
   canUndo = $state(false)
   drums: DrumState = $state.raw({
     bars: [],
+    beatsPerBar: BEATS_PER_BAR,
     bpm: 0,
     crush: 0,
     customFills: [],
@@ -321,6 +335,28 @@ export class SongStore {
     }, true)
   }
 
+  // The song's time signature, as one undo step: every pattern and fill goes from
+  // 4 beats a bar to 3 by losing each bar's last beat, and back by gaining an empty
+  // one. The default groove becomes the other time's. Loops keep their own length.
+  setBeatsPerBar(beatsPerBar: BeatsPerBar): void {
+    const from = this.drums.beatsPerBar
+    if (beatsPerBar === from) return
+    this.edit(() => {
+      for (let ref = 0; ref < FILL + DRUM_PATTERNS; ref++) {
+        if (ref >= FILL && !this.drums.customFills[ref - FILL]) continue
+        const pattern = this.drumPattern(ref)
+        if (!pattern) continue
+        const next = samePattern(pattern, defaultPattern(from))
+          ? defaultPattern(beatsPerBar)
+          : refit(pattern, this.drumBars(ref), from, beatsPerBar)
+        const map = this.patternMap(ref)
+        for (const { id } of TRACKS) map?.set(id, [...next[id]])
+        this.writeLengths(ref, within(this.drumLengths(ref) ?? {}, next.kick.length))
+      }
+      this.drumsMap.set('beatsPerBar', beatsPerBar)
+    }, true)
+  }
+
   // Drum tempo (also the song tempo), swing, humanize, crush and level.
   setDrums(patch: Partial<Pick<Drums, 'bpm' | 'crush' | 'humanize' | 'swing' | 'volume'>>): void {
     this.edit(() => {
@@ -343,7 +379,7 @@ export class SongStore {
     const pattern = this.drums.patterns[index]
     const fill = this.drums.fills[index]
     const bars = this.drumBars(index)
-    if (!map || !pattern || !fill || gridOf(pattern, bars) === grid) return
+    if (!map || !pattern || !fill || gridOf(pattern, bars, this.drums.beatsPerBar) === grid) return
     const hits = (p: DrumPattern) => Object.values(p).some((row) => row.some((s) => s.on))
     // Its fill moves with it, so it too must be empty.
     if (hits(pattern) || hits(fill)) return
@@ -351,7 +387,9 @@ export class SongStore {
       for (const { id } of TRACKS)
         map.set(
           id,
-          Array.from({ length: grid * bars }, () => ({ ...STEP }))
+          Array.from({ length: stepsPerBar(grid, this.drums.beatsPerBar) * bars }, () => ({
+            ...STEP
+          }))
         )
       this.writeLengths(index, {})
       this.followFill(index)
@@ -464,7 +502,10 @@ export class SongStore {
     const map = this.arrangementArray.get(index)
     const loop = this.loops[slot]
     if (!section || !map || !loop) return
-    const bars = Math.max(1, Math.ceil((loop.length * (loop.bpm ?? this.drums.bpm)) / 60 / 4))
+    const bars = Math.max(
+      1,
+      Math.ceil((loop.length * (loop.bpm ?? this.drums.bpm)) / 60 / this.drums.beatsPerBar)
+    )
     const start = Math.max(1, Math.min(bars, Math.trunc(bar)))
     const padStarts = { ...section.padStarts }
     if (start === 1) delete padStarts[slot]
@@ -568,7 +609,8 @@ export class SongStore {
     const synth = this.synthMap.toJSON() as Partial<SynthParams>
     const performance = this.performanceMap.toJSON() as Partial<Performance>
     const effects = this.effectsMap.toJSON() as Partial<Effects>
-    const { bars, customFills, fillLengths, fills, lengths, ...drumState } = this.drums
+    const { bars, beatsPerBar, customFills, fillLengths, fills, lengths, ...drumState } = this.drums
+    const grids = this.drums.patterns.map((p, i) => gridOf(p, bars[i], beatsPerBar))
     // Only edited fills are saved; one following its pattern is null.
     const savedFills = fills.map((f, i) => (customFills[i] ? savedPattern(f) : null))
     const savedFillLengths = fillLengths.map((l, i) => (customFills[i] ? l : {}))
@@ -593,10 +635,10 @@ export class SongStore {
         ...drumState,
         // Saved only when a pattern is longer than a bar.
         ...(bars.some((b) => b > 1) ? { bars } : {}),
+        // Saved only in 3/4.
+        ...(beatsPerBar === BEATS_PER_BAR ? {} : { beatsPerBar }),
         // Saved only when a pattern isn't on 16ths.
-        ...(this.drums.patterns.some((p, i) => gridOf(p, bars[i]) !== STEPS)
-          ? { grids: this.drums.patterns.map((p, i) => gridOf(p, bars[i])) }
-          : {}),
+        ...(grids.some((grid) => grid !== STEPS) ? { grids } : {}),
         // Saved only when a fill has been edited.
         ...(savedFills.some(Boolean) ? { fills: savedFills } : {}),
         ...(savedFillLengths.some((l) => Object.keys(l).length)
@@ -679,6 +721,7 @@ export class SongStore {
     const followed = patterns.map((p, i) => lastBar(p, bars[i] ?? 1))
     this.drums = {
       bars,
+      beatsPerBar: get<BeatsPerBar>('beatsPerBar', BEATS_PER_BAR),
       bpm: get('bpm', 0),
       crush: get('crush', 0),
       customFills,
@@ -750,6 +793,8 @@ export class SongStore {
   }
 
   private writeDrums(drums: Drums | null) {
+    const beatsPerBar = drums?.beatsPerBar ?? BEATS_PER_BAR
+    this.drumsMap.set('beatsPerBar', beatsPerBar)
     this.drumsMap.set('bpm', drums?.bpm ?? 110)
     this.drumsMap.set('volume', drums?.volume ?? 0.8)
     this.drumsMap.set('swing', drums?.swing ?? 50)
@@ -771,17 +816,17 @@ export class SongStore {
       Array.from({ length: DRUM_PATTERNS }, (_, i) => drums?.fillLengths?.[i] ?? {})
     )
     const source = drums ? drums.patterns : [DEFAULT_PATTERN]
-    const grid = (i: number) => drums?.grids?.[i] ?? STEPS
+    const perBar = (i: number) => stepsPerBar(drums?.grids?.[i] ?? STEPS, beatsPerBar)
     this.patternsArray.push(
       Array.from({ length: DRUM_PATTERNS }, (_, i) =>
-        patternMap(source[i] ?? {}, grid(i) * bars(i))
+        patternMap(source[i] ?? {}, perBar(i) * bars(i))
       )
     )
     // A fill saved as null (or left out) follows its pattern: an empty map.
     this.fillsArray.push(
       Array.from({ length: DRUM_PATTERNS }, (_, i) => {
         const saved = drums?.fills?.[i]
-        return saved ? patternMap(saved, grid(i)) : new Y.Map<DrumStep[]>()
+        return saved ? patternMap(saved, perBar(i)) : new Y.Map<DrumStep[]>()
       })
     )
   }
@@ -824,18 +869,38 @@ const lastBar = (p: DrumPattern, bars: number): DrumPattern =>
     Object.entries(p).map(([id, row]) => [id, row.slice(row.length - row.length / bars)])
   ) as DrumPattern
 
+// A pattern's bars cut or lengthened (with silence) to another time signature.
+const refit = (p: DrumPattern, bars: number, from: BeatsPerBar, to: BeatsPerBar): DrumPattern =>
+  Object.fromEntries(
+    Object.entries(p).map(([id, row]) => {
+      const was = row.length / bars
+      const steps = (was / from) * to
+      return [
+        id,
+        Array.from({ length: steps * bars }, (_, i): DrumStep => {
+          const step = i % steps
+          const kept = step < was ? row[Math.floor(i / steps) * was + step] : undefined
+          return { ...STEP, ...kept }
+        })
+      ]
+    })
+  ) as DrumPattern
+
+const samePattern = (a: DrumPattern, b: DrumPattern): boolean =>
+  TRACKS.every(({ id }) => JSON.stringify(a[id]) === JSON.stringify(b[id]))
+
 // The track lengths shorter than `steps`; the rest play the whole pattern.
 const within = (lengths: TrackLengths, steps: number): TrackLengths =>
   Object.fromEntries(Object.entries(lengths).filter(([, n]) => n < steps))
 
-// A saved pattern (or fill) as a map of full rows on its grid: it may omit tracks
+// A saved pattern (or fill) as a map of full rows, `length` steps each: it may omit tracks
 // or steps (off), and stores plain on/off for steps with default settings.
-function patternMap(saved: Partial<Record<TrackId, SavedStep[]>>, grid: number) {
+function patternMap(saved: Partial<Record<TrackId, SavedStep[]>>, length: number) {
   const map = new Y.Map<DrumStep[]>()
   for (const { id } of TRACKS) {
     map.set(
       id,
-      Array.from({ length: grid }, (_, s) => {
+      Array.from({ length }, (_, s) => {
         const step = saved[id]?.[s]
         return typeof step === 'object' ? { ...STEP, ...step } : { ...STEP, on: !!step }
       })

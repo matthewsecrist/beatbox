@@ -20,6 +20,7 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
   1–4 bars with fills, triplet grids, per-track lengths (polymeter), Euclidean
   rhythms, swing, humanize, per-step velocity, chance, ratchets and parameter locks,
   and six synthesized kits to mix and match.
+- **Time signature**: 4/4 or 3/4 (a waltz) for the whole song.
 - **Loop pads and piano roll**: record or draw loops with velocity and pitch bends;
   each keeps its own sound.
 - **Arrangement**: sections with their own drum pattern, pads, fills, tempo and
@@ -27,7 +28,7 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 - **Effects**: shared delay, reverb and chorus/flanger with per-instrument sends,
   per-instrument pan and EQ, a pan for each loop pad, sidechain, and a master compressor, DJ filter,
   bitcrusher and limiter.
-- **Loop Browser**: about 150 premade loops and 70 beats across 24 genres.
+- **Loop Browser**: about 155 premade loops and 75 beats across 25 genres.
 - **Learn**: thirteen interactive music lessons for beginners, from beats and chords to
   reading sheet music and finishing a song, with quizzes.
 - **Undo/redo** for every edit, and a plain-English ⓘ on every control.
@@ -255,6 +256,7 @@ keyboard (**Chord** and **Arp**) to play along:
 | **Glass Casket**          | Trap, 140 BPM                 | Sliding 808s with octave dives (driven in the second drop), ratcheted and chance hi-hats, snare rolls into each drop and, as the first drop's Fill, into the hook, a tuned trap kit with rim shots and snaps, Bell and Flute melodies in reverb, a one-shot laser stinger at the top of each drop, a last outro slowed to 120 BPM, Bell and Flute panned apart                                                                                                                                      |
 | **Rain on the Tape Deck** | Lo-fi hip-hop, 82 BPM         | Electric Piano tremolo chords (lightly crushed, in their own small room, through a slow, deep chorus), clean plucked-guitar fills with natural string decay, heavy swing on the crushed Lo-fi kit, ghost snares, fills closing out the flute and lead themes, rim clicks and a dusty shaker, gliding flute and vibrato lead, a tape that slows down (76, then 70 BPM) and wears out into crunch at the end, the final pad entering from bar 3 of its loop, keys on the left and guitar on the right |
 | **Afterglow Over Ibiza**  | Trance, 138 BPM               | Supersaw anthem (chorused wide), Hoover riff (always-glide), Strings swell, a snare-roll Fill into the build, builds with snare rolls, a ride in the drops, breakdowns with a shaker, a final drop lifted to 140 BPM, a plucked arp left and a square lead right                                                                                                                                                                                                                                    |
+| **Carousel**              | Waltz in 3/4, 144 BPM         | The 3/4 time signature: an oom-pah-pah of bass on 1 and electric piano on 2 and 3, a Bell melody handed to a Flute in the ballroom sections, a music-box arp that opens out of a low-passed intro, rim shots and a shaker giving way to a ride and snare, snare and tom rolls as Fills, a last turn winding down to 116 BPM, piano on the left and music box on the right                                                                                                                           |
 
 Every example also spreads its hats, toms and hand percussion across the speakers
 (each drum's **Pan**), with the kick, snare and clap in the middle, sets its arps, keys

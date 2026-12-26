@@ -1,5 +1,6 @@
 import type { Transport } from '../transport.js'
 import type {
+  BeatsPerBar,
   DrumGrid,
   DrumStep,
   InstrumentId,
@@ -18,20 +19,28 @@ import {
   noiseBuffer,
   type Panner
 } from '../audio.js'
-import { transport as sharedTransport } from '../transport.js'
+import { BEATS_PER_BAR, transport as sharedTransport } from '../transport.js'
 import { KIT_SOUNDS, TRACKS } from './kits.js'
 
 // The straight 16th grid. A pattern can also be on 16th triplets (24 steps a
 // bar) or 8th triplets (12): its rows then have that many steps a bar, for each
-// of its 1-4 bars.
+// of its 1-4 bars. Those are 4/4 bars; in 3/4 each has three quarters as many.
 export const STEPS = 16
 export const GRIDS: DrumGrid[] = [16, 24, 12]
 export const MAX_BARS = 4
 
+// Steps in one bar of `grid`.
+export const stepsPerBar = (grid: DrumGrid, beatsPerBar: BeatsPerBar): number =>
+  (grid / BEATS_PER_BAR) * beatsPerBar
+
 // A pattern's grid, from how many steps its rows have over its `bars` (none: 16ths).
-export function gridOf(pattern: Partial<Record<TrackId, DrumStep[]>>, bars = 1): DrumGrid {
+export function gridOf(
+  pattern: Partial<Record<TrackId, DrumStep[]>>,
+  bars = 1,
+  beatsPerBar: BeatsPerBar = BEATS_PER_BAR
+): DrumGrid {
   const steps = Object.values(pattern).find((row) => row.length)?.length
-  return GRIDS.find((grid) => grid * bars === steps) ?? STEPS
+  return GRIDS.find((grid) => stepsPerBar(grid, beatsPerBar) * bars === steps) ?? STEPS
 }
 
 const LOOKAHEAD_MS = 25
@@ -120,7 +129,7 @@ export function createDrums({
   onStop?: () => void
   output?: () => AudioNode
   random?: () => number
-  transport?: Pick<Transport, 'acquire' | 'nextBar' | 'release' | 'timeAt'>
+  transport?: Pick<Transport, 'acquire' | 'beatsPerBar' | 'nextBar' | 'release' | 'timeAt'>
 }): Drums {
   let out: null | Output = null
   let timer: ReturnType<typeof setInterval> | undefined
@@ -132,7 +141,7 @@ export function createDrums({
   let swing = 50
   let humanize = 0
   let running = false
-  let nextBeat = 0 // step times come from the shared transport grid, 4 beats a bar
+  let nextBeat = 0 // step times come from the shared transport grid
   let origin = 0 // the beat its pattern started on: bars (and each grid's steps) count from it
   let endBeat = Infinity // set by stopAt(): no steps from this beat on
   let getPattern: PatternFn = () => ({ steps: {} })
@@ -425,8 +434,8 @@ export function createDrums({
 
   // Beats after the straight grid that `step` lands: swing delays every second
   // 16th, on the 16th grid only.
-  const late = (step: number, steps: number) =>
-    steps === STEPS && step % 2 ? ((swing - 50) / 100) * (8 / STEPS) : 0
+  const late = (step: number, grid: DrumGrid) =>
+    grid === STEPS && step % 2 ? ((swing - 50) / 100) * (8 / STEPS) : 0
 
   function schedule() {
     const { ctx } = ensureContext()
@@ -448,21 +457,23 @@ export function createDrums({
       // Which step of the pattern's grid this is, counted from its bar line. After
       // the grid changes mid-bar, the next beat may sit between the new grid's
       // lines: it moves on to the next one.
-      const steps = gridOf(pattern, bars)
-      const bar = origin + Math.floor((nextBeat - origin) / 4 + 1e-9) * 4
-      const exact = ((nextBeat - bar) * steps) / 4
+      const { beatsPerBar } = transport
+      const grid = gridOf(pattern, bars, beatsPerBar)
+      const steps = stepsPerBar(grid, beatsPerBar)
+      const bar = origin + Math.floor((nextBeat - origin) / beatsPerBar + 1e-9) * beatsPerBar
+      const exact = ((nextBeat - bar) * steps) / beatsPerBar
       const step = Math.round(exact)
       if (Math.abs(exact - step) > 1e-6) {
-        nextBeat = bar + (Math.ceil(exact) * 4) / steps
+        nextBeat = bar + (Math.ceil(exact) * beatsPerBar) / steps
         continue
       }
       // Steps of this grid since the pattern started: it loops over all its bars,
       // and each track over its own length from there (polymeter).
-      const count = Math.round((bar - origin) / 4) * steps + step
+      const count = Math.round((bar - origin) / beatsPerBar) * steps + step
       const total = steps * bars
       // A ratcheted step spreads its hits up to where the next step lands.
-      const from = nextBeat + late(step, steps)
-      const span = nextBeat + 4 / steps + late(step + 1, steps) - from
+      const from = nextBeat + late(step, grid)
+      const span = nextBeat + beatsPerBar / steps + late(step + 1, grid) - from
       for (const { id } of TRACKS) {
         const hitStep = pattern[id]?.[count % Math.min(lengths[id] ?? total, total)]
         if (!hitStep?.on || !audible(id) || hitStep.velocity <= 0) continue
@@ -480,7 +491,7 @@ export function createDrums({
       }
       queue.push({ count, time: t })
       // From the bar line, so a triplet grid's thirds don't add up rounding errors.
-      nextBeat = bar + ((step + 1) * 4) / steps
+      nextBeat = bar + ((step + 1) * beatsPerBar) / steps
     }
   }
 

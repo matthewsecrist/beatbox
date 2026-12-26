@@ -70,7 +70,7 @@ on notes that start with Drive. Held notes keep their current processing until
 they end. The choice stays in this browser when storage is available. It leaves
 your song, shared links, tempo and pad count unchanged.
 
-**Song settings** opens the song's effects:
+**Song settings** opens the song's [time signature](#time-signature) and effects:
 delay, reverb, sends, bitcrusher, sidechain and compressor. Under it, **Tracks** lists the synth (with a row per loop pad) and the drums,
 next to the arrangement: a column per section. Pick
 a track's name to open it in the editor below it: the synth's **Pads, Osc, Filter,
@@ -92,6 +92,19 @@ The song bar's **Tempo** slider sets the tempo for the whole song (a section can
 have its own; see [Arrangement](#arrangement)). **Tap** next to it sets the tempo
 from the average gap between your last five taps; after a 2 s pause the next tap
 starts over, and each run of taps is one undo step.
+
+### Time signature
+
+**Song settings → Time signature** picks how many beats a bar has, for the whole
+song: **4/4** (one two three four) or **3/4** (one two three, a waltz). The drum
+grid, sections, the metronome and count-in, recording, the piano roll and the Loop
+Browser all follow it. Songs saved before it are in 4/4.
+
+Switching is one undo step, and stops playback. Going to 3/4 takes the fourth beat
+off every bar of every pattern and edited fill; going back adds an empty one. The
+default groove turns into a waltz (kick on 1, snare on 2 and 3) and back. Loops
+already on the pads keep their length in beats, so they can drift against the new
+bars.
 
 ## Synth
 
@@ -223,9 +236,9 @@ new pattern from its first bar.
 - The grid shows the six core tracks and any percussion the pattern uses. **Add
   track** gives another one a row to write into; the **×** on an empty percussion
   row hides it again. Which rows show is a view setting, not saved with the song.
-- **Grid** sets how many steps a bar has in the pattern you're editing: **1/16**
-  (16, as before), **1/16 triplets** (24, six a beat, for trap rolls) or **1/8
-  triplets** (12, three a beat, for shuffles and 12/8). Each pattern keeps its
+- **Grid** sets how many steps a beat has in the pattern you're editing: **1/16**
+  (four, so 16 a bar, or 12 in 3/4), **1/16 triplets** (six, for trap rolls) or
+  **1/8 triplets** (three, for shuffles and 12/8). Each pattern keeps its
   own, so a song can switch grids from one section to the next. The grid only
   changes while the pattern is empty (the menu is greyed out otherwise; Clear it
   first), so no hit is ever moved or lost; it's one undo step. Euclid works over
@@ -466,10 +479,11 @@ end, and then stops; ← and → move a section.
 
 ## Loop Browser
 
-**Loops** in the song bar opens 149 premade loops (bass, chords,
-leads, arps, each with a factory synth sound) and 72 beats across 24 genres, from
+**Loops** in the song bar opens 156 premade loops (bass, chords,
+leads, arps, each with a factory synth sound) and 77 beats across 25 genres, from
 house and techno to drill, amapiano and bossa nova (at least 5 loops and 3 beats
-each), in one list. The sidebar searches (name, genre, instrument, synth sound) and
+each), in one list. It shows only what's in the song's time signature: a song in
+3/4 sees the Waltz loops and beats, a 4/4 one the rest. The sidebar searches (name, genre, instrument, synth sound) and
 filters by type, genre, instrument and length: ticked labels in one filter widen
 the list, different filters narrow it. **+** puts a loop on a pad (the first empty
 one, or the one picked under **Add to**; it follows the song tempo) or writes a
@@ -477,7 +491,7 @@ beat into the picked drum pattern; either is one undo step. ▶ previews an item
 time with anything already playing (beats with the song's kit, swing and humanize); press
 it again, close the browser or press Stop to stop. To add more, add to
 `LOOP_SPECS` or `BEAT_SPECS` in `src/lib/library_items.ts`: loops are written as a
-16-step-per-bar score (`A3+C4+E4 - - . G3 …`, with a note in brackets, `(G3)`, as a
+16-step-per-bar (12 in 3/4) score (`A3+C4+E4 - - . G3 …`, with a note in brackets, `(G3)`, as a
 half-velocity ghost note) and beats as one `x..x` string per drum; the file explains
 the notation, and a bad note or bar length fails the tests.
 
@@ -495,7 +509,7 @@ every recorded pad instead. **Stop** stops whatever is playing.
 
 **Undo / Redo** (the arrows in the song bar, or Ctrl/Cmd+Z and Shift+Ctrl/Cmd+Z)
 cover every edit to the song: synth settings and presets, chord and arp, drum steps, kit, tuning, effects,
-tempo, swing, humanize and level, recording or clearing a pad, piano-roll edits and the arrangement. A
+tempo, time signature, swing, humanize and level, recording or clearing a pad, piano-roll edits and the arrangement. A
 slider drag or a burst of typing is one step. The history lasts until you open
 another song; the song name keeps the browser's own text undo.
 

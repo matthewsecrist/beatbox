@@ -1,8 +1,6 @@
 import type { Transport } from './transport.js'
 import type { Fill, Scene, Section } from './types.js'
 
-import { BEATS_PER_BAR } from './transport.js'
-
 const LOOKAHEAD = 0.1
 
 export interface Arranger {
@@ -46,7 +44,15 @@ export function createArranger({
   onScene: (scene: Scene) => void
   transport: Pick<
     Transport,
-    'acquire' | 'beatAt' | 'clearTempo' | 'nextBar' | 'now' | 'release' | 'setTempo' | 'timeAt'
+    | 'acquire'
+    | 'beatAt'
+    | 'beatsPerBar'
+    | 'clearTempo'
+    | 'nextBar'
+    | 'now'
+    | 'release'
+    | 'setTempo'
+    | 'timeAt'
   >
 }): Arranger {
   let playing = false
@@ -71,13 +77,13 @@ export function createArranger({
     start(list: ArrangerSection[]): null | Position {
       sections = list
       boundaries = [0]
-      for (const s of sections) boundaries.push(last(boundaries) + s.bars * BEATS_PER_BAR)
+      for (const s of sections) boundaries.push(last(boundaries) + s.bars * transport.beatsPerBar)
       transport.acquire('song')
       const offset = transport.nextBar()
       boundaries = boundaries.map((b) => b + offset)
       fills = sections.flatMap((s, i) =>
         s.drums && s.fill
-          ? [{ beat: at(boundaries, i + 1) - BEATS_PER_BAR, pattern: s.pattern ?? 0 }]
+          ? [{ beat: at(boundaries, i + 1) - transport.beatsPerBar, pattern: s.pattern ?? 0 }]
           : []
       )
       nextFill = 0
@@ -130,7 +136,7 @@ export function createArranger({
       0,
       boundaries.findLastIndex((b, i) => i < sections.length && b <= beat)
     )
-    return { bar: Math.floor((beat - at(boundaries, index)) / BEATS_PER_BAR) + 1, index }
+    return { bar: Math.floor((beat - at(boundaries, index)) / transport.beatsPerBar) + 1, index }
   }
 }
 

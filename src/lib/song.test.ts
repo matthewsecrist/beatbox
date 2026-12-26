@@ -4,7 +4,8 @@ import type { Loop, SongDoc } from './types.js'
 
 import { STEPS } from './drums/engine.js'
 import { TRACKS } from './drums/kits.js'
-import { DEFAULT_PATTERN, fillOf, SongStore, STEP } from './song.svelte.js'
+import { songSchema } from './server/validation.js'
+import { DEFAULT_PATTERN, DEFAULT_WALTZ, fillOf, SongStore, STEP } from './song.svelte.js'
 
 const loop = (slot: number, midi = 60): Loop => ({
   bpm: 120,
@@ -694,4 +695,67 @@ test('read-only songs refuse pad start changes and clearing overrides', () => {
   expect(store.toSongDoc().arrangement[0]?.padStarts).toStrictEqual({ 2: 3 })
   expect(store.canUndo).toBe(false)
   expect(onchange).not.toHaveBeenCalled()
+})
+
+test('3/4 drops each bar’s last beat and 4/4 adds an empty one, fills and grids too, as one undo step', () => {
+  const store = new SongStore({
+    ...song,
+    drums: {
+      bars: [2],
+      bpm: 140,
+      fills: [{ snare: [true, ...Array<boolean>(14).fill(false), true] }],
+      grids: [16, 24],
+      lengths: [{ chat: 28, clap: 5 }],
+      // Hits on each bar's first and last steps, and on beat 2 of bar 2.
+      patterns: [
+        { kick: Array.from({ length: 32 }, (_, i) => [0, 15, 16, 20, 31].includes(i)) },
+        { chat: Array.from({ length: 24 }, (_, i) => i === 17 || i === 18) }
+      ],
+      volume: 0.5
+    }
+  })
+  const hits = (ref: number, track: 'chat' | 'kick' | 'snare') =>
+    store.drumPattern(ref)?.[track].flatMap((s, i) => (s.on ? [i] : []))
+  const before = store.toSongDoc()
+
+  store.setBeatsPerBar(3)
+  expect(store.drums.beatsPerBar).toBe(3)
+  expect(store.drums.patterns[0]?.kick).toHaveLength(24)
+  expect(hits(0, 'kick')).toStrictEqual([0, 12, 16])
+  expect(store.drums.lengths[0]).toStrictEqual({ clap: 5 })
+  expect(store.drums.patterns[1]?.chat).toHaveLength(18)
+  expect(hits(1, 'chat')).toStrictEqual([17])
+  expect(store.drumPattern(fillOf(0))?.snare).toHaveLength(12)
+  expect(hits(fillOf(0), 'snare')).toStrictEqual([0])
+  expect(store.drums.customFills[1]).toBe(false)
+
+  // It saves, passes validation and loads back the same.
+  const saved = songSchema.parse({ ...store.toSongDoc(), name: 'Waltz' })
+  expect(saved.drums?.beatsPerBar).toBe(3)
+  expect(saved.drums?.grids?.slice(0, 2)).toStrictEqual([16, 24])
+  expect(new SongStore(saved).drums).toStrictEqual(store.drums)
+  // A row too long for a 3/4 bar doesn't.
+  expect(
+    songSchema.safeParse({ ...before, drums: { ...before.drums, beatsPerBar: 3 }, name: 'Long' })
+      .success
+  ).toBe(false)
+
+  store.undo()
+  expect(store.toSongDoc()).toStrictEqual(before)
+  store.redo()
+  store.setBeatsPerBar(4)
+  expect(store.drums.patterns[0]?.kick).toHaveLength(32)
+  expect(hits(0, 'kick')).toStrictEqual([0, 16, 20])
+  expect(store.toSongDoc().drums).not.toHaveProperty('beatsPerBar')
+})
+
+test('the default groove becomes a waltz in 3/4, and back', () => {
+  const store = new SongStore()
+  store.setBeatsPerBar(3)
+  expect(store.drums.patterns[0]).toStrictEqual(DEFAULT_WALTZ)
+  store.setGrid(1, 12)
+  expect(store.drums.patterns[1]?.kick).toHaveLength(9)
+  store.setBeatsPerBar(4)
+  expect(store.drums.patterns[0]).toStrictEqual(DEFAULT_PATTERN)
+  expect(store.drums.patterns[1]?.kick).toHaveLength(12)
 })

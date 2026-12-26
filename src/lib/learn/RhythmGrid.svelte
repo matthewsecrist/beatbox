@@ -47,6 +47,7 @@
         current = -1
       }
     })
+    transport.setBeatsPerBar(4) // a 3/4 song may have been open before
     transport.setBpm(bpm)
     drums.start(pattern)
     playing = true

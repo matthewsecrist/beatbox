@@ -138,3 +138,30 @@ test("a fill is announced just before its section's last bar, after the section'
   arranger.tick()
   expect(heard.filter((h) => typeof h !== 'number')).toHaveLength(2)
 })
+
+test('in 3/4 sections and fills count three beats a bar', () => {
+  const clock = { currentTime: 0 }
+  const transport = createTransport(() => clock as unknown as BaseAudioContext)
+  transport.setBeatsPerBar(3)
+  transport.setBpm(120) // 1.5 s per bar; the grid starts at 0.05 s
+  const scenes: Scene[] = []
+  const fills: Fill[] = []
+  const arranger = createArranger({
+    onFill: (f) => fills.push(f),
+    onScene: (s) => scenes.push(s),
+    transport
+  })
+  arranger.start([
+    { bars: 2, drums: true, fill: true, pads: [], pattern: 1 },
+    { bars: 1, pads: [] }
+  ])
+
+  clock.currentTime = 3.1 // just into the second section
+  expect(arranger.tick()).toStrictEqual({ bar: 1, index: 1 })
+  expect(scenes.map((s) => [s.beat, s.end])).toStrictEqual([
+    [0, 6],
+    [6, 9]
+  ])
+  expect(fills).toStrictEqual([{ beat: 3, pattern: 1 }])
+  expect(transport.nextBar()).toBe(9)
+})

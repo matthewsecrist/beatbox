@@ -2,7 +2,7 @@
   import { Play, Square, X } from '@lucide/svelte'
   import { onMount, untrack } from 'svelte'
 
-  import type { Loop, NoteBend } from './types.js'
+  import type { BeatsPerBar, Loop, NoteBend } from './types.js'
 
   import { HELP } from './help.js'
   import Info from './Info.svelte'
@@ -19,12 +19,12 @@
     snap,
     snapDown
   } from './synth/notes.js'
-  import { BEATS_PER_BAR } from './transport.js'
 
   // Note editor for one loop pad. Opens on `loop` and reports every finished edit
   // as a whole new loop through `onchange`; when `loop` changes from outside (undo,
   // redo), it reloads the notes from it.
   let {
+    beatsPerBar,
     bpm,
     loop,
     onchange,
@@ -35,6 +35,8 @@
     position,
     slot
   }: {
+    // The song's time signature.
+    beatsPerBar: BeatsPerBar
     // Current song tempo; used for loops recorded before tempo sync.
     bpm: number
     loop: Loop
@@ -68,7 +70,7 @@
   ]
 
   let tempo = untrack(() => loop.bpm ?? bpm)
-  let view: NoteLoop = $state(untrack(() => notesFromLoop(loop, tempo)))
+  let view: NoteLoop = $state(untrack(() => notesFromLoop(loop, tempo, beatsPerBar)))
   // The last loop sent up, as JSON: when `loop` comes back different (undo, redo),
   // the notes are reloaded from it.
   let sent = untrack(() => JSON.stringify(loop))
@@ -79,7 +81,7 @@
   // Length of the next drawn note: the last one drawn or resized.
   let drawLength = $state(0.25)
 
-  const bars = $derived(view.beats / BEATS_PER_BAR)
+  const bars = $derived(view.beats / beatsPerBar)
   const pitches = Array.from({ length: HIGHEST - LOWEST + 1 }, (_, i) => HIGHEST - i)
   const noteName = (midi: number) =>
     (NOTE_NAMES[midi % 12] ?? '') + String(Math.floor(midi / 12) - 1)
@@ -114,7 +116,7 @@
   }
 
   function setBars(n: number) {
-    const beats = Math.min(MAX_BARS, Math.max(1, n)) * BEATS_PER_BAR
+    const beats = Math.min(MAX_BARS, Math.max(1, n)) * beatsPerBar
     view = { beats, notes: fitToLength(view.notes, beats) }
     commit()
   }
@@ -161,7 +163,7 @@
     sent = json
     untrack(() => {
       tempo = loop.bpm ?? bpm
-      view = notesFromLoop(loop, tempo)
+      view = notesFromLoop(loop, tempo, beatsPerBar)
       selected = null
       drag = null
     })

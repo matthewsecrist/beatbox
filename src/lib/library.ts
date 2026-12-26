@@ -1,7 +1,15 @@
 import type { BeatTracks } from './library_items.js'
-import type { DrumPattern, DrumStep, Loop, NoteBend, SynthParams, TrackId } from './types.js'
+import type {
+  BeatsPerBar,
+  DrumPattern,
+  DrumStep,
+  Loop,
+  NoteBend,
+  SynthParams,
+  TrackId
+} from './types.js'
 
-import { STEPS } from './drums/engine.js'
+import { STEPS, stepsPerBar } from './drums/engine.js'
 import { TRACKS } from './drums/kits.js'
 import { BEAT_SPECS, LOOP_SPECS } from './library_items.js'
 import { STEP } from './song.svelte.js'
@@ -32,6 +40,8 @@ export type LibraryLoop = LibraryCommon & {
 
 interface LibraryCommon {
   bars: number
+  // Time signature it's written in: only songs in the same one can use it.
+  beatsPerBar: BeatsPerBar
   genre: string
   instrument: string
   name: string
@@ -46,15 +56,19 @@ const STEP_BEATS = BEATS_PER_BAR / STEPS
 const GHOST = 0.5
 
 // Reads a loop score (see `library_items.ts`) into notes; throws on a bad note or
-// a bar that isn't 16 steps, so a typo fails as soon as the module loads.
-export function parseScore(score: string): Pick<LibraryLoop, 'bars' | 'notes'> {
+// a bar of the wrong length (16 steps, or 12 in 3/4), so a typo fails as soon as the module loads.
+export function parseScore(
+  score: string,
+  beatsPerBar: BeatsPerBar = BEATS_PER_BAR
+): Pick<LibraryLoop, 'bars' | 'notes'> {
+  const perBar = stepsPerBar(STEPS, beatsPerBar)
   const bars = score.split('|').map((bar) => bar.trim().split(/\s+/))
   const notes: LibraryNote[] = []
   let held: LibraryNote[] = []
   // Held notes marked `~`: they overlap the next note, so it glides from them.
   let sliding = false
   bars.forEach((steps, b) => {
-    if (steps.length !== STEPS) throw new Error(`Bar ${b + 1} has ${steps.length} steps: ${score}`)
+    if (steps.length !== perBar) throw new Error(`Bar ${b + 1} has ${steps.length} steps: ${score}`)
     steps.forEach((step, s) => {
       if (step === '-') {
         for (const note of held) note[2] += STEP_BEATS
@@ -73,7 +87,7 @@ export function parseScore(score: string): Pick<LibraryLoop, 'bars' | 'notes'> {
       held = []
       sliding = slide
       for (const midi of next) {
-        const note: LibraryNote = [midi, (b * STEPS + s) * STEP_BEATS, STEP_BEATS]
+        const note: LibraryNote = [midi, (b * perBar + s) * STEP_BEATS, STEP_BEATS]
         if (ghost) note[3] = GHOST
         notes.push(note)
         held.push(note)
@@ -104,13 +118,20 @@ const BEAT_MARKS: Record<string, Partial<DrumStep>> = {
 }
 
 export const LIBRARY: LibraryItem[] = [
-  ...LOOP_SPECS.map(({ score, sound, ...spec }): LibraryLoop => {
+  ...LOOP_SPECS.map(({ beatsPerBar = BEATS_PER_BAR, score, sound, ...spec }): LibraryLoop => {
     const preset = FACTORY_PRESETS.find((p) => p.name === sound)
     if (!preset) throw new Error(`No factory preset “${sound}”`)
-    return { ...spec, ...parseScore(score), params: preset.params, sound, type: 'Loop' }
+    return {
+      ...spec,
+      ...parseScore(score, beatsPerBar),
+      beatsPerBar,
+      params: preset.params,
+      sound,
+      type: 'Loop'
+    }
   }),
-  ...BEAT_SPECS.map((spec): LibraryBeat => {
-    const beat: LibraryBeat = { ...spec, bars: 1, instrument: 'Drums', type: 'Beat' }
+  ...BEAT_SPECS.map(({ beatsPerBar = BEATS_PER_BAR, ...spec }): LibraryBeat => {
+    const beat: LibraryBeat = { ...spec, bars: 1, beatsPerBar, instrument: 'Drums', type: 'Beat' }
     beatPattern(beat) // a bad mark or length fails as soon as the module loads
     return beat
   })
@@ -126,18 +147,22 @@ export const FACETS = [
 
 export type FacetKey = (typeof FACETS)[number]['key']
 
-// A facet's labels, in alphabetical order, with how many items have each.
-export function facetOptions(value: (item: LibraryItem) => string): [string, number][] {
+// A facet's labels among `items`, in alphabetical order, with how many have each.
+export function facetOptions(
+  items: LibraryItem[],
+  value: (item: LibraryItem) => string
+): [string, number][] {
   const counts = new Map<string, number>()
-  for (const item of LIBRARY) counts.set(value(item), (counts.get(value(item)) ?? 0) + 1)
+  for (const item of items) counts.set(value(item), (counts.get(value(item)) ?? 0) + 1)
   return [...counts].sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
 }
 
 export const barsLabel = (bars: number): string => `${bars} bar${bars === 1 ? '' : 's'}`
 
-export function beatPattern({ name, tracks }: LibraryBeat): DrumPattern {
-  const row = (line = '.'.repeat(STEPS)): DrumPattern[TrackId] => {
-    if (line.length !== STEPS) throw new Error(`${name}: “${line}” isn't ${STEPS} steps`)
+export function beatPattern({ beatsPerBar, name, tracks }: LibraryBeat): DrumPattern {
+  const steps = stepsPerBar(STEPS, beatsPerBar)
+  const row = (line = '.'.repeat(steps)): DrumPattern[TrackId] => {
+    if (line.length !== steps) throw new Error(`${name}: “${line}” isn't ${steps} steps`)
     return [...line].map((mark) => {
       const step = BEAT_MARKS[mark]
       if (!step) throw new Error(`${name}: unknown beat mark “${mark}” in “${line}”`)
@@ -171,14 +196,14 @@ export function filterLibrary(
 
 // The loop for pad `slot`, at the song tempo `bpm`.
 export function libraryLoop(
-  { bars, bends, notes, params }: LibraryLoop,
+  { bars, beatsPerBar, bends, notes, params }: LibraryLoop,
   slot: number,
   bpm: number
 ): Loop {
   return loopFromNotes(
     { bpm, events: [], length: 0, params, slot },
     {
-      beats: bars * BEATS_PER_BAR,
+      beats: bars * beatsPerBar,
       notes: notes.map(([midi, start, length, velocity = 1], id) => ({
         ...(bends?.[start] ? { bend: bends[start] } : {}),
         id,

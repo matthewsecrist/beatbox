@@ -58,6 +58,7 @@ test('every synth, chord/arp and effects setting, and every panel, has a plain-E
       'step_lock'
     ],
     'tap_tempo',
+    'time_signature',
     // Arrangement
     'pad_once',
     'section_bpm',
