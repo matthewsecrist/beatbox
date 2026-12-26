@@ -4,6 +4,7 @@ import type {
   DrumPattern,
   DrumStep,
   Loop,
+  Lyrics,
   NoteBend,
   SynthParams,
   TrackId
@@ -16,6 +17,7 @@ import { STEP } from './song.svelte.js'
 import { FACTORY_PRESETS } from './synth/factory_presets.js'
 import { loopFromNotes } from './synth/notes.js'
 import { BEATS_PER_BAR } from './transport.js'
+import { syllabify } from './vocals/lyrics.js'
 
 // Premade loops and beats for the Loop Browser, built from the content in
 // `library_items.ts` (which documents its notation). A loop becomes a pad's loop
@@ -30,6 +32,8 @@ export type LibraryItem = LibraryBeat | LibraryLoop
 
 export type LibraryLoop = LibraryCommon & {
   bends?: Record<number, NoteBend>
+  // Its notes sing these, a syllable each, in order.
+  lyrics?: Lyrics
   // [midi, start, length, velocity?], start and length in beats; no velocity is full.
   notes: LibraryNote[]
   params: Partial<SynthParams>
@@ -118,18 +122,31 @@ const BEAT_MARKS: Record<string, Partial<DrumStep>> = {
 }
 
 export const LIBRARY: LibraryItem[] = [
-  ...LOOP_SPECS.map(({ beatsPerBar = BEATS_PER_BAR, score, sound, ...spec }): LibraryLoop => {
-    const preset = FACTORY_PRESETS.find((p) => p.name === sound)
-    if (!preset) throw new Error(`No factory preset “${sound}”`)
-    return {
-      ...spec,
-      ...parseScore(score, beatsPerBar),
-      beatsPerBar,
-      params: preset.params,
-      sound,
-      type: 'Loop'
+  ...LOOP_SPECS.map(
+    ({ beatsPerBar = BEATS_PER_BAR, lyrics, score, sound, ...spec }): LibraryLoop => {
+      const preset = FACTORY_PRESETS.find((p) => p.name === sound)
+      if (!preset) throw new Error(`No factory preset “${sound}”`)
+      const parsed = parseScore(score, beatsPerBar)
+      if (lyrics && lyrics.syllables.length !== parsed.notes.length)
+        throw new Error(`${spec.name}: a syllable for every note`)
+      return {
+        ...spec,
+        ...(lyrics && {
+          lyrics: {
+            syllables: lyrics.syllables.flatMap(([text, pronunciation]) =>
+              syllabify(pronunciation).map((s) => ({ ...s, text }))
+            ),
+            text: lyrics.text
+          }
+        }),
+        ...parsed,
+        beatsPerBar,
+        params: preset.params,
+        sound,
+        type: 'Loop'
+      }
     }
-  }),
+  ),
   ...BEAT_SPECS.map(({ beatsPerBar = BEATS_PER_BAR, ...spec }): LibraryBeat => {
     const beat: LibraryBeat = { ...spec, bars: 1, beatsPerBar, instrument: 'Drums', type: 'Beat' }
     beatPattern(beat) // a bad mark or length fails as soon as the module loads
@@ -196,12 +213,12 @@ export function filterLibrary(
 
 // The loop for pad `slot`, at the song tempo `bpm`.
 export function libraryLoop(
-  { bars, beatsPerBar, bends, notes, params }: LibraryLoop,
+  { bars, beatsPerBar, bends, lyrics, notes, params }: LibraryLoop,
   slot: number,
   bpm: number
 ): Loop {
   return loopFromNotes(
-    { bpm, events: [], length: 0, params, slot },
+    { bpm, events: [], length: 0, ...(lyrics && { lyrics }), params, slot },
     {
       beats: bars * beatsPerBar,
       notes: notes.map(([midi, start, length, velocity = 1], id) => ({
@@ -210,6 +227,7 @@ export function libraryLoop(
         length,
         midi,
         start,
+        ...(lyrics && { syllable: id }),
         velocity
       }))
     },

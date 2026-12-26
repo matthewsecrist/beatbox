@@ -66,14 +66,18 @@ export function presetLabels(item: PresetItem, key: PresetFacet): string[] {
 }
 
 // Keep a selected loop's notes, velocities and recorded tempo, but audition only
-// the new preset's sound. With no selected loop, play a two-beat example note.
+// the new preset's sound (its words are left out, or the voice would hide it). With no selected loop, play a two-beat example note.
 export function presetPreviewLoop(
   params: Partial<SynthParams>,
   bpm: number,
   selected: Loop | null,
   midi: number
 ): Loop {
-  if (selected) return { ...selected, params }
+  if (selected) {
+    const loop: Loop = { ...selected, params }
+    delete loop.lyrics
+    return loop
+  }
   return loopFromNotes(
     { bpm, events: [], length: 0, params, slot: 0 },
     { beats: 4, notes: [{ id: 0, length: 2, midi, start: 0, velocity: 1 }] },

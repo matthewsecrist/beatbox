@@ -204,7 +204,7 @@ export const HELP = {
     'Two more sounds to mix in with the oscillators: a deep sub underneath for weight, and noise on top for breath and hiss. Both are off until you turn them up.',
   panel_unison: 'Stack copies of both oscillators for a fuller sound. Sub and noise stay single.',
   panel_voice:
-    "Type words and press Speak to hear a robot say them. Commas and full stops make it pause. Your browser builds the voice from buzzes and hisses, with no recordings, and your words never leave your device. It's just for trying words out: they aren't saved with the song. If a made-up word comes out wrong, try spelling it the way it sounds.",
+    "Type words and press Speak to hear a robot say them. Commas and full stops make it pause. Your browser builds the voice from buzzes and hisses, with no recordings, and your words never leave your device. It's just for trying words out: to sing them in your song, open a pad in the piano roll and type them under Lyrics. If a made-up word comes out wrong, try spelling it the way it sounds.",
   pitch_env_amount:
     'How far off each note starts, in semitones (12 is an octave). Above zero it starts high and swoops down; below zero it starts low and swoops up. Off keeps notes on pitch.',
   pitch_env_decay:
@@ -227,6 +227,8 @@ export const HELP = {
     'Where this note starts before sliding onto its written pitch, in semitones (12 is an octave). Negative starts below and scoops up; positive starts above and falls down. 0 turns the bend in off.',
   roll_bend_out:
     'Where this note ends after sliding away from its written pitch, in semitones (12 is an octave). Negative dives down; positive climbs up. 0 turns the bend out off.',
+  roll_lyrics:
+    "Makes a robot sing this loop. Draw a note for each syllable, type the words and press Sing: “hello robot” needs four notes. The row underneath shows which syllable goes on which note. Move, stretch or bend a note and its word follows, holding the vowel on long notes. To sing only some notes, press Pick notes and click them; the rest keep the pad's sound. Notes around C3 to C4 are the easiest to understand. The words are saved with the loop.",
   section_bpm:
     "How fast this section goes, in beats per minute. Leave it empty to play it at the song tempo. Slow a bridge right down, or speed up a final chorus: when the song gets there, everything switches to this speed on the section's first beat, and back afterwards.",
   section_fill:

@@ -1,5 +1,6 @@
 import type { Transport } from '../transport.js'
 import type { Loop, LoopEvent, NoteBend } from '../types.js'
+import type { SungSyllable } from '../vocals/singing.js'
 import type { Synth } from './engine.js'
 
 import { bendDurations } from './notes.js'
@@ -10,6 +11,8 @@ import { bendDurations } from './notes.js'
 // were recorded at (`bpm`); playback converts to beats, so loops follow tempo
 // changes and stay locked to the drums.
 export const LOOKAHEAD = 0.1
+// Sung notes closer than this run together, without a breath between them.
+const JOINED = 0.03 // s
 const LATE_PRESS = 0.25 // beats (a 16th note)
 
 export interface Player {
@@ -26,7 +29,7 @@ export interface Player {
 // from a bar line. Loops saved before tempo sync have no `bpm`; they're taken to be
 // at the tempo in effect when they start. A one-shot (`once`) plays to the end of
 // its initial cycle, including only the remainder when started with an offset.
-export type PlayerLoop = Pick<Loop, 'bpm' | 'events' | 'length' | 'once' | 'params'>
+export type PlayerLoop = Pick<Loop, 'bpm' | 'events' | 'length' | 'lyrics' | 'once' | 'params'>
 
 export interface Recorder {
   finish(): null | Take
@@ -59,7 +62,7 @@ export function createPlayer(
 ): Player {
   let loop = initial
   let lengthBeats = 0
-  let events: (LoopEvent & { beat: number; end: number })[] = []
+  let events: (LoopEvent & { beat: number; end: number; sung?: SungSyllable })[] = []
   let playing = false
   let startBeat = 0
   let launchBeat = 0
@@ -89,6 +92,22 @@ export function createPlayer(
       if (previous) previous.end = Math.min(event.beat, lengthBeats)
       if (event.on) held.set(event.midi, event)
       else held.delete(event.midi)
+    }
+    // One voice sings: a syllable ends where the next begins, and runs into it when
+    // there's no rest between them.
+    let last: (typeof events)[number] | undefined
+    for (const event of events) {
+      const syllable = event.on && loop.lyrics?.syllables[event.syllable ?? -1]
+      if (!syllable) continue
+      event.sung = { ...syllable }
+      if (last?.sung && last.beat < event.beat) {
+        last.end = Math.min(last.end, event.beat)
+        if (event.beat - last.end < JOINED * toBeats) {
+          last.sung.after = syllable
+          event.sung.before = { phonemes: last.sung.phonemes, stress: last.sung.stress }
+        }
+      }
+      last = event
     }
     // Old takes may leave notes held across cycles. Only bent notes need a real
     // note-off at their implied loop-end, where their outgoing ramp lands.
@@ -133,7 +152,10 @@ export function createPlayer(
     setLoop(next: PlayerLoop): void {
       // Only the sound changed: notes already sounding take it on, nothing restarts.
       const sameNotes =
-        next.events === loop.events && next.length === loop.length && next.bpm === loop.bpm
+        next.events === loop.events &&
+        next.length === loop.length &&
+        next.lyrics === loop.lyrics &&
+        next.bpm === loop.bpm
       const onceChanged = !!next.once !== !!loop.once
       loop = next
       if (sameNotes) {
@@ -238,7 +260,7 @@ export function createPlayer(
             })
           }
         }
-        synth.noteOn(e.midi, at, key, loop.params, e.velocity, bend, duration)
+        synth.noteOn(e.midi, at, key, loop.params, e.velocity, bend, duration, e.sung)
         sounding.add(key)
       } else {
         synth.noteOff(key, at)

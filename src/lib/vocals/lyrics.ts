@@ -103,13 +103,8 @@ const clusters = new Set([
   'V Y'
 ])
 
-function onsetLength(phones: Phoneme[]): number {
-  for (const n of [3, 2])
-    if (phones.length >= n && clusters.has(phones.slice(-n).join(' '))) return n
-  return phones.at(-1) === 'NG' ? 0 : 1
-}
-
-function syllabify(input: string): Syllable[] {
+// A pronunciation in CMU's notation as syllables.
+export function syllabify(input: string): Syllable[] {
   const result: Syllable[] = []
   let pending: Phoneme[] = []
   for (const token of input.trim().toUpperCase().split(/\s+/)) {
@@ -139,6 +134,12 @@ function syllabify(input: string): Syllable[] {
   if (last) last.phonemes = last.phonemes.concat(pending)
   else result.push({ phonemes: pending, stress: 0 })
   return result
+}
+
+function onsetLength(phones: Phoneme[]): number {
+  for (const n of [3, 2])
+    if (phones.length >= n && clusters.has(phones.slice(-n).join(' '))) return n
+  return phones.at(-1) === 'NG' ? 0 : 1
 }
 
 const spelling: Record<string, string> = {

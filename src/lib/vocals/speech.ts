@@ -1,4 +1,4 @@
-import { type LyricToken, type Phoneme, VOWELS } from './lyrics.js'
+import { type LyricToken, type Phoneme, type Syllable, VOWELS } from './lyrics.js'
 
 // A formant speech synthesizer: a buzz (voicing) and noise (breath) shaped by the
 // moving resonances of a vocal tract, plus separately coloured noise for the hiss of
@@ -151,7 +151,8 @@ const DURATIONS: Record<Phoneme, number> = {
 }
 
 const VOWEL_SET: ReadonlySet<string> = new Set(VOWELS)
-const STOPS: ReadonlySet<Phoneme> = new Set(['B', 'CH', 'D', 'G', 'JH', 'K', 'P', 'T'])
+export const isVowel = (phoneme: Phoneme): boolean => VOWEL_SET.has(phoneme)
+export const STOPS: ReadonlySet<Phoneme> = new Set(['B', 'CH', 'D', 'G', 'JH', 'K', 'P', 'T'])
 const VOICED_STOPS: ReadonlySet<Phoneme> = new Set(['B', 'D', 'G', 'JH'])
 const NASALS: ReadonlySet<Phoneme> = new Set(['M', 'N', 'NG'])
 const SONORANTS: ReadonlySet<Phoneme> = new Set(['L', 'R', 'W', 'Y'])
@@ -170,6 +171,17 @@ const STRESS = {
 } as const
 
 const NEUTRAL: Tract = [500, 1500, 2500, 80, 100, 160]
+
+// What surrounds a timeline, and what it's sung on.
+export interface Voicing {
+  // The sounds it runs on from and into without a breath, which its ends bend towards.
+  after?: Segment | undefined
+  before?: Segment | undefined
+  // Hz at a time in seconds, in place of the segments' own pitches.
+  pitchAt?: (time: number) => number
+  // Seconds it rings on past its last segment.
+  tail?: number
+}
 
 // Noise through a band-pass whose peak keeps the same level at any width.
 class Band {
@@ -247,12 +259,15 @@ export function planSpeech(tokens: LyricToken[]): Segment[] {
       continue
     }
     for (const { phonemes, stress } of token.syllables)
-      for (const phoneme of phonemes)
-        phrase.push({ nucleus: VOWEL_SET.has(phoneme), phoneme, stress })
+      for (const phoneme of phonemes) phrase.push({ nucleus: isVowel(phoneme), phoneme, stress })
   }
   flush()
   return out
 }
+
+// The timeline of one syllable on its own, at the lengths it's spoken with.
+export const planSyllable = ({ phonemes, stress }: Syllable): Segment[] =>
+  planPhrase(phonemes.map((phoneme) => ({ nucleus: isVowel(phoneme), phoneme, stress })))
 
 function planPhrase(sounds: Sound[]): Segment[] {
   const lastNucleus = sounds.findLastIndex((s) => s.nucleus)
@@ -374,14 +389,30 @@ const PEAK = 0.7
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const ease = (t: number) => t * t * (3 - 2 * t)
 
-// Renders a timeline to samples at SPEECH_RATE, peaking at PEAK. The noise is
-// seeded, so the same phrase always sounds (and tests) the same.
+// Renders a timeline to samples at SPEECH_RATE, peaking at PEAK.
 export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
+  const out = synthesize(plan)
+  let peak = 0
+  for (const x of out) peak = Math.max(peak, Math.abs(x))
+  if (peak > 0) for (let i = 0; i < out.length; i++) out[i] = ((out[i] ?? 0) / peak) * PEAK
+  return out
+}
+
+// A timeline's samples at whatever level they come out. The noise is seeded, so the
+// same phrase always sounds (and tests) the same.
+export function synthesize(
+  plan: Segment[],
+  { after, before: lead, pitchAt, tail = 0.04 }: Voicing = {}
+): Float32Array<ArrayBuffer> {
   const last = plan.at(-1)
   if (!last) return new Float32Array(0)
   const segments = [
     ...plan,
-    segment(null, last.tract, last.pitch, { duration: 0.04, fade: 0.03, firmness: 0 })
+    segment(null, after?.tract ?? last.tract, last.pitch, {
+      duration: tail,
+      fade: tail * 0.75,
+      firmness: after?.firmness ?? 0
+    })
   ]
   const ends: number[] = []
   let total = 0
@@ -405,15 +436,17 @@ export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
   let seed = 1
   let phase = 0
   let index = 0
-  let peak = 0
   let previous = 0
   for (let start = 0; start < out.length; start += frame) {
     const time = start / SPEECH_RATE
     while (index < segments.length - 1 && time >= (ends[index] ?? 0)) index++
     const now = segments[index] ?? last
-    const before = segments[index - 1]
+    const before = segments[index - 1] ?? lead
     const into = time - (ends[index] ?? 0) + now.duration
     const tract = tractAt(now, before, segments[index + 1], into)
+    // Sung high, the mouth opens so its first resonance keeps up with the note.
+    const sung = pitchAt && Math.min(pitchAt(time), SPEECH_RATE * 0.4)
+    if (sung) tract[0] = Math.max(tract[0] ?? 0, sung)
     formants.forEach((f, i) => f.tune(tract[i] ?? 0, tract[i + 3] ?? 100))
 
     // Levels follow the segment, fading in from the one before (or from silence).
@@ -422,7 +455,8 @@ export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
     const breath = mix(before?.breath ?? 0, now.breath, t) * BREATH
     const nasal = mix(before?.nasal ?? 0, now.nasal, t)
     nasalZero.tune(NASAL_HZ + NASAL_NOTCH * nasal, 100)
-    const step = mix(before?.pitch ?? now.pitch, now.pitch, Math.min(1, into / 0.03)) / SPEECH_RATE
+    const step =
+      (sung ?? mix(before?.pitch ?? now.pitch, now.pitch, Math.min(1, into / 0.03))) / SPEECH_RATE
     const old = before?.noise ?? SILENT
     const colour = now.noise === SILENT ? old : now.noise
     low.tune(colour[0], colour[1])
@@ -451,10 +485,8 @@ export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
       const hiss = low.next(noise) * lowLevel + high.next(noise) * highLevel + noise * flat
       x += hiss * HISS * (voice > 0.1 && open > 1 ? 0.5 : 1)
       out[i] = x
-      peak = Math.max(peak, Math.abs(x))
     }
   }
-  if (peak > 0) for (let i = 0; i < out.length; i++) out[i] = ((out[i] ?? 0) / peak) * PEAK
   return out
 }
 

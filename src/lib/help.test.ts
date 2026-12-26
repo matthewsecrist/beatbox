@@ -62,6 +62,7 @@ test('every synth, chord/arp and effects setting, and every panel, has a plain-E
     ],
     'tap_tempo',
     'time_signature',
+    'roll_lyrics',
     // Arrangement
     'pad_once',
     'section_bpm',

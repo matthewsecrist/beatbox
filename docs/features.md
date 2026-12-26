@@ -215,6 +215,29 @@ Stop, silences it at once. Punctuation makes it pause. It plays at the synth's
 **Volume**, through the synth's **Mix** tab and sends. The words are a preview: they
 aren't saved with the song. See [how the voice works](lyrics.md#speech).
 
+### Singing
+
+The robot can sing a loop. Open a pad in the piano roll, draw a note for each
+syllable, type the words under **Lyrics** and press **Sing**. “Hello robot” needs
+four notes.
+
+- The row under the words shows which note each syllable goes on, in order. Too few
+  notes, or notes that start together, are pointed out and **Sing** waits until
+  they're fixed, so no word is dropped. Spare notes keep the pad's sound.
+- To sing only some notes, press **Pick notes** and click them (or press Enter on
+  one). **Use every note** goes back.
+- Each word stays with its note: move, stretch, bend or change its velocity and the
+  voice follows. Long notes hold the vowel, and short ones squeeze the consonants.
+  Deleting a note leaves its syllable in the row, marked **no note**.
+- One voice sings, so a syllable ends where the next one starts. Leave a gap for a rest.
+- Sung notes go through the pad's FX and pan, but not its oscillators, filter,
+  envelopes or LFOs.
+- The words (up to 500 characters) are saved with the loop, and shared songs sing too.
+  **Remove lyrics** gives the notes back to the pad's sound.
+
+Notes around C3 to C4 are the easiest to understand. Hear it in the Loop Browser's
+Hello Robot loop, or in the Acid Sunrise example. See [how singing works](lyrics.md#singing).
+
 ## ⓘ explanations
 
 Every synth sound control and panel, the Chord/Arp bar, the
