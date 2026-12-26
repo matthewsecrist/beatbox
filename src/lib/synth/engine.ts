@@ -456,7 +456,7 @@ export function createSynth(
   initialParams: null | Partial<SynthParams>,
   getCtx: () => BaseAudioContext = getContext,
   output?: () => AudioNode
-): Synth {
+): Synth & { voiceCounts(): { alive: number; held: number } } {
   let params: SynthParams = { ...DEFAULT_PARAMS, ...initialParams }
   let bpm = 110
   let ctx: BaseAudioContext | null = null
@@ -1052,7 +1052,8 @@ export function createSynth(
     setOwnParams,
     setParams,
     setTempo,
-    stopAutomation
+    stopAutomation,
+    voiceCounts: () => ({ alive: alive.size, held: voices.size })
   }
 }
 

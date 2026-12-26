@@ -1,0 +1,69 @@
+# Synth voice benchmark (#122)
+
+Run `npm ci`, then `npm run bench:synth` and open the printed origin plus
+`/benchmark.html`. This is a standalone development page. It needs no database.
+For Android Chrome, forward port 5173 over USB with `adb reverse tcp:5173 tcp:5173`
+and use localhost. For Safari on iPhone use a trusted HTTPS development origin
+(Web Audio worklets require a secure context).
+
+1. Record commit, device model, OS, browser version, power mode and audio output.
+   Close other workloads, lower volume, keep the tab visible and run Classic default
+   three times. Copy each JSON result and note audible clicks, gaps or distortion.
+2. Repeat on the same hardware with factory sounds as they ship. Record the exact
+   preset and settings for stacked unison (#47), moving vowels (#116), choir (#119)
+   and simultaneous scans on both oscillators (#117 and #120). Verify both scans
+   are actually active. Keep these rows pending until those patches exist.
+3. For an end-to-end check, loop a two-note octave on each of eight pads at
+   120 BPM, play repeated four-note chords over them and stop mid-chord.
+   Check for stuck notes, replay and compare memory after five cycles. Profile
+   audio render capacity in browser audio tools where available. Repeat in
+   low CPU mode separately.
+
+## What the page measures
+
+The engine receives eight independent pad sources with their own patch and
+a four-note keyboard chord every 500 ms for 16 beats. Each burst asks for
+20 notes, forcing four steals at the 16 held-note limit. Gates last about
+250 ms with a fixed 750 ms release and reduced master volume. This isolates
+the synth from the arranger, UI and shared mixer.
+
+- Held counts exclude releases. Alive counts include tails and voices awaiting
+  cleanup callbacks. Counts are sampled after each burst. Check remaining voices
+  and output before closing the context. Long preset effects can ring beyond the
+  silence check even when voices are gone.
+- Late counts starts over 20 ms behind schedule. Scheduling measures main-thread
+  note creation. Offline timing covers one second of Strings at 48 kHz. Neither
+  measures real-time audio thread CPU. Underruns come from browser playback
+  stats. Null means unavailable.
+- Heap samples are JS bytes before playback, at stop and after drain. GC timing
+  varies and native audio buffers are excluded. A single increase cannot
+  establish a leak. Compare repeated runs and retained objects.
+
+## Classic baseline on d1dde9a with counters
+
+Debian 13 cloud VM, AMD EPYC 9V74, two CPU quota, headless Chromium 156
+with precise heap reporting, virtual output at 44.1 kHz. Three fresh sessions.
+
+| Run | Median / worst scheduling (ms) | Underruns | Heap change after drain (bytes) | Offline render (ms) |
+| --- | ------------------------------ | --------- | ------------------------------- | ------------------- |
+| 1   | 19.65 / 89.4                   | 176       | +428982                         | 17.7                |
+| 2   | 16.90 / 62.8                   | 94        | +913302                         | 21.4                |
+| 3   | 14.30 / 132.6                  | 183       | +933038                         | 40.6                |
+
+All runs peaked at 16 held and 52 alive, had zero late starts and returned
+to zero held, zero alive and silent output by the drain check. In a separate
+run during linting, 64 voices remained after 1.5 wall seconds. The page now
+also waits for 1.5 audio seconds (six wall seconds maximum) to distinguish
+a delayed audio clock from missing cleanup. Underruns mean this host cannot
+certify glitch-free playback. Physical devices and listening checks remain pending.
+
+A separate offline comparison against the unmodified commit matched all
+48,000 samples for Strings, Deep Sub and Electric Piano (MIDI 60, release at
+0.75 s). Strings quarter-second RMS was 0.02084, 0.05974, 0.07025, 0.05683.
+Compare within the same browser version.
+
+Keep the 16 held-note cap. With two classic tone oscillators per voice, 52
+alive already means up to 104 tracked tone oscillators including tails.
+For #47 try a shared budget of 32 held tone oscillators first, reducing
+extra unison copies before stealing more notes. Track tails separately and
+retest on physical devices before increasing that budget. No cap changed here.
