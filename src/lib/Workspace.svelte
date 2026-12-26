@@ -41,6 +41,7 @@
   import InfoTip from './Info.svelte'
   import LoopBrowser from './LoopBrowser.svelte'
   import { keepPendingSong, takePendingSong } from './pending_song.js'
+  import { loadLowCpu, setLowCpu } from './playback_quality.js'
   import { SongStore } from './song.svelte.js'
   import Synth from './Synth.svelte'
   import { createTapTempo } from './tap_tempo.js'
@@ -61,6 +62,7 @@
   )
   // An example or a shared song opens with its name.
   let name = $state(start.song?.name ?? start.example?.name ?? start.shared?.name ?? '')
+  let lightPlayback = $state(false)
   let dirty = $state(false)
   let saving = $state(false)
   let songs = $state(start.songs)
@@ -237,6 +239,7 @@
   }
 
   onMount(() => {
+    lightPlayback = loadLowCpu()
     // Just signed in with a song made while signed out: carry on with it, unsaved.
     const pending =
       start.signedIn && !start.song && !start.example && !readOnly ? takePendingSong() : null
@@ -444,6 +447,27 @@
       <div
         class="absolute right-0 z-20 mt-2 w-[min(40rem,calc(100vw-2rem))] rounded-xl border border-zinc-700 bg-zinc-950 p-4 shadow-xl shadow-black/60 max-sm:inset-x-0 max-sm:max-h-[calc(100dvh-7rem)] max-sm:w-auto max-sm:overflow-y-auto max-sm:p-3"
       >
+        <label
+          class="mb-3 flex cursor-pointer items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900 p-3"
+        >
+          <input
+            id="low-cpu"
+            type="checkbox"
+            class="size-4 shrink-0 accent-amber-400"
+            checked={lightPlayback}
+            onchange={(e) => {
+              lightPlayback = e.currentTarget.checked
+              setLowCpu(lightPlayback)
+            }}
+          />
+          <span class="text-sm font-medium text-zinc-100">
+            Low CPU mode
+            <span class="block text-xs font-normal text-zinc-400">
+              Try this if loops crackle. New notes use less processing and may sound slightly
+              different on this device.
+            </span>
+          </span>
+        </label>
         <Effects {store} />
       </div>
     </details>
