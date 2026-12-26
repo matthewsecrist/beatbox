@@ -19,7 +19,8 @@
     "test": "vitest --run",
     "validate": "npm run format && eslint . --fix && npm run check && npm test",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "drizzle-kit migrate",
+    "bench:synth": "vite --config benchmark.config.js"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20260927.1",

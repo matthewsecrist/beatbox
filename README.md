@@ -34,6 +34,8 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 
 [docs/features.md](docs/features.md) covers every control in detail.
 
+See the [synth benchmark](docs/synth-benchmark.md) for desktop and mobile performance checks.
+
 ## Getting started
 
 Requirements: Node.js 22+.

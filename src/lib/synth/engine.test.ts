@@ -1011,3 +1011,17 @@ test('Low CPU keeps all eight pads, matching dry and wet processing for each not
     setLowCpu(false)
   }
 })
+
+test('voice budget counts held notes separately from stolen and releasing voices', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth(null, () => ctx)
+  for (let i = 0; i < 20; i++) synth.noteOn(48 + i)
+  expect(synth.voiceCounts()).toEqual({ alive: 20, held: 16 })
+  synth.allNotesOff()
+  expect(synth.voiceCounts()).toEqual({ alive: 20, held: 0 })
+  for (const node of toneOscs(nodes)) node.onended?.()
+  expect(synth.voiceCounts()).toEqual({ alive: 0, held: 0 })
+  synth.noteOn(60)
+  synth.close()
+  expect(synth.voiceCounts()).toEqual({ alive: 0, held: 0 })
+})
