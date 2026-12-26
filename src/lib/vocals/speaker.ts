@@ -1,5 +1,6 @@
 import { convertLyrics } from './lyrics.js'
-import { planSpeech, renderSpeech, SPEECH_RATE } from './speech.js'
+import { createRenderer } from './render.js'
+import { SPEECH_RATE } from './speech.js'
 
 const LEAD = 0.02 // s: scheduled just ahead, so the start is never cut off
 const FADE = 0.008 // s: stopping mid-word without a click
@@ -23,6 +24,7 @@ export function createSpeaker(
   let playing: null | { gain: GainNode; source: AudioBufferSourceNode } = null
   // Only the latest request may play: loading the dictionary takes a moment, and
   // Stop or another Speak can come first.
+  const renderer = createRenderer()
   let latest = 0
 
   function silence() {
@@ -37,6 +39,7 @@ export function createSpeaker(
 
   function stop() {
     latest++
+    renderer.cancel()
     silence()
     onstate(false)
   }
@@ -48,8 +51,12 @@ export function createSpeaker(
       const ctx = getContext()
       onstate(true)
       try {
-        const samples = renderSpeech(planSpeech(await convertLyrics(text)))
+        const words = await convertLyrics(text)
         if (request !== latest) return true
+        const samples = await renderer.run({ words })
+        if (request !== latest) return true
+        if (!samples) throw new Error('Speech rendering failed')
+        renderer.cancel()
         if (!samples.length) {
           onstate(false)
           return false

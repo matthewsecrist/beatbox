@@ -800,3 +800,33 @@ test('in 3/4 a take rounds to bars of three beats', () => {
   clock.now = 4.4 // 5.7 beats in: two bars
   expect(rec.finish()?.length).toBe(3)
 })
+
+test('a solo vocal waits for its attack, can be stopped during preparation and loops on the grid', async () => {
+  const { clock, transport } = fakeAudio()
+  const work = Promise.withResolvers<void>()
+  const synth = { ...spySynth(), prepareSung: vi.fn(() => work.promise) }
+  const loop: Loop = {
+    ...oneBar,
+    events: [
+      { midi: 60, on: true, syllable: 0, t: 0 },
+      { midi: 60, on: false, t: 1 }
+    ],
+    lyrics: { syllables: [{ phonemes: ['AA'], stress: 1, text: 'ah' }], text: 'ah' }
+  }
+  const player = createPlayer(synth, 'pad:', loop, transport)
+  expect(synth.prepareSung).toHaveBeenCalledWith(loop.lyrics?.syllables[0], 60, 1, undefined)
+  player.start()
+  expect(player.playing).toBe(true)
+  expect(transport.running).toBe(false)
+  player.stop()
+  work.resolve()
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  expect(synth.calls).toEqual([])
+  expect(player.playing).toBe(false)
+  player.start()
+  await vi.waitFor(() => expect(synth.calls).toEqual([['on', 60, 0.05]]))
+  clock.now = 2
+  player.tick()
+  expect(synth.calls.at(-1)).toEqual(['on', 60, 2.05])
+  player.stop()
+})
