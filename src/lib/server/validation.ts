@@ -11,6 +11,9 @@ const lfoTarget = z.enum(['amp', 'filter', 'pitch'])
 const lfoNote = z.enum(LFO_NOTES)
 const delayTime = z.enum(['1/2', '1/4', '1/4d', '1/8', '1/8d', '1/8t', '1/16'])
 
+// Left (-1) to right (1).
+const pan = z.number().min(-1).max(1).exactOptional()
+
 // Synth params the app knows about; anything else sent by a client is dropped.
 const params = z.object({
   attack: z.number().exactOptional(),
@@ -58,6 +61,7 @@ const params = z.object({
   osc2_level: z.number().exactOptional(),
   osc2_octave: z.number().exactOptional(),
   osc2_wave: wave.exactOptional(),
+  pan,
   pitch_env_amount: z.number().min(-48).max(48).exactOptional(),
   pitch_env_decay: z.number().min(0.001).max(2).exactOptional(),
   pluck_brightness: z.number().min(0).max(1).exactOptional(),
@@ -89,8 +93,6 @@ const steps = z
     ])
   )
   .max(96)
-
-const pan = z.number().min(-1).max(1).exactOptional()
 
 const voice = z.object({
   decay: z.number().min(0.25).max(2).exactOptional(),

@@ -96,6 +96,22 @@ test('plucked source settings roundtrip independently through presets, keyboard 
   expect(saved.loops[0]?.params).toStrictEqual(params)
 })
 
+test('a sound keeps its pan in presets, the keyboard and pads; one past either side is rejected', async () => {
+  const preset = await music.savePreset(me, { name: 'Left', params: { pan: -1 } })
+  expect((await music.getPreset(me, preset.id))?.params).toStrictEqual({ pan: -1 })
+  const created = await music.createSong(me, {
+    loops: [{ ...loop, params: { pan: 0.4 } }],
+    name: 'Wide',
+    synth: { pan: -0.4 }
+  })
+  const saved = await savedSong(created.id)
+  expect(saved.synth).toStrictEqual({ pan: -0.4 })
+  expect(saved.loops[0]?.params).toStrictEqual({ pan: 0.4 })
+  await expect(music.savePreset(me, { name: 'Far', params: { pan: 1.1 } })).rejects.toThrow(
+    InvalidError
+  )
+})
+
 test('invalid string source settings are rejected for presets, keyboard and pads', async () => {
   const created = await music.createSong(me, { name: 'Strings' })
   for (const params of [

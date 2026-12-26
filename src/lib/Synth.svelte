@@ -29,7 +29,7 @@
 
   import { crushBits } from './audio.js'
   import Channel from './Channel.svelte'
-  import { DELAY_TIMES, effects } from './effects.js'
+  import { DELAY_TIMES, effects, panLabel } from './effects.js'
   import { help } from './help.js'
   import Info from './Info.svelte'
   import PianoRoll from './PianoRoll.svelte'
@@ -634,13 +634,15 @@
     'rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-200 transition hover:border-amber-400/60 focus:border-amber-400 focus:outline-none disabled:pointer-events-none'
 </script>
 
+<!-- Double-clicking a slider with a `home` puts it back there. -->
 {#snippet slider(
   key: NumericParam,
   label: string,
   min: number,
   max: number,
   step: number,
-  format: (v: number) => string
+  format: (v: number) => string,
+  home?: number
 )}
   <label class="block space-y-1" for={'synth-' + key}>
     <span
@@ -658,6 +660,8 @@
       value={edited[key]}
       disabled={store.readOnly}
       oninput={(e) => store.setParam(key, Number(e.currentTarget.value), soundPad)}
+      ondblclick={() => home !== undefined && store.setParam(key, home, soundPad)}
+      title={home === undefined ? undefined : 'Double-click to put it back'}
       class="w-full cursor-pointer accent-amber-400 disabled:cursor-default"
     />
   </label>
@@ -1012,6 +1016,10 @@
   {@render slider('fx_delay_mix', 'Mix', 0, 1, 0.01, fmtPctOrOff)}
 {/snippet}
 
+{#snippet soundMix()}
+  {@render slider('pan', 'Pan', -1, 1, 0.05, panLabel, 0)}
+{/snippet}
+
 {#snippet room()}
   {@render slider('fx_reverb_size', 'Size', 0.3, 6, 0.1, fmtSec)}
   {@render slider('fx_reverb_mix', 'Mix', 0, 1, 0.01, fmtPctOrOff)}
@@ -1277,7 +1285,17 @@
           {@render panel('Reverb', room, 'sound_reverb')}
         </div>
       {:else}
-        <Channel instrument="synth" {store} />
+        <div class="space-y-4">
+          <div id="synth-sound-mix">
+            {@render panel(
+              soundPad === null ? 'Keyboard sound' : `Pad ${soundPad + 1} sound`,
+              soundMix,
+              'sound_mix',
+              'sm:grid-cols-2 lg:grid-cols-4'
+            )}
+          </div>
+          <Channel instrument="synth" {store} />
+        </div>
       {/if}
     </Tabs>
   </section>

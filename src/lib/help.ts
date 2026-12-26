@@ -149,6 +149,7 @@ export const HELP = {
     'The shape of the vibration, which changes the character of the sound. Sine is soft and pure, like a whistle. Tri (triangle) is a bit brighter, like a flute. Saw is buzzy and bold, like a trumpet or a big synth. Square is hollow and beepy, like an old video game.',
   pad_once:
     "A pad normally loops: it plays its notes over and over until you stop it. Click the arrow in a pad's corner (it turns into a 1) and the pad plays once instead, then stops by itself: right for a riser, a crash of sound or a one-off effect. In the arrangement it plays once from the start of each section it's in, and stays quiet for the rest.",
+  pan: "Where this sound sits between the left and right speakers. C is the middle; turning it one way fades the other side out. Each loop pad keeps its own, so you can put a guitar on the left and keys on the right: open a pad's piano roll (the pencil) to move that pad, or close it to move the keyboard. It's part of the sound, so presets bring it along. Double-click to centre it again.",
   panel_chorus:
     'The chorus makes a sound wider and richer by adding copies of it that drift slightly in and out of tune, like a choir instead of one singer. Switched to Flanger, it makes a swooshing, jet-plane sweep instead. Each instrument has its own send to it.',
   panel_crush:
@@ -170,7 +171,7 @@ export const HELP = {
   panel_master:
     'The last stop before your speakers, for the whole song: a compressor that glues everything together, a DJ filter for sweeps, then a limiter that is always on and stops the loudest peaks from distorting when lots of sounds, echoes and drive pile up.',
   panel_mix:
-    "The instrument's place in the mix. Pan sets where it sits between the left and right speakers, so instruments spread out instead of crowding the middle. The EQ is a tone control with three knobs, like on a stereo: Low for the deep bass, Mid for the middle and High for the bright top. Double-click a knob to put it back.",
+    "The instrument's place in the mix. Pan sets where it sits between the left and right speakers, so instruments spread out instead of crowding the middle. The EQ is a tone control with three knobs, like on a stereo: Low for the deep bass, Mid for the middle and High for the bright top. Double-click a knob to put it back. On the synth, this moves the keyboard and every loop pad together.",
   panel_osc:
     'An oscillator is the part that actually makes the sound: it vibrates really fast, like a guitar string. The synth has two, and you hear them mixed together.',
   panel_pitch_env:
@@ -187,6 +188,8 @@ export const HELP = {
     "This sound's own bitcrusher: it makes it sound like it's coming out of an old computer or game console, rounding the sound off into a few steps for grit and fizz. Great for chiptune leads and lo-fi keys.",
   panel_sound_delay:
     "This sound's own echo, on top of the song's shared one. It's part of the sound, so presets and loop pads keep their own echo.",
+  panel_sound_mix:
+    "Where the sound you're editing sits: the keyboard's, or one loop pad's while its piano roll is open. Whole synth, below, then moves and shapes the whole synth together, on top of this.",
   panel_sound_reverb:
     "This sound's own room sound, on top of the song's shared reverb. It's part of the sound, so presets and loop pads keep their own room.",
   panel_sub_noise:
@@ -251,7 +254,7 @@ export const HELP = {
   synth_filter:
     'Opens or closes the filter on every synth sound at once, the keys and all the loop pads, by up to 4 octaves each way. 0 leaves each sound as it is; below 0 makes them darker and more muffled, above 0 brighter. Ramp it up over a section for a build-up that opens the sound, or down for a breakdown.',
   synth_pan:
-    'Where the synth (and the loop pads) sits between the left and right speakers. C is the middle; turning it one way fades the other side out.',
+    'Where the synth (and the loop pads) sits between the left and right speakers. C is the middle; turning it one way fades the other side out. Each sound also has its own Pan, above.',
   synth_reverb: 'How much of the synth (and the loop pads) goes into the room sound (the reverb).',
   tap_tempo:
     'Tap this button along with the beat, four or more times, and the song tempo follows your taps. Stop for two seconds and the next tap starts counting again. Handy when you know how fast a song should feel but not its number.',
