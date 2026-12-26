@@ -5,9 +5,10 @@ import type { AutomationTarget } from '../types.js'
 import { lane } from '../automation.js'
 import { INSTRUMENT_IDS } from '../drums/kits.js'
 import { LFO_NOTES } from '../synth/engine.js'
+import { VOWELS } from '../synth/formants.js'
 
 const wave = z.enum(['sawtooth', 'sine', 'square', 'triangle'])
-const lfoTarget = z.enum(['amp', 'filter', 'pitch'])
+const lfoTarget = z.enum(['amp', 'filter', 'pitch', 'morph'])
 const lfoNote = z.enum(LFO_NOTES)
 const delayTime = z.enum(['1/2', '1/4', '1/4d', '1/8', '1/8d', '1/8t', '1/16'])
 
@@ -30,6 +31,10 @@ const params = z.object({
   filter_sustain: z.number().exactOptional(),
   filter_type: z.enum(['bandpass', 'highpass', 'lowpass', 'notch']).exactOptional(),
   filter_velocity: z.number().min(0).max(1).exactOptional(),
+  formant_a: z.enum(VOWELS).exactOptional(),
+  formant_b: z.enum(VOWELS).exactOptional(),
+  formant_mix: z.number().min(0).max(1).exactOptional(),
+  formant_morph: z.number().min(0).max(1).exactOptional(),
   fx_chorus_depth: z.number().min(0).max(1).exactOptional(),
   fx_chorus_flanger: z.boolean().exactOptional(),
   fx_chorus_mix: z.number().min(0).max(1).exactOptional(),

@@ -4,7 +4,7 @@ import type { Loop, SongDoc } from './types.js'
 
 import { STEPS } from './drums/engine.js'
 import { TRACKS } from './drums/kits.js'
-import { songSchema } from './server/validation.js'
+import { presetSchema, songSchema } from './server/validation.js'
 import { DEFAULT_PATTERN, DEFAULT_WALTZ, fillOf, SongStore, STEP } from './song.svelte.js'
 
 const loop = (slot: number, midi = 60): Loop => ({
@@ -785,4 +785,34 @@ test('unison settings round trip independently on keyboard and pads', () => {
   }
   store.undo()
   expect(store.loops[2]?.params.unison_detune).toBeUndefined()
+})
+
+test('vowels persist in presets and song pads, including a reversible LFO assignment', () => {
+  const store = new SongStore(song)
+  store.setParam('formant_a', 'Oo', 2)
+  store.setParam('formant_b', 'Eh', 2)
+  store.setParam('formant_morph', 0.3, 2)
+  store.setParam('formant_mix', 0.85, 2)
+  store.setLfoTarget(2, 'morph', 2)
+  const saved = { ...store.toSongDoc(), name: 'Voice' }
+  const parsed = songSchema.parse(saved)
+  const params = parsed.loops[0]?.params
+  expect(params).toMatchObject({
+    formant_a: 'Oo',
+    formant_b: 'Eh',
+    formant_mix: 0.85,
+    formant_morph: 0.3,
+    lfo2_target: 'morph'
+  })
+  expect(presetSchema.parse({ name: 'Voice', params }).params).toEqual(params)
+  expect(new SongStore(saved).loops[2]?.params).toEqual(params)
+  store.undo()
+  expect(store.loops[2]?.params.lfo2_target).toBeUndefined()
+  for (const invalid of [
+    { formant_a: 'X' },
+    { formant_b: 'Y' },
+    { formant_morph: 1.1 },
+    { formant_mix: -1 }
+  ])
+    expect(presetSchema.safeParse({ name: 'bad', params: invalid }).success).toBe(false)
 })

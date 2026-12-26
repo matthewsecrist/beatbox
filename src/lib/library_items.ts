@@ -484,6 +484,13 @@ export const LOOP_SPECS: LoopSpec[] = [
   {
     genre: 'Dubstep',
     instrument: 'Bass',
+    name: 'Talking Bass Sweep',
+    score: 'E3 - - - - - - - . . E3 - - - . . | E3 - - - - - - - - - - - . . . .',
+    sound: 'Talking Bass'
+  },
+  {
+    genre: 'Dubstep',
+    instrument: 'Bass',
     name: 'Folded Growl Riff',
     score: [
       'F3 - - - . . F3 - Ab3 - . . F3 . C4 -',

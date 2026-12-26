@@ -108,6 +108,13 @@ bars.
 
 ## Synth
 
+**Filter → Vowels** blends three resonant bands into a sound before Drive. Pick
+Ah, Eh, Ee, Oh or Oo at each end. Raise **Mix** and slide **Morph** between them.
+For a rhythmic sweep, try Talking Bass or the Talking Bass Sweep loop. In Mod,
+choose Morph for either LFO. At 50% Morph and full depth the sweep spans both
+vowels. The combined movement stops at either end. Sub bypasses the vowel bank,
+and Mix at zero keeps the original tone.
+
 **Unison** stacks one to seven copies of each main oscillator on the next note.
 **Detune** sets the outer pitch offsets in cents (up to ±50). **Stereo spread**
 moves the copies apart. Try Supersaw Lead or Hoover and change both sliders
@@ -143,7 +150,7 @@ velocity** lets softer notes (see the piano roll's velocity lane) open it less: 
 (Acid Bass, Pluck, Brass, Electric Piano, Wah Clav, Moog Bass and Glass Pluck have
 some). Each LFO
 has its own rate, depth and target: **Filter** (wobbles; depth in octaves),
-**Pitch** (vibrato; depth in cents) or **Amp** (tremolo; depth as a share of the
+**Pitch** (vibrato, in cents), **Morph** (vowel sweep) or **Amp** (tremolo, as a share of the
 level), so a slow filter sweep can run under a fast vibrato. Switching target
 keeps the depth at the same point of the new range. Each LFO's **Speed** is **Hz**
 (free, the default) or **Sync**: one cycle per **Note** (1/1 to 1/32, dotted or

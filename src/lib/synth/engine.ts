@@ -14,12 +14,14 @@ import {
 } from '../audio.js'
 import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
+import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
 import { DEFAULT_UNISON, MAX_EXTRA_OSCILLATORS } from './unison.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
+  ...DEFAULT_FORMANTS,
   attack: 0.01,
   decay: 0.3,
   drive: 0,
@@ -87,8 +89,8 @@ export const DEFAULT_PARAMS: SynthParams = {
   volume: 0.7
 }
 
-// Deepest LFO per target: octaves of cutoff, cents of pitch, share of the level.
-export const LFO_DEPTH_MAX: Record<LfoTarget, number> = { amp: 1, filter: 4, pitch: 100 }
+// Deepest LFO per target: octaves of cutoff, cents of pitch, share of level or vowel range.
+export const LFO_DEPTH_MAX: Record<LfoTarget, number> = { amp: 1, filter: 4, morph: 1, pitch: 100 }
 
 // Synced LFO note values, slowest first.
 export const LFO_NOTES: LfoNote[] = [1, 2, 4, 8, 16, 32].flatMap((d) => [
@@ -130,6 +132,7 @@ function filterQ(p: SynthParams): number {
 // down from full level, so full depth dips to silence.
 function lfoSwing(p: SynthParams, n: 1 | 2): number {
   const { depth, target } = lfoParams(p, n)
+  if (target === 'morph') return Math.min(1, Math.max(0, depth)) / 2
   return target === 'filter' ? depth * 1200 : target === 'pitch' ? depth : depth / 2
 }
 
@@ -414,6 +417,7 @@ interface Voice {
   // The filter envelope this note started with; amount in cents.
   fenv: FilterEnv
   filter: BiquadFilterNode
+  formants: Formants | null
   key: VoiceKey
   layers: Layer[]
   lfos: VoiceLfo[]
@@ -679,7 +683,9 @@ export function createSynth(
     lfo.target = target
     if (target === 'filter') lfo.depth.connect(v.filter.detune)
     else if (target === 'amp') lfo.depth.connect(v.trem.gain)
-    else {
+    else if (target === 'morph') {
+      if (v.formants) lfo.depth.connect(v.formants.morph)
+    } else {
       if (v.pluck) lfo.depth.connect(v.pluck.detune)
       for (const layer of v.layers) for (const { osc } of layer.tones) lfo.depth.connect(osc.detune)
       if (v.sub) lfo.depth.connect(v.sub.osc.detune)
@@ -880,6 +886,7 @@ export function createSynth(
       drive,
       fenv,
       filter,
+      formants: null,
       key,
       layers,
       lfos: [],
@@ -895,11 +902,13 @@ export function createSynth(
       t0: t,
       trem
     }
+    updateFormants(ctx, v, p, t, false)
     for (const n of LFOS) if (lfoParams(p, n).depth !== 0) addLfo(ctx, v, p, n, false)
     let cleaned = false
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      v.formants?.close()
       extras -= extra
       alive.delete(v)
       if (voices.get(v.key) === v) voices.delete(v.key)
@@ -970,8 +979,30 @@ export function createSynth(
     return ensureContext().ctx.currentTime
   }
 
+  function updateFormants(
+    ctx: BaseAudioContext,
+    v: Voice,
+    p: SynthParams,
+    t: number,
+    smooth: boolean
+  ) {
+    if (!v.formants && p.formant_mix > 0) {
+      const sources: AudioNode[] = []
+      for (const layer of v.layers) {
+        if (layer.pan) sources.push(layer.pan)
+        else for (const tone of layer.tones) sources.push(tone.gain)
+      }
+      if (v.noise) sources.push(v.noise)
+      if (v.pluck) sources.push(v.pluck.node)
+      v.formants = createFormants(ctx, sources, v.drive.level, t)
+      for (const lfo of v.lfos) if (lfo.target === 'morph') routeLfo(v, lfo, 'morph')
+    }
+    v.formants?.update(p, t, smooth)
+  }
+
   // Sounding voices take on changed settings, gliding so nothing clicks.
   function follow(ctx: BaseAudioContext, v: Voice, p: SynthParams, t: number): void {
+    updateFormants(ctx, v, p, Math.max(t, v.t0), true)
     v.filter.frequency.setTargetAtTime(p.filter_cutoff, t, 0.01)
     v.filter.type = p.filter_type
     v.filter.Q.setTargetAtTime(filterQ(p), t, 0.01)
