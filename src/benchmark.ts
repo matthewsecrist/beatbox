@@ -52,6 +52,7 @@ async function run(name: string) {
     const before = heap()
     let late = 0,
       maxAlive = 0,
+      maxExtras = 0,
       maxHeld = 0,
       maxPeak = 0
     const costs: number[] = []
@@ -71,6 +72,7 @@ async function run(name: string) {
       const counts = synth.voiceCounts()
       maxHeld = Math.max(maxHeld, counts.held)
       maxAlive = Math.max(maxAlive, counts.alive)
+      maxExtras = Math.max(maxExtras, counts.extraOscillators)
       costs.push(performance.now() - t)
       await sleep(250)
       maxPeak = Math.max(maxPeak, peak())
@@ -90,12 +92,18 @@ async function run(name: string) {
       after1500ms,
       browser: navigator.userAgent,
       cleanupPass:
-        maxHeld === 16 && maxAlive > 16 && maxPeak > 0 && tail === 0 && remaining.alive === 0,
+        maxHeld === 16 &&
+        maxAlive > 16 &&
+        maxPeak > 0 &&
+        tail === 0 &&
+        remaining.alive === 0 &&
+        remaining.extraOscillators === 0,
       cores: navigator.hardwareConcurrency,
       drainAudioSeconds: ctx.currentTime - stopTime,
       heapBytes: [before, end, heap()],
       late,
       maxAlive,
+      maxExtras,
       maxHeld,
       maxPeak,
       medianScheduleMs: ((costs[7] ?? 0) + (costs[8] ?? 0)) / 2,

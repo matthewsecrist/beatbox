@@ -1,11 +1,14 @@
 import type { SynthParams } from '../types.js'
 
+import { DEFAULT_UNISON } from './unison.js'
+
 // Built-in sounds, listed by name. Loaded over DEFAULT_PARAMS; master volume is left as-is.
 export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'> }[] = [
   {
     // Square-wave lead crushed to 6-bit, with a dotted echo: an old console's hero theme.
     name: '8-Bit Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.08,
       drive: 0,
@@ -65,6 +68,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Acid Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.18,
       drive: 0,
@@ -127,6 +131,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // High-pass: a thin, shimmering pad that leaves the low end to the bass.
     name: 'Airy Pad',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.8,
       decay: 1,
       drive: 0,
@@ -188,6 +193,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // the narrow band loud.
     name: 'Auto-Wah Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.01,
       decay: 0.2,
       drive: 0.35,
@@ -247,6 +253,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Bell',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 1.8,
       drive: 0,
@@ -306,6 +313,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Brass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.06,
       decay: 0.3,
       drive: 0,
@@ -367,6 +375,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A soft whistle with breath around it: a pan flute or a whistled hook.
     name: 'Breathy Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.06,
       decay: 0.2,
       drive: 0,
@@ -428,6 +437,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // filter keeping the top end from getting harsh.
     name: 'Buzz Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.004,
       decay: 0.4,
       drive: 0.75,
@@ -488,6 +498,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Chiptune',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.05,
       drive: 0,
@@ -548,6 +559,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // The string supplies the decay; the amp only damps it when the key is released.
     name: 'Clean Guitar',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.1,
       drive: 0,
@@ -607,6 +619,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Deep Sub',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.3,
       drive: 0,
@@ -669,6 +682,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Each note punches in a fifth high and drops onto its pitch.
     name: 'Dirty 808',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 1.2,
       drive: 0.45,
@@ -728,6 +742,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Driven Guitar',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.1,
       drive: 0.45,
@@ -788,6 +803,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A short, bright chord stab that the long dotted echo and the room carry on after: dub's skank.
     name: 'Dub Chord',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 0.25,
       drive: 0,
@@ -847,6 +863,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Dubstep Wobble',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.1,
       drive: 0,
@@ -906,6 +923,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Electric Piano',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 1.2,
       drive: 0,
@@ -966,6 +984,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Flute',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.08,
       decay: 0.2,
       drive: 0,
@@ -1026,6 +1045,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Folded saws: a snarling, vowel-like bass that moves as the filter wobbles.
     name: 'Fold Growl',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.3,
       drive: 0.4,
@@ -1086,6 +1106,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A fuzz-pedal guitar lead: hard-clipped saws with a singer's vibrato.
     name: 'Fuzz Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.25,
       drive: 0.6,
@@ -1147,6 +1168,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // held notes.
     name: 'Garage Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 0.25,
       drive: 0,
@@ -1207,6 +1229,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // High-pass with a sharp peak that zaps down to the cutoff on each note.
     name: 'Glass Pluck',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.35,
       drive: 0,
@@ -1268,6 +1291,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // between, and it opens a little on each note.
     name: 'Hollow Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.3,
       drive: 0,
@@ -1382,13 +1406,17 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       release: 0.5,
       sound_mode: 'synth',
       sub_level: 0,
-      sustain: 0.9
+      sustain: 0.9,
+      unison_count: 3,
+      unison_detune: 21,
+      unison_width: 0.65
     }
   },
   {
     // A notch swept deep and fast, through a slow flanger: a jet's roar.
     name: 'Jet Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.01,
       decay: 0.3,
       drive: 0,
@@ -1449,6 +1477,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Three octaves of pitch falling away in a moment: "pew".
     name: 'Laser',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.35,
       drive: 0,
@@ -1509,6 +1538,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Electric piano crushed to 8-bit in a small room: keys sampled off an old record.
     name: 'Lo-fi Keys',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 1.2,
       drive: 0.15,
@@ -1569,6 +1599,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Two fat saws through a squelchy low-pass, a sub for weight and a little tube.
     name: 'Moog Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.003,
       decay: 0.35,
       drive: 0.25,
@@ -1628,6 +1659,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Muted Guitar',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.1,
       drive: 0.08,
@@ -1689,6 +1721,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // same hat; hold it for an open one).
     name: 'Noise Hat',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.06,
       drive: 0,
@@ -1749,6 +1782,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Saws and surf: the noise swells and ebbs with the filter, like waves on a beach.
     name: 'Ocean Pad',
     params: {
+      ...DEFAULT_UNISON,
       attack: 1.2,
       decay: 1,
       drive: 0,
@@ -1808,6 +1842,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Organ',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.01,
       decay: 0.05,
       drive: 0,
@@ -1868,6 +1903,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // The rock organ: Organ played through a cranked valve amp.
     name: 'Overdrive Organ',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.01,
       decay: 0.05,
       drive: 0.35,
@@ -1928,6 +1964,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A slow, wide notch sweep: the swirl of a phaser pedal.
     name: 'Phaser Pad',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.6,
       decay: 1,
       drive: 0,
@@ -1987,6 +2024,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Pluck',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.25,
       drive: 0,
@@ -2047,6 +2085,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Pulse Pad',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.3,
       decay: 0.8,
       drive: 0,
@@ -2107,6 +2146,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Keys through a wide band and a little crunch: an old radio or a phone line.
     name: 'Radio Keys',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 1,
       drive: 0.4,
@@ -2166,6 +2206,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Reese Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.01,
       decay: 0.3,
       drive: 0,
@@ -2228,6 +2269,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // the low end away while a fast tremolo stutters.
     name: 'Riser',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.5,
       decay: 0.1,
       drive: 0,
@@ -2287,6 +2329,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Square Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.005,
       decay: 0.15,
       drive: 0,
@@ -2346,6 +2389,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Strings',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.4,
       decay: 0.5,
       drive: 0,
@@ -2407,6 +2451,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A short plucked saw on top and a round sub underneath: the house bass.
     name: 'Sub Pluck Bass',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 0.22,
       drive: 0,
@@ -2520,7 +2565,10 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       release: 0.4,
       sound_mode: 'synth',
       sub_level: 0,
-      sustain: 0.8
+      sustain: 0.8,
+      unison_count: 5,
+      unison_detune: 16,
+      unison_width: 0.8
     }
   },
   {
@@ -2528,6 +2576,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // and a click of noise the filter shuts at once.
     name: 'Synth Kick',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.45,
       drive: 0,
@@ -2588,6 +2637,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A snare on the keys: a short pitched body under a burst of noise.
     name: 'Synth Snare',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.18,
       drive: 0,
@@ -2647,6 +2697,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Vibrato Lead',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.02,
       decay: 0.2,
       drive: 0,
@@ -2708,6 +2759,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Electric piano with a hiss of tape under every note: lo-fi keys.
     name: 'Vinyl Keys',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.002,
       decay: 1.2,
       drive: 0.2,
@@ -2769,6 +2821,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // (an envelope follower), "wow" on every hit.
     name: 'Wah Clav',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.3,
       drive: 0.3,
@@ -2828,6 +2881,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Warm Pad',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.8,
       decay: 1,
       drive: 0,
@@ -2889,6 +2943,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Noise alone through a resonant low-pass that drifts: the whistle of wind, gusting.
     name: 'Wind',
     params: {
+      ...DEFAULT_UNISON,
       attack: 1.5,
       decay: 1,
       drive: 0,
@@ -2949,6 +3004,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Four octaves gone in a blink: a video-game zap, or a click on top of a beat.
     name: 'Zap',
     params: {
+      ...DEFAULT_UNISON,
       attack: 0.001,
       decay: 0.12,
       drive: 0,

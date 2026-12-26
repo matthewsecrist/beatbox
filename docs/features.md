@@ -108,6 +108,13 @@ bars.
 
 ## Synth
 
+**Unison** stacks one to seven copies of each main oscillator on the next note.
+**Detune** sets the outer pitch offsets in cents (up to ±50). **Stereo spread**
+moves the copies apart. Try Supersaw Lead or Hoover and change both sliders
+while holding a note. The keyboard and pads share 24 extra oscillators, including
+release tails. New notes use fewer copies when needed. Low CPU uses a single pair.
+The sub, noise and plucked strings are never doubled.
+
 Two oscillators (sine, triangle, saw, square; octave, detune, level)
 plus a sub and noise, with a pitch envelope,
 a drive (distortion), a resonant filter (low-pass, high-pass, band-pass or notch) with

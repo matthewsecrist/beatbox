@@ -67,3 +67,25 @@ alive already means up to 104 tracked tone oscillators including tails.
 For #47 try a shared budget of 32 held tone oscillators first, reducing
 extra unison copies before stealing more notes. Track tails separately and
 retest on physical devices before increasing that budget. No cap changed here.
+
+## Unison (#47)
+
+The 32 main oscillators for 16 held notes remain available. The synth allows
+24 extra oscillators (two full seven-way notes) shared across keyboard and
+pads, counting releases until cleanup. This lets a lead use the full stack
+without reserving those copies for every note. At most 56 main oscillators
+can belong to held notes. As before, single pairs in release tails, sub
+oscillators and LFOs are separate. Low CPU disables extra copies.
+
+One run per patch on the same cloud setup as above, with the #47 changes
+on 881bc7f. All reached 16 held notes, then zero voices, zero extra
+oscillators and silent output after drain.
+
+| Preset          | Peak extras | Peak alive | Median scheduling (ms) | Underruns |
+| --------------- | ----------- | ---------- | ---------------------- | --------- |
+| Classic default | 0           | 126        | 49.85                  | 794       |
+| Supersaw Lead   | 24          | 116        | 42.50                  | 705       |
+| Hoover          | 24          | 52         | 22.30                  | 356       |
+
+The virtual output struggled even on Classic. These are stress and cleanup
+checks only. Timing varied too much to rank the presets by cost.

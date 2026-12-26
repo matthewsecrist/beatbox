@@ -1325,7 +1325,7 @@ export const LOOP_SPECS: LoopSpec[] = [
   {
     genre: 'Trance',
     instrument: 'Lead',
-    name: 'Supersaw Hook',
+    name: 'Supersaw Hook (Unison)',
     score: 'A4 - C5 - E5 - - - D5 - C5 - B4 - - - | A4 - - - - - G4 - A4 - - - - - - -',
     sound: 'Supersaw Lead'
   },

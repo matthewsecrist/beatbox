@@ -14,6 +14,7 @@ test('every synth, chord/arp and effects setting, and every panel, has a plain-E
     ...[
       'osc',
       'sub_noise',
+      'unison',
       'pitch_env',
       'drive',
       'filter',
