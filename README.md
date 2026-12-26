@@ -16,6 +16,7 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 - **Synth**: two oscillators with stereo unison plus sub and noise, a plucked-string mode, drive,
   a multi-mode filter with its own envelope, two tempo-syncable LFOs, glide, a pitch
   envelope and per-sound FX, with factory presets and your own.
+- **Robot voice**: type words and hear a synthesized robot speak them.
 - **Drum machine**: six core tracks and eight percussion tracks, patterns A–H of
   1–4 bars with fills, triplet grids, per-track lengths (polymeter), Euclidean
   rhythms, swing, humanize, per-step velocity, chance, ratchets and parameter locks,
@@ -37,7 +38,7 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 
 See the [synth benchmark](docs/synth-benchmark.md) for desktop and mobile performance checks.
 
-The [English lyrics converter](docs/lyrics.md) uses the [CMU Pronouncing Dictionary](static/cmudict-license.txt). Speech playback is planned separately.
+The [English lyrics converter](docs/lyrics.md) uses the [CMU Pronouncing Dictionary](static/cmudict-license.txt). The synth's **Voice** tab speaks typed words with it, using a formant synthesizer that runs in the browser.
 
 ## Getting started
 
@@ -207,6 +208,7 @@ npx wrangler d1 migrations apply beatbox-preview --remote --config wrangler.prev
 | `src/lib/DrumMachine.svelte`                                                   | Drums editor: step sequencer, kit, saved kits                                                                               |
 | `src/lib/Arranger.svelte`                                                      | Track list (level, mute, solo) and the arrangement grid                                                                     |
 | `src/lib/Effects.svelte`, `src/lib/effects.ts`                                 | Song settings' effects panel, and the shared delay/reverb/chorus bus and master stage every instrument plays into           |
+| `src/lib/Voice.svelte`, `src/lib/vocals/`                                      | The synth's Voice tab; English text to phonemes, and the speech synthesizer                                                 |
 | `src/lib/Channel.svelte`                                                       | Each instrument's Mix tab: the whole instrument's pan and 3-band EQ                                                         |
 | `src/lib/Tabs.svelte`                                                          | The editors' tab rows                                                                                                       |
 | `src/lib/audio.ts`                                                             | The single shared `AudioContext`, and the bitcrusher and chorus both buses build on                                         |

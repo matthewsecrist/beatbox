@@ -74,7 +74,7 @@ your song, shared links, tempo and pad count unchanged.
 delay, reverb, sends, bitcrusher, sidechain and compressor. Under it, **Tracks** lists the synth (with a row per loop pad) and the drums,
 next to the arrangement: a column per section. Pick
 a track's name to open it in the editor below it: the synth's **Pads, Osc, Filter,
-Amp, Mod, Drive & Glide**, **FX** and **Mix** tabs, the drums' **Steps**, **Kit** and **Mix** tabs. The keyboard bar (octave, Chord/Arp
+Amp, Mod, Drive & Glide**, **FX**, **Mix** and **Voice** tabs, the drums' **Steps**, **Kit** and **Mix** tabs. The keyboard bar (octave, Chord/Arp
 and the keys) stays at the bottom whichever track is open.
 
 On a phone the song bar folds into two rows (Loops, Song settings, New and Open become
@@ -206,6 +206,14 @@ source choice. Existing songs remain in **Synth** mode. Clean Guitar, Muted Guit
 and Driven Guitar show it off, with picking, funk chanks and a bent rock riff in
 the Loop Browser. This models a plucked string, not a guitar body or automatic
 strumming.
+
+### Robot voice
+
+On the **Voice** tab, type up to 200 characters and press **Speak** (or Enter) to
+hear a robotic voice say them. Speak again to start over; **Stop**, or the song bar's
+Stop, silences it at once. Punctuation makes it pause. It plays at the synth's
+**Volume**, through the synth's **Mix** tab and sends. The words are a preview: they
+aren't saved with the song. See [how the voice works](lyrics.md#speech).
 
 ## ⓘ explanations
 
