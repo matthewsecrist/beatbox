@@ -376,6 +376,9 @@ export interface SynthParams {
   // A sine one octave below osc 1 (following its pitch and detune), 0-1; 0 = off.
   sub_level: number
   sustain: number
+  unison_count: number
+  unison_detune: number
+  unison_width: number
   volume: number
 }
 

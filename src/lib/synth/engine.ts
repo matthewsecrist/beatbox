@@ -16,8 +16,10 @@ import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
+import { DEFAULT_UNISON, MAX_EXTRA_OSCILLATORS } from './unison.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
+  ...DEFAULT_UNISON,
   attack: 0.01,
   decay: 0.3,
   drive: 0,
@@ -412,15 +414,12 @@ interface Voice {
   // The filter envelope this note started with; amount in cents.
   fenv: FilterEnv
   filter: BiquadFilterNode
-  g1: GainNode | null
-  g2: GainNode | null
   key: VoiceKey
+  layers: Layer[]
   lfos: VoiceLfo[]
   midi: number
   // The noise's level; null when the note started without noise.
   noise: GainNode | null
-  osc1: null | OscillatorNode
-  osc2: null | OscillatorNode
   own: boolean
   // The envelope's peak level: HEADROOM scaled by the note's velocity.
   peak: number
@@ -448,20 +447,26 @@ interface VoiceLfo {
 
 const freq = (midi: number, octave: number): number => 440 * 2 ** ((midi - 69) / 12) * 2 ** octave
 
-// An oscillator's settings: osc 1 or 2's own, or the sub's (a sine an octave
-// below osc 1, detuned with it).
+// A unison layer shares a stereo position and detune offset across both main oscillators.
+interface Layer {
+  pan: null | StereoPannerNode
+  position: number
+  tones: { gain: GainNode; id: 1 | 2; osc: OscillatorNode }[]
+}
+
 type OscId = 1 | 2 | 'sub'
 // `output` is where the synth plays into (an effects channel); the speakers by default.
 export function createSynth(
   initialParams: null | Partial<SynthParams>,
   getCtx: () => BaseAudioContext = getContext,
   output?: () => AudioNode
-): Synth & { voiceCounts(): { alive: number; held: number } } {
+): Synth & { voiceCounts(): { alive: number; extraOscillators: number; held: number } } {
   let params: SynthParams = { ...DEFAULT_PARAMS, ...initialParams }
   let bpm = 110
   let ctx: BaseAudioContext | null = null
   let master: GainNode | null = null
   const voices = new Map<VoiceKey, Voice>() // key -> voice still held (not yet released)
+  let extras = 0 // Includes release tails until cleanup, across keyboard and pads.
   const alive = new Set<Voice>() // every voice until its oscillators end, released or not
   // The last note each source played (see `source`), for glide.
   const lastNotes = new Map<string, LastNote>()
@@ -581,9 +586,14 @@ export function createSynth(
     midi: number,
     smooth: boolean,
     p = params,
-    from?: number
+    from?: number,
+    offset = 0,
+    scale = 1
   ) {
-    const { detune, level, octave, wave } = oscSpec(p, n)
+    const spec = oscSpec(p, n)
+    const { octave, wave } = spec
+    const detune = spec.detune + offset
+    const level = spec.level * scale
     osc.type = wave
     const f = freq(midi, octave)
     if (smooth) {
@@ -600,6 +610,28 @@ export function createSynth(
     }
     osc.detune.value = detune
     gain.gain.value = level
+  }
+
+  // Keep the layer count fixed until note-off so edits never restart oscillators.
+  function tuneLayers(
+    layers: Layer[],
+    p: SynthParams,
+    midi: number,
+    t: number,
+    smooth: boolean,
+    from?: number
+  ) {
+    for (const { pan, position, tones } of layers) {
+      if (pan) {
+        const value = position * p.unison_width
+        if (smooth) pan.pan.setTargetAtTime(value, t, 0.01)
+        else pan.pan.value = value
+      }
+      // A centred mono StereoPanner attenuates each channel by sqrt(1/2).
+      const scale = (pan ? Math.SQRT2 : 1) / layers.length
+      for (const { gain, id, osc } of tones)
+        applyOsc(t, osc, gain, id, midi, smooth, p, from, position * p.unison_detune, scale)
+    }
   }
 
   // Which note a new one glides from, remembering it with the source's last
@@ -649,8 +681,7 @@ export function createSynth(
     else if (target === 'amp') lfo.depth.connect(v.trem.gain)
     else {
       if (v.pluck) lfo.depth.connect(v.pluck.detune)
-      if (v.osc1) lfo.depth.connect(v.osc1.detune)
-      if (v.osc2) lfo.depth.connect(v.osc2.detune)
+      for (const layer of v.layers) for (const { osc } of layer.tones) lfo.depth.connect(osc.detune)
       if (v.sub) lfo.depth.connect(v.sub.osc.detune)
     }
   }
@@ -716,22 +747,36 @@ export function createSynth(
     const oldest = voices.keys().next()
     if (voices.size >= MAX_VOICES && !oldest.done) release(oldest.value, 0.01, ctx.currentTime)
 
-    const osc1 = pluck ? null : ctx.createOscillator()
-    const osc2 = pluck ? null : ctx.createOscillator()
-    const g1 = pluck ? null : ctx.createGain()
-    const g2 = pluck ? null : ctx.createGain()
+    const layers: Layer[] = []
+    const count = pluck
+      ? 0
+      : lowCpu()
+        ? 1
+        : Math.min(p.unison_count, 1 + (MAX_EXTRA_OSCILLATORS - extras) / 2)
     const filter = ctx.createBiquadFilter()
     const amp = ctx.createGain()
     const trem = ctx.createGain()
     const drive = createDrive(ctx, p, filter)
 
     const from = glideFrom(key, midi, t, p)
-    if (osc1 && osc2 && g1 && g2) {
-      applyOsc(t, osc1, g1, 1, midi, false, p, from)
-      applyOsc(t, osc2, g2, 2, midi, false, p, from)
-      osc1.connect(g1).connect(drive.level)
-      osc2.connect(g2).connect(drive.level)
+    for (let i = 0; i < count; i++) {
+      const position = count === 1 ? 0 : (2 * i) / (count - 1) - 1
+      const pan = count === 1 ? null : ctx.createStereoPanner()
+      if (pan) {
+        pan.channelCount = 1
+        pan.connect(drive.level)
+      }
+      const tones = ([1, 2] as const).map((id) => {
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.connect(gain).connect(pan ?? drive.level)
+        return { gain, id, osc }
+      })
+      layers.push({ pan, position, tones })
     }
+    const extra = Math.max(0, layers.length - 1) * 2
+    extras += extra
+    tuneLayers(layers, p, midi, t, false, from)
     if (pluck) {
       pluck.frequency.setValueAtTime(freq(from ?? midi, 0), t)
       if (from !== undefined)
@@ -797,15 +842,16 @@ export function createSynth(
     // The pitch envelope: an offset on the oscillators' detune, falling in a
     // straight line of cents (a curve in pitch) from the amount to nothing.
     // Pitch LFOs and glide work on top of it.
-    const srcs: AudioScheduledSourceNode[] = osc1 && osc2 ? [osc1, osc2] : []
+    const srcs: AudioScheduledSourceNode[] = layers.flatMap((layer) =>
+      layer.tones.map((tone) => tone.osc)
+    )
     if (sub) srcs.push(sub.osc)
     if (p.pitch_env_amount) {
       const penv = ctx.createConstantSource()
       penv.offset.setValueAtTime(p.pitch_env_amount * 100, t)
       penv.offset.linearRampToValueAtTime(0, t + p.pitch_env_decay)
       if (pluck) penv.connect(pluck.detune)
-      if (osc1) penv.connect(osc1.detune)
-      if (osc2) penv.connect(osc2.detune)
+      for (const layer of layers) for (const { osc } of layer.tones) penv.connect(osc.detune)
       if (sub) penv.connect(sub.osc.detune)
       srcs.push(penv)
     }
@@ -821,8 +867,7 @@ export function createSynth(
           pitch.offset.linearRampToValueAtTime((bend.out?.semitones ?? 0) * 100, t + duration)
         }
         if (pluck) pitch.connect(pluck.detune)
-        if (osc1) pitch.connect(osc1.detune)
-        if (osc2) pitch.connect(osc2.detune)
+        for (const layer of layers) for (const { osc } of layer.tones) pitch.connect(osc.detune)
         if (sub) pitch.connect(sub.osc.detune)
         srcs.push(pitch)
       }
@@ -835,14 +880,11 @@ export function createSynth(
       drive,
       fenv,
       filter,
-      g1,
-      g2,
       key,
+      layers,
       lfos: [],
       midi,
       noise,
-      osc1,
-      osc2,
       own: !!own,
       peak,
       pluck,
@@ -858,6 +900,7 @@ export function createSynth(
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      extras -= extra
       alive.delete(v)
       if (voices.get(v.key) === v) voices.delete(v.key)
       for (const s of srcs) s.stop(ctx.currentTime)
@@ -868,7 +911,10 @@ export function createSynth(
       }
       ;[
         ...srcs,
-        ...(g1 && g2 ? [g1, g2] : []),
+        ...layers.flatMap(({ pan, tones }) => [
+          ...tones.map((tone) => tone.gain),
+          ...(pan ? [pan] : [])
+        ]),
         ...(sub ? [sub.gain] : []),
         ...(noise ? [noise] : []),
         drive.level,
@@ -883,7 +929,8 @@ export function createSynth(
       ].forEach((n) => n.disconnect())
       shift?.disconnect(filter.detune)
     }
-    if (osc1) osc1.onended = cleanup
+    const first = layers[0]?.tones[0]?.osc
+    if (first) first.onended = cleanup
     if (pluck) pluck.onended = cleanup
     for (const s of srcs) s.start(t)
     if (hiss) {
@@ -948,8 +995,7 @@ export function createSynth(
     }
     v.trem.gain.setTargetAtTime(tremLevel(p), t, 0.01)
     updateDrive(ctx, v.drive, p, t, v.pluck ? 'pluck' : 'synth')
-    if (v.osc1 && v.g1) applyOsc(t, v.osc1, v.g1, 1, v.midi, true, p)
-    if (v.osc2 && v.g2) applyOsc(t, v.osc2, v.g2, 2, v.midi, true, p)
+    tuneLayers(v.layers, p, v.midi, t, true)
     if (v.pluck) {
       v.pluck.brightness.setTargetAtTime(p.pluck_brightness, t, 0.01)
       v.pluck.decay.setTargetAtTime(p.pluck_decay, t, 0.01)
@@ -1053,7 +1099,7 @@ export function createSynth(
     setParams,
     setTempo,
     stopAutomation,
-    voiceCounts: () => ({ alive: alive.size, held: voices.size })
+    voiceCounts: () => ({ alive: alive.size, extraOscillators: extras, held: voices.size })
   }
 }
 

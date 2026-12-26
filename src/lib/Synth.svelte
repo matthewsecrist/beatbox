@@ -741,6 +741,12 @@
   {@render slider('pitch_env_decay', 'Decay', 0.001, 2, 0.001, fmtSec)}
 {/snippet}
 
+{#snippet unison()}
+  {@render slider('unison_count', 'Voices', 1, 7, 1, String)}
+  {@render slider('unison_detune', 'Detune', 0, 50, 1, (v) => '±' + v + '¢')}
+  {@render slider('unison_width', 'Stereo spread', 0, 1, 0.01, fmtPct)}
+{/snippet}
+
 {#snippet subNoise()}
   {@render slider('sub_level', 'Sub', 0, 1, 0.01, fmtPctOrOff)}
   {@render slider('noise_level', 'Noise', 0, 1, 0.01, fmtPctOrOff)}
@@ -1264,6 +1270,7 @@
               {@render panel('Osc 1', osc1, 'osc')}
               {@render panel('Osc 2', osc2, 'osc')}
               {@render panel('Sub & Noise', subNoise, 'sub_noise')}
+              {@render panel('Unison', unison, 'unison')}
             {/if}
             {@render panel('Pitch Envelope', pitchEnv, 'pitch_env')}
           </div>

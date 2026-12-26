@@ -759,3 +759,30 @@ test('the default groove becomes a waltz in 3/4, and back', () => {
   expect(store.drums.patterns[0]).toStrictEqual(DEFAULT_PATTERN)
   expect(store.drums.patterns[1]?.kick).toHaveLength(12)
 })
+
+test('unison settings round trip independently on keyboard and pads', () => {
+  const store = new SongStore(song)
+  store.setParam('unison_count', 7)
+  store.setParam('unison_count', 3, 2)
+  store.setParam('unison_width', 0.75, 2)
+  store.setParam('unison_detune', 24, 2)
+  const saved = { ...store.toSongDoc(), name: 'Unison' }
+  const parsed = songSchema.parse(saved)
+  expect(parsed.synth?.unison_count).toBe(7)
+  expect(parsed.loops?.[0]?.params).toMatchObject({
+    unison_count: 3,
+    unison_detune: 24,
+    unison_width: 0.75
+  })
+  for (const invalid of [
+    { unison_count: 0 },
+    { unison_count: 8 },
+    { unison_count: 2.5 },
+    { unison_detune: 51 },
+    { unison_width: -1 }
+  ]) {
+    expect(songSchema.safeParse({ ...saved, synth: invalid }).success).toBe(false)
+  }
+  store.undo()
+  expect(store.loops[2]?.params.unison_detune).toBeUndefined()
+})

@@ -194,6 +194,7 @@ export const HELP = {
     "This sound's own room sound, on top of the song's shared reverb. It's part of the sound, so presets and loop pads keep their own room.",
   panel_sub_noise:
     'Two more sounds to mix in with the oscillators: a deep sub underneath for weight, and noise on top for breath and hiss. Both are off until you turn them up.',
+  panel_unison: 'Stack copies of both oscillators for a fuller sound. Sub and noise stay single.',
   pitch_env_amount:
     'How far off each note starts, in semitones (12 is an octave). Above zero it starts high and swoops down; below zero it starts low and swoops up. Off keeps notes on pitch.',
   pitch_env_decay:
@@ -262,6 +263,11 @@ export const HELP = {
     'How fast the whole song goes, in beats per minute (BPM): about 80 is a slow nod, 120 a dance, 170 a sprint. The drums, loops and arpeggiator all follow it.',
   time_signature:
     "How many beats are in a bar, for the whole song. 4/4 counts one two three four, like most pop, rock and dance music. 3/4 counts one two three, like a waltz. Switching to 3/4 takes the fourth beat off every bar of your drum patterns, and switching back adds an empty one; Undo brings back what was there. Loops you've already made keep their length, so they may not line up with the new bars.",
+  unison_count:
+    'Copies per oscillator on the next note. One keeps the original sound. Busy passages may use fewer copies. Low CPU uses one.',
+  unison_detune:
+    'How far the outer copies are tuned above and below the original pitch, in cents. 100 cents is one semitone.',
+  unison_width: 'Spread the copies from left to right. At zero they all play in the centre.',
   volume: 'How loud the synth is overall, loops included.'
 } as const
 

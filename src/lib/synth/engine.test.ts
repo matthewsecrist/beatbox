@@ -21,6 +21,7 @@ interface FakeNode {
   onended?: () => void
   outputs: (FakeNode | FakeParam)[]
   oversample?: OverSampleType
+  pan?: FakeParam
   Q: FakeParam
   start?: Mock<AudioScheduledSourceNode['start']>
   stop?: Mock<AudioScheduledSourceNode['stop']>
@@ -85,6 +86,7 @@ function fakeAudio() {
     createDelay: () => Object.assign(node('delay'), { delayTime: param('delay.delayTime') }),
     createGain: () => node('gain'),
     createOscillator: () => Object.assign(node('osc'), { start: vi.fn(), stop: vi.fn() }),
+    createStereoPanner: () => Object.assign(node('stereo'), { pan: param('pan') }),
     createWaveShaper: () => node('shaper'),
     currentTime: 0,
     destination: {},
@@ -1016,12 +1018,68 @@ test('voice budget counts held notes separately from stolen and releasing voices
   const { ctx, nodes } = fakeAudio()
   const synth = createSynth(null, () => ctx)
   for (let i = 0; i < 20; i++) synth.noteOn(48 + i)
-  expect(synth.voiceCounts()).toEqual({ alive: 20, held: 16 })
+  expect(synth.voiceCounts()).toEqual({ alive: 20, extraOscillators: 0, held: 16 })
   synth.allNotesOff()
-  expect(synth.voiceCounts()).toEqual({ alive: 20, held: 0 })
+  expect(synth.voiceCounts()).toEqual({ alive: 20, extraOscillators: 0, held: 0 })
   for (const node of toneOscs(nodes)) node.onended?.()
-  expect(synth.voiceCounts()).toEqual({ alive: 0, held: 0 })
+  expect(synth.voiceCounts()).toEqual({ alive: 0, extraOscillators: 0, held: 0 })
   synth.noteOn(60)
   synth.close()
-  expect(synth.voiceCounts()).toEqual({ alive: 0, held: 0 })
+  expect(synth.voiceCounts()).toEqual({ alive: 0, extraOscillators: 0, held: 0 })
+})
+
+test('unison spreads pairs symmetrically and routes pitch modulation to every copy', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth(
+    {
+      lfo1_depth: 4,
+      lfo1_target: 'pitch',
+      osc1_detune: 0,
+      osc2_detune: 0,
+      pitch_env_amount: 1,
+      unison_count: 3,
+      unison_detune: 20,
+      unison_width: 0.7
+    },
+    () => ctx
+  )
+  synth.noteOn(60)
+  const tones = toneOscs(nodes)
+  expect(tones.map((o) => o.detune.value)).toEqual([-20, -20, 0, 0, 20, 20])
+  const pans = nodes.filter((n) => n.kind === 'stereo')
+  expect(pans.map((n) => n.pan?.value)).toEqual([-0.7, 0, 0.7])
+  expect(lfoDepth(nodes).outputs).toEqual(tones.map((n) => n.detune))
+  expect(nodes.find((n) => n.kind === 'const')?.outputs).toEqual(tones.map((n) => n.detune))
+  synth.setParams({ unison_count: 1, unison_detune: 30, unison_width: 1 })
+  expect(tones[0]?.detune.setTargetAtTime).toHaveBeenCalledWith(-30, 0, 0.01)
+  expect(pans[2]?.pan?.setTargetAtTime).toHaveBeenCalledWith(1, 0, 0.01)
+  synth.noteOn(61)
+  expect(toneOscs(nodes)).toHaveLength(8)
+  synth.close()
+  expect(pans.every((n) => n.outputs.length === 0)).toBe(true)
+})
+
+test('pad and keyboard share the unison budget through release without dropping notes', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({ unison_count: 7 }, () => ctx)
+  synth.noteOn(60, 0, 'pad0:60', { unison_count: 7 })
+  synth.noteOff('pad0:60')
+  for (let i = 0; i < 16; i++) synth.noteOn(48 + i)
+  expect(synth.voiceCounts().held).toBe(16)
+  expect(nodes.filter((n) => n.kind === 'osc')).toHaveLength(17 * 2 + 24)
+  nodes.find((n) => n.kind === 'osc')?.onended?.()
+  synth.noteOn(80)
+  expect(nodes.filter((n) => n.kind === 'osc')).toHaveLength(17 * 2 + 24 + 14)
+})
+
+test('Low CPU keeps a single pair even for a seven-way stack', () => {
+  const { ctx, nodes } = fakeAudio()
+  setLowCpu(true)
+  try {
+    createSynth({ unison_count: 7 }, () => ctx).noteOn(60)
+    expect(toneOscs(nodes)).toHaveLength(2)
+    expect(nodes.some((n) => n.kind === 'stereo')).toBe(false)
+  } finally {
+    setLowCpu(false)
+  }
 })
