@@ -2335,6 +2335,7 @@
         "osc2_level": 0.3,
         "osc2_octave": 1,
         "osc2_wave": "sawtooth",
+        "pan": -0.25,
         "release": 0.3,
         "sustain": 0
       },
@@ -3515,6 +3516,7 @@
         "osc2_level": 0.25,
         "osc2_octave": 0,
         "osc2_wave": "square",
+        "pan": 0.35,
         "release": 0.2,
         "sustain": 0.3
       },

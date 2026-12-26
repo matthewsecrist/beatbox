@@ -1277,6 +1277,7 @@
         "osc2_level": 0.35,
         "osc2_octave": 2,
         "osc2_wave": "sine",
+        "pan": 0.25,
         "release": 1.8,
         "sustain": 0
       },
@@ -1599,6 +1600,7 @@
         "osc2_level": 0.2,
         "osc2_octave": 1,
         "osc2_wave": "sine",
+        "pan": -0.3,
         "release": 0.15,
         "sustain": 0.9
       },

@@ -79,6 +79,7 @@ function fakeAudio() {
     createBufferSource: () =>
       Object.assign(node('noise'), { buffer: null, loop: false, start: vi.fn(), stop: vi.fn() }),
     createChannelMerger: () => node('merger'),
+    createChannelSplitter: () => node('splitter'),
     createConstantSource: () => Object.assign(node('const'), { start: vi.fn(), stop: vi.fn() }),
     createConvolver: () => Object.assign(node('convolver'), { buffer: null }),
     createDelay: () => Object.assign(node('delay'), { delayTime: param('delay.delayTime') }),
@@ -787,6 +788,46 @@ test("a sound's chorus is only built once its mix is up, then follows the sound"
   expect(mix.gain.setTargetAtTime).toHaveBeenLastCalledWith(0.2, 0, 0.02)
   expect(lines[0]?.delayTime?.setTargetAtTime).toHaveBeenLastCalledWith(0.015, 0, 0.02)
   expect(nodes.filter((n) => n.kind === 'merger')).toHaveLength(1) // built once
+})
+
+test("a sound's pan moves everything it plays, each sound on its own, and is only built once used", () => {
+  const { ctx, nodes } = fakeAudio()
+  const effects = { fx_chorus_mix: 0.5, fx_delay_mix: 0.4, fx_reverb_mix: 0.3 }
+  const synth = createSynth(null, () => ctx)
+  synth.noteOn(60)
+  synth.noteOn(64, 0, 'pad0:64', effects)
+  const splitters = () => nodes.filter((n) => n.kind === 'splitter')
+  expect(splitters()).toStrictEqual([]) // centred: nothing in the way
+
+  // A pad saved with a pan starts there: half left, the right side at cos(45°).
+  synth.noteOn(67, 0, 'pad1:67', { pan: -0.5 })
+  const levels = (n: FakeNode | undefined) =>
+    n?.outputs.map((g) => ('gain' in g ? +g.gain.value.toFixed(3) : null))
+  expect(splitters().map(levels)).toStrictEqual([[1, 0.707]])
+
+  // Moving a sounding pad glides there from the middle, and leaves the others be.
+  synth.setOwnParams('pad0:', { ...effects, pan: 1 })
+  expect(splitters()).toHaveLength(2)
+  const [, moved] = splitters()
+  expect(levels(moved)).toStrictEqual([1, 1])
+  const sides = moved?.outputs.map((g) => ('gain' in g ? targetAt(g.gain, 1) : null))
+  expect(sides?.[0]).toBeCloseTo(0, 5)
+  expect(sides?.[1]).toBeCloseTo(1, 5)
+
+  // Its dry sound, chorus, echo and reverb all meet on the way into the pan.
+  const input = nodes.find((n) => moved && n.outputs.includes(moved))
+  const out = nodes.find((n) => input && n.outputs.includes(input))
+  const feeds = nodes.filter((n) => out && n.outputs.includes(out)).map((n) => n.kind)
+  expect(feeds.toSorted()).toStrictEqual(['convolver', 'filter', 'gain', 'shaper'])
+  expect(out?.outputs).toStrictEqual([input]) // and nothing slips past it
+
+  // Back in the middle, it stays built and glides to both sides full.
+  synth.setOwnParams('pad0:', effects)
+  expect(splitters()).toHaveLength(2)
+  const centred = moved?.outputs.map((g) =>
+    'gain' in g ? g.gain.setTargetAtTime.mock.lastCall?.[0] : null
+  )
+  expect(centred).toStrictEqual([1, 1])
 })
 
 test.each([false, true])(

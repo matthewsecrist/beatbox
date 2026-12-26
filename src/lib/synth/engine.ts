@@ -4,9 +4,11 @@ import {
   type Chorus,
   createChorus,
   createCrusher,
+  createPanner,
   type Crusher,
   getContext,
   noiseBuffer,
+  type Panner,
   rampThrough,
   settle
 } from '../audio.js'
@@ -68,6 +70,8 @@ export const DEFAULT_PARAMS: SynthParams = {
   osc2_level: 0.4,
   osc2_octave: -1,
   osc2_wave: 'square',
+  // Left (-1) to right (1); 0 is the middle.
+  pan: 0,
   // Pitch envelope: semitones each note starts off by (0 = off), and seconds
   // to fall back to its pitch.
   pitch_env_amount: 0,
@@ -146,17 +150,22 @@ const HEADROOM = 0.3
 const CHORD = 0.005 // s: notes starting this close together are one chord
 
 // A sound's own effects (the `fx_*` params), shared by the voices playing it:
-// in -> crusher -> master, and from the crusher into a chorus, an echo and a
-// reverb at their mixes. Each echo comes back a little darker, as the song's delay does.
-// Build sends on first use. Keep them when muted so existing tails can finish.
+// in -> crusher -> out, and from the crusher into a chorus, an echo and a reverb
+// at their mixes, which join it at `out`; the sound's pan then places them all together.
+// Each echo comes back a little darker, as the song's delay does.
+// Build sends and the pan on first use. Keep sends when muted so existing tails can finish.
 interface SoundFx {
   // The chorus, then the gain blending it in.
   chorus: null | { mix: GainNode; unit: Chorus }
   crush: Crusher
   echo: null | { delay: DelayNode; feedback: GainNode; send: GainNode; time: number }
   input: GainNode
+  // Everything the sound plays, on its way to the master (through `pan`, if any).
+  out: GainNode
   // The params it was last set to (for the delay time when the tempo changes).
   p: SynthParams
+  // Made once the sound is moved off the centre.
+  pan: null | Panner
   room: null | { reverb: ConvolverNode; send: GainNode; size: number }
 }
 
@@ -478,8 +487,10 @@ export function createSynth(
     const { ctx, master } = ensureContext()
     const input = ctx.createGain()
     const crush = createCrusher(ctx, p.fx_crush)
-    input.connect(crush.node).connect(master)
-    const fx: SoundFx = { chorus: null, crush, echo: null, input, p, room: null }
+    const out = ctx.createGain()
+    out.connect(master)
+    input.connect(crush.node).connect(out)
+    const fx: SoundFx = { chorus: null, crush, echo: null, input, out, p, pan: null, room: null }
     applyFx(fx, p, true)
     fxs.set(name, fx)
     return fx
@@ -499,7 +510,7 @@ export function createSynth(
       const unit = createChorus(ctx, chorusOf(p))
       const mix = ctx.createGain()
       fx.crush.node.connect(unit.input)
-      unit.output.connect(mix).connect(ensureContext().master)
+      unit.output.connect(mix).connect(fx.out)
       fx.chorus = { mix, unit }
       mix.gain.value = p.fx_chorus_mix
     } else if (fx.chorus) {
@@ -524,7 +535,7 @@ export function createSynth(
       feedback.gain.value = p.fx_delay_feedback
       send.gain.value = now ? p.fx_delay_mix : 0
       fx.crush.node.connect(send).connect(delay).connect(damping).connect(feedback).connect(delay)
-      damping.connect(ensureContext().master)
+      damping.connect(fx.out)
       fx.echo = { delay, feedback, send, time }
     }
     if (fx.echo) {
@@ -540,7 +551,7 @@ export function createSynth(
       const send = ctx.createGain()
       const reverb = ctx.createConvolver()
       send.gain.value = now ? p.fx_reverb_mix : 0
-      fx.crush.node.connect(send).connect(reverb).connect(ensureContext().master)
+      fx.crush.node.connect(send).connect(reverb).connect(fx.out)
       fx.room = { reverb, send, size: 0 }
     }
     if (fx.room) {
@@ -550,6 +561,14 @@ export function createSynth(
         fx.room.reverb.buffer = impulse(ctx, fx.room.size)
       }
     }
+    if (p.pan !== 0 && !fx.pan) {
+      // Starts where the sound is, so moving it while it plays doesn't jump.
+      fx.pan = createPanner(ctx, now ? p.pan : 0)
+      fx.out.disconnect()
+      fx.out.connect(fx.pan.input)
+      fx.pan.output.connect(ensureContext().master)
+    }
+    if (previous.pan !== p.pan) fx.pan?.set(p.pan)
     fx.p = p
   }
 

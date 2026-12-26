@@ -1249,6 +1249,7 @@
         "osc2_level": 0.25,
         "osc2_octave": 1,
         "osc2_wave": "triangle",
+        "pan": -0.25,
         "release": 0.5,
         "sustain": 0.2
       },
@@ -2030,6 +2031,7 @@
         "osc2_level": 0.25,
         "osc2_octave": 1,
         "osc2_wave": "triangle",
+        "pan": -0.25,
         "release": 1,
         "sustain": 0.45
       },
@@ -2306,6 +2308,7 @@
         "osc2_level": 0.15,
         "osc2_octave": 2,
         "osc2_wave": "sine",
+        "pan": 0.35,
         "pluck_brightness": 0.58,
         "pluck_decay": 2.4,
         "release": 0.35,

@@ -35,7 +35,7 @@
 {/snippet}
 
 <section id={instrument + '-mix'} class={panel}>
-  {@render heading('mix', 'Mix')}
+  {@render heading('mix', instrument === 'synth' ? 'Whole synth' : 'Mix')}
   <div class="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
     <label class="block space-y-1" for={`mix-${instrument}_pan`}>
       <span

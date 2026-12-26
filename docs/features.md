@@ -349,6 +349,16 @@ shapes what goes into the effects too; the pan only moves the dry sound, so
 echoes and the room stay centred. Saved with the song (not with presets or
 kits); double-click a slider to reset it.
 
+The synth's Mix tab also has a **Pan** for the sound you're editing, above the
+**Whole synth** one: the keyboard's, or a loop pad's own while its piano roll is open
+(**Pad N sound**), so a guitar can sit on the left and keys on the right. It moves
+everything that sound plays, its own FX included, and what it sends to the song's
+effects (the song's chorus still spreads a little to both sides); the whole synth's
+Pan then applies on top. Like FX, it's part of the
+sound: presets bring theirs along, and each pad keeps its own. Older songs and
+presets stay in the middle. Clean Guitar (left), Muted Guitar (right) and Noise
+Hat (a little right) come panned, and so do the Loop Browser loops built on them.
+
 ## Effects
 
 ### Song effects

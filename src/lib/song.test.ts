@@ -395,6 +395,18 @@ test("a pad's own sound changes without touching its notes or the keyboard's", (
   expect(store.loops[2]?.params).toStrictEqual({ filter_cutoff: 500, osc1_wave: 'sine' })
 })
 
+test("each pad's pan is its own, saves with the song, and a drag undoes as one step", () => {
+  const store = new SongStore(song)
+  store.setParam('pan', -0.2, 2)
+  store.setParam('pan', -0.4, 2)
+
+  expect(store.soundOf(2).pan).toBe(-0.4)
+  expect(store.synth.pan).toBe(undefined) // the keyboard stays where it was
+  expect(new SongStore(store.toSongDoc()).soundOf(2).pan).toBe(-0.4)
+  store.undo()
+  expect(store.soundOf(2).pan).toBe(undefined)
+})
+
 test('chord and arp settings load with defaults filled in, save, and undo one at a time', () => {
   const store = new SongStore({ ...song, performance: { chord: 'min' } })
   expect(store.performance).toStrictEqual({ arp: 'off', arp_rate: '1/16', chord: 'min' })

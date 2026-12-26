@@ -356,6 +356,8 @@ export interface SynthParams {
   osc2_level: number
   osc2_octave: number
   osc2_wave: Wave
+  // Where the sound (its own effects included) sits left to right, -1 to 1; 0 = centre.
+  pan: number
   // Pitch envelope: each note starts `pitch_env_amount` semitones off (negative
   // starts below; 0 = off) and falls back to its pitch over `pitch_env_decay` s.
   pitch_env_amount: number
