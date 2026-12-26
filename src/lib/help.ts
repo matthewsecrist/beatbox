@@ -62,7 +62,7 @@ export const HELP = {
   drums_fill:
     "Every pattern has a fill: one more bar that a section can play last instead, for a drum fill into the next section (turn Fill on in the arrangement). Pattern shows the pattern, Fill its fill. A fill starts as the same as its pattern's last bar; change it (a snare roll, a tom run, a crash) and it becomes its own. Reset makes it the same again. While the drums play on their own, they loop whichever one you're editing.",
   drums_grid:
-    'How many squares a bar has in this pattern. 1/16 is 16, four to a beat, for most beats. 1/16 triplets fits six in a beat, for rolling trap hi-hats and fast drum rolls; 1/8 triplets fits three, for a shuffle, a 12/8 blues or a swung, loping groove. Pick it before you start: it only changes while the pattern is empty, so no hit ever moves. To switch a pattern with hits, Clear it first.',
+    'How finely each beat is divided in this pattern. 1/16 is four squares to a beat, for most beats. 1/16 triplets fits six in a beat, for rolling trap hi-hats and fast drum rolls; 1/8 triplets fits three, for a shuffle, a 12/8 blues or a swung, loping groove. Pick it before you start: it only changes while the pattern is empty, so no hit ever moves. To switch a pattern with hits, Clear it first.',
   drums_length:
     'How many squares this track plays before it starts over. Every track plays the whole pattern by default; a shorter one loops on its own and drifts against the others, like hi-hats over 12 squares against a kick over 16, so the beat changes from bar to bar before it lines up again. Squares past the end are dimmed and stay silent. Everything starts over when a new pattern or section starts.',
   drums_level: 'How loud the drums are overall, compared with the synth and the loops.',
@@ -260,6 +260,8 @@ export const HELP = {
     'Tap this button along with the beat, four or more times, and the song tempo follows your taps. Stop for two seconds and the next tap starts counting again. Handy when you know how fast a song should feel but not its number.',
   tempo:
     'How fast the whole song goes, in beats per minute (BPM): about 80 is a slow nod, 120 a dance, 170 a sprint. The drums, loops and arpeggiator all follow it.',
+  time_signature:
+    "How many beats are in a bar, for the whole song. 4/4 counts one two three four, like most pop, rock and dance music. 3/4 counts one two three, like a waltz. Switching to 3/4 takes the fourth beat off every bar of your drum patterns, and switching back adds an empty one; Undo brings back what was there. Loops you've already made keep their length, so they may not line up with the new bars.",
   volume: 'How loud the synth is overall, loops included.'
 } as const
 

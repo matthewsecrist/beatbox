@@ -1,5 +1,8 @@
+import type { BeatsPerBar } from './types.js'
+
 import { getContext } from './audio.js'
 
+// Beats in a bar unless the song says otherwise (see `setBeatsPerBar`).
 export const BEATS_PER_BAR = 4
 const LOOKAHEAD = 0.1
 
@@ -19,6 +22,8 @@ export interface TempoChange {
 export interface Transport {
   acquire(id: string): void
   beatAt(t: number): number
+  // The song's time signature: where the bar lines fall.
+  readonly beatsPerBar: BeatsPerBar
   // The tempo playing now.
   readonly bpm: number
   // Back to the song tempo from now on, with no changes to come.
@@ -28,6 +33,8 @@ export interface Transport {
   now(): number
   release(id: string): void
   readonly running: boolean
+  // Moves every bar line, so stop whatever is playing first.
+  setBeatsPerBar(value: BeatsPerBar): void
   // The song tempo.
   setBpm(value: number): void
   // Replaces the tempo changes to come: from each change's beat, its tempo.
@@ -37,6 +44,7 @@ export interface Transport {
 
 export function createTransport(getCtx: () => BaseAudioContext = getContext): Transport {
   let songBpm = 110
+  let beatsPerBar: BeatsPerBar = BEATS_PER_BAR
   let running = false
   // From `anchorBeat` (at `anchorTime`) the tempo is `anchorBpm`, until each of
   // `changes` (all on later beats, in order) takes over on its beat.
@@ -116,7 +124,7 @@ export function createTransport(getCtx: () => BaseAudioContext = getContext): Tr
 
   function scheduleClicks() {
     while (timeAt(nextClick) < now() + LOOKAHEAD) {
-      click(timeAt(nextClick), nextClick % BEATS_PER_BAR === 0)
+      click(timeAt(nextClick), nextClick % beatsPerBar === 0)
       nextClick++
     }
   }
@@ -133,6 +141,9 @@ export function createTransport(getCtx: () => BaseAudioContext = getContext): Tr
       users.add(id)
     },
     beatAt,
+    get beatsPerBar() {
+      return beatsPerBar
+    },
     get bpm() {
       return running ? rate(segmentAt(now()).bpm) : songBpm
     },
@@ -146,7 +157,7 @@ export function createTransport(getCtx: () => BaseAudioContext = getContext): Tr
     // on the next acquire.
     nextBar(t = now()): number {
       if (!running) return 0
-      return Math.max(0, Math.ceil(beatAt(t) / BEATS_PER_BAR - 1e-9) * BEATS_PER_BAR)
+      return Math.max(0, Math.ceil(beatAt(t) / beatsPerBar - 1e-9) * beatsPerBar)
     },
 
     now,
@@ -161,6 +172,10 @@ export function createTransport(getCtx: () => BaseAudioContext = getContext): Tr
 
     get running() {
       return running
+    },
+
+    setBeatsPerBar(value: BeatsPerBar) {
+      beatsPerBar = value
     },
 
     setBpm(value: number) {

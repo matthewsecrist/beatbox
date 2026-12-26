@@ -1,4 +1,4 @@
-import type { Loop, LoopEvent, NoteBend } from '../types.js'
+import type { BeatsPerBar, Loop, LoopEvent, NoteBend } from '../types.js'
 
 import { BEATS_PER_BAR } from '../transport.js'
 
@@ -103,11 +103,15 @@ export function loopFromNotes<T extends Pick<Loop, 'bpm' | 'events' | 'length'>>
 
 // Pairs note-on/off events into notes. `bpm` is the loop's tempo (the current tempo
 // for loops recorded before tempo sync). A note still held at the end of the loop
-// ends there. The length is rounded up to whole bars.
-export function notesFromLoop(loop: Pick<Loop, 'events' | 'length'>, bpm: number): NoteLoop {
+// ends there. The length is rounded up to whole bars of `beatsPerBar`.
+export function notesFromLoop(
+  loop: Pick<Loop, 'events' | 'length'>,
+  bpm: number,
+  beatsPerBar: BeatsPerBar = BEATS_PER_BAR
+): NoteLoop {
   const toBeats = bpm / 60
   const beats =
-    Math.max(1, Math.ceil((loop.length * toBeats) / BEATS_PER_BAR - BAR_TOLERANCE)) * BEATS_PER_BAR
+    Math.max(1, Math.ceil((loop.length * toBeats) / beatsPerBar - BAR_TOLERANCE)) * beatsPerBar
   const notes: Note[] = []
   const held = new Map<number, { bend?: NoteBend; start: number; velocity: number }>()
   const close = (midi: number, end: number) => {

@@ -1,13 +1,13 @@
 <script lang="ts">
   import type { SongStore } from './song.svelte.js'
-  import type { DelayTime, Effects } from './types.js'
+  import type { BeatsPerBar, DelayTime, Effects } from './types.js'
 
   import { crushBits } from './audio.js'
   import { DELAY_TIMES, masterFilterHz } from './effects.js'
   import { help } from './help.js'
   import Info from './Info.svelte'
 
-  // The song's effects (Song settings): the shared delay, reverb and chorus, how much of
+  // Song settings: the time signature, and the song's effects: the shared delay, reverb and chorus, how much of
   // each instrument goes to them (its sends), the sidechain, and the master stage
   // with its bitcrusher on the whole mix. Settings live in the song store (and its
   // undo history); Workspace keeps the effects bus in step.
@@ -18,6 +18,11 @@
   }[keyof Effects]
 
   const settings = $derived(store.effects)
+
+  const TIMES: [BeatsPerBar, string][] = [
+    [4, '4/4 · one two three four'],
+    [3, '3/4 · one two three']
+  ]
 
   const fmtPct = (v: number) => Math.round(v * 100) + '%'
   const fmtSend = (v: number) => (v === 0 ? 'off' : fmtPct(v))
@@ -130,6 +135,25 @@
   </label>
 {/snippet}
 
+<label
+  class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4"
+  for="time-signature"
+>
+  <span class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-zinc-300"
+    >Time signature<Info label="Time signature" text={help('time_signature') ?? ''} /></span
+  >
+  <select
+    id="time-signature"
+    value={store.drums.beatsPerBar}
+    disabled={store.readOnly}
+    onchange={(e) => store.setBeatsPerBar(e.currentTarget.value === '3' ? 3 : 4)}
+    class="min-w-60 flex-1 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-200 transition hover:border-amber-400/60 focus:border-amber-400 focus:outline-none disabled:cursor-default disabled:hover:border-zinc-700"
+  >
+    {#each TIMES as [value, text] (value)}
+      <option {value}>{text}</option>
+    {/each}
+  </select>
+</label>
 <div id="effects" class="grid gap-4 sm:grid-cols-2">
   <div class={panel}>
     {@render heading('delay', 'Delay')}

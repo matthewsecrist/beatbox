@@ -2,7 +2,6 @@ import type { Transport } from '../transport.js'
 import type { Loop, LoopEvent, NoteBend } from '../types.js'
 import type { Synth } from './engine.js'
 
-import { BEATS_PER_BAR } from '../transport.js'
 import { bendDurations } from './notes.js'
 
 // Loop recording/playback on the shared transport's beat grid. Notes are
@@ -260,7 +259,7 @@ export function createPlayer(
 // count-in land on beat 0). finish() rounds the take to whole bars, drops notes
 // that start past the end and closes any still held at the loop edge.
 export function createRecorder(
-  transport: Pick<Transport, 'beatAt' | 'bpm' | 'nextBar' | 'now'>
+  transport: Pick<Transport, 'beatAt' | 'beatsPerBar' | 'bpm' | 'nextBar' | 'now'>
 ): Recorder {
   let startBeat = 0
   let events: BeatEvent[] = []
@@ -269,18 +268,16 @@ export function createRecorder(
     // Returns the take, or null when nothing usable was recorded (still counting
     // in, or no notes).
     finish(): null | Take {
+      const bar = transport.beatsPerBar
       const elapsed = transport.beatAt(transport.now()) - startBeat
       if (elapsed <= 0) return null
       // Round to the nearest bar (a slightly late or early press lands on the bar
       // meant), but extend to keep notes deliberately played past that point. A note
       // within a 16th after the boundary is a late press on the next downbeat and
       // belongs to the next cycle.
-      const rounded = Math.max(1, Math.round(elapsed / BEATS_PER_BAR)) * BEATS_PER_BAR
+      const rounded = Math.max(1, Math.round(elapsed / bar)) * bar
       const lastOn = Math.max(-1, ...events.filter((e) => e.on).map((e) => e.beat))
-      const beats =
-        lastOn >= rounded + LATE_PRESS
-          ? Math.floor(lastOn / BEATS_PER_BAR + 1) * BEATS_PER_BAR
-          : rounded
+      const beats = lastOn >= rounded + LATE_PRESS ? Math.floor(lastOn / bar + 1) * bar : rounded
       const kept: BeatEvent[] = []
       const held = new Set<number>()
       // Timed notes arrive once they've started, possibly after later presses.

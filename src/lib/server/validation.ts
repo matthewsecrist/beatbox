@@ -165,6 +165,8 @@ const drums = z
   .object({
     // Each pattern's length in bars, A-H.
     bars: z.array(z.int().min(1).max(4)).max(8).exactOptional(),
+    // The song's time signature: 3/4, or 4/4 (absent).
+    beatsPerBar: z.union([z.literal(3), z.literal(4)]).exactOptional(),
     bpm: z.int().min(60).max(200),
     crush: z.number().min(0).max(1).exactOptional(),
     // Each pattern's fill's track lengths, A-H.
@@ -186,18 +188,19 @@ const drums = z
     volume: z.number().min(0).max(1)
   })
   .refine(
-    ({ bars, fillLengths, fills, grids, lengths, patterns }) => {
-      const grid = (i: number) => grids?.[i] ?? 16
-      const steps = (i: number) => grid(i) * (bars?.[i] ?? 1)
+    ({ bars, beatsPerBar = 4, fillLengths, fills, grids, lengths, patterns }) => {
+      // Steps in one bar: a grid is named by its steps in 4/4.
+      const bar = (i: number) => ((grids?.[i] ?? 16) / 4) * beatsPerBar
+      const steps = (i: number) => bar(i) * (bars?.[i] ?? 1)
       const fits = (p: null | Partial<Record<string, unknown[]>>, max: number) =>
         !p || Object.values(p).every((row) => (row?.length ?? 0) <= max)
       const short = (l: Record<string, number | undefined>, max: number) =>
         Object.values(l).every((n) => (n ?? 0) <= max)
       return (
         patterns.every((p, i) => fits(p, steps(i))) &&
-        (fills ?? []).every((p, i) => fits(p, grid(i))) &&
+        (fills ?? []).every((p, i) => fits(p, bar(i))) &&
         (lengths ?? []).every((l, i) => short(l, steps(i))) &&
-        (fillLengths ?? []).every((l, i) => short(l, grid(i)))
+        (fillLengths ?? []).every((l, i) => short(l, bar(i)))
       )
     },
     { message: 'a pattern or track has more steps than its grid and bars', path: ['patterns'] }

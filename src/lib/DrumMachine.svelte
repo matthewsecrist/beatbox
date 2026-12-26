@@ -5,6 +5,7 @@
 
   import type { SongStore } from './song.svelte.js'
   import type {
+    BeatsPerBar,
     DrumGrid,
     DrumPattern,
     DrumStep,
@@ -30,14 +31,15 @@
     isAudible,
     MAX_BARS,
     type PatternFn,
-    STEPS
+    STEPS,
+    stepsPerBar
   } from './drums/engine.js'
   import { euclid } from './drums/euclid.js'
   import { INSTRUMENT_IDS, INSTRUMENTS, KIT_SOUNDS, KITS, TRACKS } from './drums/kits.js'
   import { effects, panLabel } from './effects.js'
   import { help } from './help.js'
   import Info from './Info.svelte'
-  import { DEFAULT_PATTERN, fillOf, PATTERN_LETTERS, STEP } from './song.svelte.js'
+  import { DEFAULT_PATTERN, defaultPattern, fillOf, PATTERN_LETTERS, STEP } from './song.svelte.js'
   import Tabs from './Tabs.svelte'
 
   // A pattern `steps` long, every track's steps from `step`.
@@ -68,10 +70,10 @@
     snare: 0.2,
     tom: 0.1
   }
-  const randomPattern = (grid: DrumGrid, bars: number): DrumPattern =>
+  const randomPattern = (perBar: number, bars: number): DrumPattern =>
     build(
-      (id, i) => (id === 'kick' && i % grid === 0) || Math.random() < (DENSITY[id] ?? 0),
-      grid * bars
+      (id, i) => (id === 'kick' && i % perBar === 0) || Math.random() < (DENSITY[id] ?? 0),
+      perBar * bars
     )
 
   // The instrument library by part, for the Kit tab's sound pickers.
@@ -179,11 +181,13 @@
   const customFill = $derived(store.drums.customFills[picked] ?? false)
   let mode: Mode = $state('hits')
   const shown = $derived(store.drumPattern(editing) ?? empty())
-  // How many bars that is (a fill is one), and steps per bar (16ths, or 16th or
-  // 8th triplets).
+  // How many bars that is (a fill is one), its grid (16ths, or 16th or 8th
+  // triplets), and that grid's steps in a beat and in a bar.
   const bars = $derived(store.drumBars(editing))
-  const grid = $derived(gridOf(shown, bars))
-  const total = $derived(grid * bars)
+  const grid = $derived(gridOf(shown, bars, store.drums.beatsPerBar))
+  const perBeat = $derived(grid / 4)
+  const perBar = $derived(stepsPerBar(grid, store.drums.beatsPerBar))
+  const total = $derived(perBar * bars)
   // The bar the grid shows (UI-only); kept inside a pattern made shorter.
   let page = $state(0)
   const bar = $derived(Math.min(page, bars - 1))
@@ -205,14 +209,20 @@
     locking && store.setLocks(editing, locking.track, locking.step, patch)
   let playingPattern = $state(-1) // pattern currently sounding, -1 when stopped
   // Raw: its steps go back into the song document, which can't take state proxies.
-  let clipboard: null | { bars: number; lengths: TrackLengths; pattern: DrumPattern } =
-    $state.raw(null)
+  let clipboard: null | {
+    bars: number
+    beatsPerBar: BeatsPerBar
+    lengths: TrackLengths
+    pattern: DrumPattern
+  } = $state.raw(null)
+  // A pattern copied before the time signature changed no longer fits.
+  const canPaste = $derived.by(() => clipboard?.beatsPerBar === store.drums.beatsPerBar)
   let songPlaying = false // while the arrangement plays, it picks the pattern
   let playing = $state(false)
   let current = $state(-1) // steps played since its pattern started; -1 when stopped
   // The bar of the pattern being edited that's sounding, -1 when it isn't.
   const playingBar = $derived(
-    current >= 0 && editing === playingPattern ? Math.floor((current % total) / grid) : -1
+    current >= 0 && editing === playingPattern ? Math.floor((current % total) / perBar) : -1
   )
   let drums: Drums | null = null
   // The saved kit last loaded or saved, with the song's kit as it was then. The Kit
@@ -244,7 +254,7 @@
   let euclidRotation = $state(0)
   // Kept inside the grid: a triplet grid's bar has fewer (or more) steps.
   const euclidCycle = $derived.by(() => {
-    const steps = Math.min(euclidSteps, grid)
+    const steps = Math.min(euclidSteps, perBar)
     return {
       hits: Math.min(euclidHits, steps),
       rotation: Math.min(euclidRotation, steps - 1),
@@ -252,7 +262,7 @@
     }
   })
   const euclidPreview = $derived(
-    euclid(euclidCycle.hits, euclidCycle.steps, euclidCycle.rotation, grid)
+    euclid(euclidCycle.hits, euclidCycle.steps, euclidCycle.rotation, perBar)
   )
 
   // Writes the rhythm into the track, repeated over every bar, as one undo step;
@@ -600,7 +610,13 @@
             id="drums-copy"
             type="button"
             class={btn}
-            onclick={() => (clipboard = { bars, lengths, pattern: shown })}
+            onclick={() =>
+              (clipboard = {
+                bars,
+                beatsPerBar: store.drums.beatsPerBar,
+                lengths,
+                pattern: shown
+              })}
           >
             Copy
           </button>
@@ -608,7 +624,7 @@
             id="drums-paste"
             type="button"
             class={[btn, 'disabled:pointer-events-none disabled:opacity-40']}
-            disabled={!clipboard}
+            disabled={!canPaste}
             onclick={() =>
               clipboard && setEditing(clipboard.pattern, clipboard.lengths, clipboard.bars)}
           >
@@ -626,7 +642,7 @@
             id="drums-randomize"
             type="button"
             class={btn}
-            onclick={() => setEditing(randomPattern(grid, bars), {}, bars)}
+            onclick={() => setEditing(randomPattern(perBar, bars), {}, bars)}
           >
             Randomize
           </button>
@@ -636,7 +652,10 @@
             class={[btn, 'disabled:pointer-events-none disabled:opacity-40']}
             disabled={fillShown && !customFill}
             title={fillShown ? 'Make the fill the same as its pattern again' : undefined}
-            onclick={() => (fillShown ? store.resetFill(picked) : setEditing(DEFAULT_PATTERN))}
+            onclick={() =>
+              fillShown
+                ? store.resetFill(picked)
+                : setEditing(defaultPattern(store.drums.beatsPerBar))}
           >
             Reset
           </button>
@@ -780,7 +799,7 @@
               id="drums-euclid-steps"
               type="range"
               min="1"
-              max={grid}
+              max={perBar}
               step="1"
               value={euclidCycle.steps}
               oninput={(e) => setEuclidSteps(Number(e.currentTarget.value))}
@@ -805,14 +824,14 @@
           <div
             id="drums-euclid-preview"
             class="grid w-40 gap-0.5"
-            style:grid-template-columns={`repeat(${grid}, minmax(0, 1fr))`}
+            style:grid-template-columns={`repeat(${perBar}, minmax(0, 1fr))`}
             aria-hidden="true"
           >
             {#each euclidPreview as on, i (i)}
               <span
                 class={[
                   'h-3 rounded-sm',
-                  on ? 'bg-amber-400' : i % (grid / 4) === 0 ? 'bg-zinc-700' : 'bg-zinc-800'
+                  on ? 'bg-amber-400' : i % perBeat === 0 ? 'bg-zinc-700' : 'bg-zinc-800'
                 ]}
               ></span>
             {/each}
@@ -908,10 +927,10 @@
             </div>
             <div
               class={['grid flex-1 gap-1 transition-opacity', !heard && 'opacity-40']}
-              style:grid-template-columns={`repeat(${grid}, minmax(0, 1fr))`}
+              style:grid-template-columns={`repeat(${perBar}, minmax(0, 1fr))`}
             >
-              {#each shown[track.id].slice(bar * grid, (bar + 1) * grid) as step, j (j)}
-                {@const i = bar * grid + j}
+              {#each shown[track.id].slice(bar * perBar, (bar + 1) * perBar) as step, j (j)}
+                {@const i = bar * perBar + j}
                 {@const detail = describeStep(step)}
                 <button
                   type="button"
@@ -924,7 +943,7 @@
                     'relative h-8 rounded text-[10px] font-bold text-zinc-900 transition-colors duration-75 disabled:pointer-events-none',
                     step.on
                       ? 'bg-amber-400 shadow shadow-amber-400/30 hover:bg-amber-300'
-                      : j % (grid / 4) === 0
+                      : j % perBeat === 0
                         ? 'bg-zinc-700 hover:bg-zinc-600'
                         : 'bg-zinc-800 hover:bg-zinc-700',
                     step.on &&

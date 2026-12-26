@@ -28,6 +28,9 @@ export type AutomationTarget =
   | 'synth_filter'
   | 'synth_reverb'
 
+// The song's time signature: beats in a bar, 4/4 or 3/4 (a waltz).
+export type BeatsPerBar = 3 | 4
+
 // Chord one key plays, built up from that key; 'off' plays the key alone.
 export type ChordShape =
   '5' | '7' | 'aug' | 'dim' | 'maj7' | 'maj' | 'min7' | 'min' | 'off' | 'sus2' | 'sus4'
@@ -42,7 +45,8 @@ export type DelayTime = '1/2' | '1/4' | '1/4d' | '1/8' | '1/8d' | '1/8t' | '1/16
 // bottom differently (warmer), hard cuts it flat, fold flips it back on itself.
 export type DriveType = 'fold' | 'hard' | 'soft' | 'tube'
 
-// Steps per bar: 16ths (16), 16th triplets (24) or 8th triplets (12).
+// A pattern's grid, named by its steps in a 4/4 bar: 16ths (16), 16th triplets (24)
+// or 8th triplets (12). A 3/4 bar has three quarters as many.
 export type DrumGrid = 12 | 16 | 24
 
 // One drum pattern: a row of steps per track, as many as its grid has in a bar
@@ -52,6 +56,8 @@ export type DrumPattern = Record<TrackId, DrumStep[]>
 export interface Drums {
   // Each pattern's length in bars (1-4), A-H; absent (or a pattern left out) is one.
   bars?: number[]
+  // The whole song's time signature, like its tempo below; absent is 4/4.
+  beatsPerBar?: BeatsPerBar
   bpm: number
   // 0-1: the drums' own bitcrusher (0 = off, 1 the crunchiest).
   crush?: number

@@ -6,6 +6,7 @@ import lofi from './lofi.json' with { type: 'json' }
 import midnightArcade from './midnight_arcade.json' with { type: 'json' }
 import trance from './trance.json' with { type: 'json' }
 import trap from './trap.json' with { type: 'json' }
+import waltz from './waltz.json' with { type: 'json' }
 
 // Example songs anyone can open, signed in or not, by slug (exported from the app
 // as JSON: name, synth, performance, effects, drums, loops, arrangement). They live
@@ -16,7 +17,8 @@ const SOURCES: [slug: string, song: unknown][] = [
   ['acid-house', acidHouse],
   ['trap', trap],
   ['lofi', lofi],
-  ['trance', trance]
+  ['trance', trance],
+  ['waltz', waltz]
 ]
 
 // Checked like a song a client sends, so a bad edit to the JSON fails at startup.

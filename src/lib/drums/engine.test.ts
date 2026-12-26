@@ -362,3 +362,29 @@ test('a panned track plays through its own pan; centred ones go straight to the 
   drums.setKit('classic', { chat: tweak })
   expect(sides[1]?.gain.setTargetAtTime).toHaveBeenLastCalledWith(1, 0, 0.02)
 })
+
+test('in 3/4 a pattern repeats every three beats, on 16ths and on triplets', () => {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] })
+  vi.stubGlobal('requestAnimationFrame', () => 0)
+  vi.stubGlobal('cancelAnimationFrame', vi.fn())
+  const { clock, getCtx, kicks } = fakeAudio()
+  const transport = createTransport(getCtx)
+  transport.setBeatsPerBar(3)
+  transport.setBpm(120) // a beat is 0.5 s, bar = 1.5 s; grid starts at 0.05 s
+  const drums = createDrums({ getCtx, onStep: vi.fn(), transport })
+  const kickOn = (steps: number, on: number[]) => () => ({
+    steps: { kick: Array.from({ length: steps }, (_, i) => ({ ...STEP, on: on.includes(i) })) }
+  })
+
+  drums.start(kickOn(12, [0, 8])) // beats 1 and 3
+  clock.currentTime = 1.6 // in bar 2, so the switch waits for bar 3
+  vi.advanceTimersByTime(25)
+  drums.start(kickOn(9, [0, 4])) // 8th triplets: beat 1, and a third into beat 2
+  clock.currentTime = 4.4
+  vi.advanceTimersByTime(25)
+  drums.stop()
+
+  const expected = [0.05, 1.05, 1.55, 2.55, 3.05, 3.05 + (4 / 3) * 0.5]
+  expect(kicks).toHaveLength(expected.length)
+  expected.forEach((at, i) => expect(kicks[i]).toBeCloseTo(at))
+})

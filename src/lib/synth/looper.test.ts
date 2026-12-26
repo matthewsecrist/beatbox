@@ -788,3 +788,15 @@ test('repeated bent notes pair with the next on, and an unclosed bend ends at th
   expect(defined(noteOscs(oscs)[1]).stopAt).toBe(2.05 + 0.5 + 0.05)
   player.stop()
 })
+
+test('in 3/4 a take rounds to bars of three beats', () => {
+  const { clock, transport } = fakeAudio()
+  transport.setBeatsPerBar(3)
+  const rec = createRecorder(transport)
+  transport.acquire('rec') // grid starts at 0.05 s, 0.5 s a beat
+  rec.start([], 3)
+  clock.now = 1.55 // beat 3: the take's first
+  rec.note(60, true)
+  clock.now = 4.4 // 5.7 beats in: two bars
+  expect(rec.finish()?.length).toBe(3)
+})

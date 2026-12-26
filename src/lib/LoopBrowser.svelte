@@ -27,7 +27,7 @@
   import { transport } from './transport.js'
 
   // The Loop Browser: a modal listing premade loops and beats, with search and
-  // filters in the sidebar, opened by the song bar's Loops button (`open`).
+  // filters in the sidebar, in the song's time signature, opened by the song bar's Loops button (`open`).
   // Loops go onto a loop pad, beats into a drum pattern; both through the song
   // store, so adding one is a single undo step.
   let { open = $bindable(false), store }: { open?: boolean; store: SongStore } = $props()
@@ -43,9 +43,11 @@
     stopPreview()
   }
 
+  // Only what's in the song's time signature: a 4/4 loop would drift against 3/4 bars.
+  const items = $derived(LIBRARY.filter((i) => i.beatsPerBar === store.drums.beatsPerBar))
   let query = $state('')
   const picked = new SvelteMap<FacetKey, string[]>()
-  const results = $derived(filterLibrary(LIBRARY, query, Object.fromEntries(picked)))
+  const results = $derived(filterLibrary(items, query, Object.fromEntries(picked)))
   // Every label in each facet, in first-seen order, with how many items have it.
   const filtering = $derived(query !== '' || [...picked.values()].some((v) => v.length))
 
@@ -235,7 +237,7 @@
         {#each FACETS as facet (facet.key)}
           <fieldset class="space-y-1">
             <legend class={heading}>{facet.label}</legend>
-            {#each facetOptions(facet.value) as [label, count] (label)}
+            {#each facetOptions(items, facet.value) as [label, count] (label)}
               <label
                 class="flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-sm text-zinc-300 hover:bg-zinc-900"
               >

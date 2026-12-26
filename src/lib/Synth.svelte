@@ -39,7 +39,7 @@
   import { createSynth, DEFAULT_PARAMS, LFO_DEPTH_MAX, LFO_NOTES } from './synth/engine.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
   import Tabs from './Tabs.svelte'
-  import { BEATS_PER_BAR, transport } from './transport.js'
+  import { transport } from './transport.js'
 
   // Synth settings and loops live in the song store (and its undo history); this
   // component reads them and changes them through the store. `savePreset`/
@@ -130,7 +130,7 @@
 
   // "2 bars"; loops saved before tempo sync (no bpm) are measured at the current tempo.
   function barsLabel(loop: Pick<Loop, 'bpm' | 'length'>): string {
-    const bars = (loop.length * (loop.bpm ?? transport.bpm)) / 60 / BEATS_PER_BAR
+    const bars = (loop.length * (loop.bpm ?? transport.bpm)) / 60 / store.drums.beatsPerBar
     const n = Math.round(bars * 10) / 10
     return `${n} bar${n === 1 ? '' : 's'}`
   }
@@ -252,7 +252,7 @@
     players.forEach((p, slot) => {
       if (!p) return
       if (detail.pads.includes(slot)) {
-        p.start(detail.beat, ((detail.padStarts?.[slot] ?? 1) - 1) * BEATS_PER_BAR)
+        p.start(detail.beat, ((detail.padStarts?.[slot] ?? 1) - 1) * transport.beatsPerBar)
         setPlayback(slot, true)
       } else {
         p.stopAt(detail.beat)
@@ -321,7 +321,7 @@
       store.setLoop({
         bpm,
         events: [],
-        length: Math.round((BEATS_PER_BAR * 60 * 1000) / bpm) / 1000,
+        length: Math.round((transport.beatsPerBar * 60 * 1000) / bpm) / 1000,
         params: sound,
         slot
       })
@@ -385,7 +385,10 @@
     if (recording >= 0) finishRecording()
     const counting = !transport.running
     transport.acquire('rec')
-    recorder.start(arpOn ? [] : [...held.keys()], counting ? BEATS_PER_BAR : transport.nextBar())
+    recorder.start(
+      arpOn ? [] : [...held.keys()],
+      counting ? transport.beatsPerBar : transport.nextBar()
+    )
     transport.metronome(0)
     // Master volume stays a global control, so a loop doesn't pin its own level.
     const sound: Partial<SynthParams> = $state.snapshot(params)
@@ -1218,8 +1221,10 @@
         </section>
 
         {#if rollSlot !== null && rollLoop}
-          {#key rollKey}
+          <!-- A new time signature reopens it, in bars of the new length. -->
+          {#key `${rollKey}-${store.drums.beatsPerBar}`}
             <PianoRoll
+              beatsPerBar={store.drums.beatsPerBar}
               slot={rollSlot}
               loop={rollLoop}
               bpm={transport.bpm}

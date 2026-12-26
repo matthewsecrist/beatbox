@@ -21,7 +21,7 @@
   import Info from './Info.svelte'
   import { PATTERN_LETTERS } from './song.svelte.js'
   import { DEFAULT_PARAMS } from './synth/engine.js'
-  import { BEATS_PER_BAR, transport } from './transport.js'
+  import { transport } from './transport.js'
 
   // The track list and the arrangement: a row per track (the synth's pads, the
   // drums), a column per section. Picking a track (`track`)
@@ -484,7 +484,9 @@
                   min="1"
                   max={Math.max(
                     1,
-                    Math.ceil((loop.length * (loop.bpm ?? store.drums.bpm)) / 60 / BEATS_PER_BAR)
+                    Math.ceil(
+                      (loop.length * (loop.bpm ?? store.drums.bpm)) / 60 / store.drums.beatsPerBar
+                    )
                   )}
                   step="1"
                   value={section.padStarts?.[slot] ?? 1}
