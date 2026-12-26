@@ -4,6 +4,7 @@ import type { SynthParams } from '../types.js'
 
 import { setLowCpu } from '../playback_quality.js'
 import { createSynth } from './engine.js'
+import { driftPattern } from './unison.js'
 
 interface FakeNode {
   buffer?: unknown
@@ -78,7 +79,13 @@ function fakeAudio() {
       getChannelData: () => new Float32Array(length)
     }),
     createBufferSource: () =>
-      Object.assign(node('noise'), { buffer: null, loop: false, start: vi.fn(), stop: vi.fn() }),
+      Object.assign(node('noise'), {
+        buffer: null,
+        loop: false,
+        playbackRate: param('playbackRate'),
+        start: vi.fn(),
+        stop: vi.fn()
+      }),
     createChannelMerger: () => node('merger'),
     createChannelSplitter: () => node('splitter'),
     createConstantSource: () => Object.assign(node('const'), { start: vi.fn(), stop: vi.fn() }),
@@ -1137,4 +1144,53 @@ test('both synced LFOs move Morph through one clamped signal and follow tempo', 
     expect(osc.frequency.setTargetAtTime).toHaveBeenCalledWith(1.5, 0, 0.01)
   synth.setParams({ lfo2_target: 'pitch' })
   expect(lfoDepth(nodes, 2).outputs[0]).not.toBe(control?.offset)
+})
+
+test('drift stays centred and bounded through every stack size and loop seam', () => {
+  const ctx = {
+    createBuffer: (count: number, length: number) => {
+      const data = Array.from({ length: count }, () => new Float32Array(length))
+      return { getChannelData: (i: number) => data[i], length }
+    }
+  } as unknown as BaseAudioContext
+  for (let count = 2; count <= 7; count++) {
+    const buffer = driftPattern(ctx, count)
+    expect(driftPattern(ctx, count)).toBe(buffer)
+    const channels = Array.from({ length: count }, (_, i) => buffer.getChannelData(i))
+    let max = 0,
+      offset = 0,
+      step = 0
+    for (let i = 0; i < buffer.length; i++) {
+      let sum = 0
+      for (const channel of channels) {
+        const value = channel[i] ?? 0
+        sum += value
+        max = Math.max(max, Math.abs(value))
+        step = Math.max(step, Math.abs(value - (channel[(i + 1) % buffer.length] ?? 0)))
+      }
+      offset = Math.max(offset, Math.abs(sum))
+    }
+    expect(max).toBeGreaterThan(0)
+    expect(max).toBeLessThanOrEqual(1)
+    expect(offset).toBeLessThan(0.000001)
+    expect(step).toBeLessThan(0.007)
+  }
+})
+
+test('drift can start on held unison and releases alongside pitch modulation', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({ lfo2_depth: 5, lfo2_target: 'pitch', unison_count: 3 }, () => ctx)
+  synth.noteOn(60)
+  expect(nodes.some((n) => n.kind === 'noise')).toBe(false)
+  synth.setParams({ unison_drift: 4 })
+  const source = nodes.find((n) => n.kind === 'noise')
+  const targets = nodes.find((n) => n.kind === 'splitter' && n.outputs.length === 6)
+  expect(targets?.outputs).toEqual(lfoDepth(nodes).outputs)
+  expect(source?.start).toHaveBeenCalledOnce()
+  synth.setParams({ unison_drift: 0 })
+  synth.noteOff(60)
+  expect(source?.stop).toHaveBeenCalled()
+  synth.close()
+  expect(targets?.outputs).toHaveLength(0)
+  expect(source?.outputs).toHaveLength(0)
 })

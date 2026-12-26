@@ -275,6 +275,8 @@ export const HELP = {
     'Copies per oscillator on the next note. One keeps the original sound. Busy passages may use fewer copies. Low CPU uses one.',
   unison_detune:
     'How far the outer copies are tuned above and below the original pitch, in cents. 100 cents is one semitone.',
+  unison_drift:
+    'Let each copy wander slowly in pitch, like different players holding one note. Measured in cents. Use at least two unison voices. Zero keeps the tuning steady.',
   unison_width: 'Spread the copies from left to right. At zero they all play in the centre.',
   volume: 'How loud the synth is overall, loops included.'
 } as const

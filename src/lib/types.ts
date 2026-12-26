@@ -383,6 +383,7 @@ export interface SynthParams {
   sustain: number
   unison_count: number
   unison_detune: number
+  unison_drift: number
   unison_width: number
   volume: number
 }

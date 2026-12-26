@@ -33,7 +33,7 @@ export interface LoopSpec {
   beatsPerBar?: BeatsPerBar
   bends?: Record<number, NoteBend>
   genre: string
-  instrument: 'Arp' | 'Bass' | 'Chords' | 'Lead'
+  instrument: 'Arp' | 'Bass' | 'Choir' | 'Chords' | 'Lead' | 'Strings'
   name: string
   score: string
   sound: string
@@ -137,6 +137,20 @@ export const LOOP_SPECS: LoopSpec[] = [
   },
 
   // Ambient
+  {
+    genre: 'Ambient',
+    instrument: 'Choir',
+    name: 'Choir Ooh Swell',
+    score: 'G3+D4+B4 - - - - - - - - - - - - - - - | G3+E4+C5 - - - - - - - - - - - - - - -',
+    sound: 'Choir Ooh'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Choir',
+    name: 'Choir Ahh Swell',
+    score: 'D4+F4+A4 - - - - - - - - - - - - - - - | C4+E4+A4 - - - - - - - - - - - - - - -',
+    sound: 'Choir Ahh'
+  },
   {
     genre: 'Ambient',
     instrument: 'Bass',
@@ -900,6 +914,13 @@ export const LOOP_SPECS: LoopSpec[] = [
   // Pop
   {
     genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Warm Strings Swell',
+    score: 'C4+E4+G4 - - - - - - - - - - - - - - - | B3+D4+G4 - - - - - - - - - - - - - - -',
+    sound: 'Warm Strings'
+  },
+  {
+    genre: 'Pop',
     instrument: 'Arp',
     name: 'Clean Guitar Picking',
     score: [
@@ -1296,6 +1317,13 @@ export const LOOP_SPECS: LoopSpec[] = [
   },
 
   // Trance
+  {
+    genre: 'Trance',
+    instrument: 'Strings',
+    name: 'Tremolo Strings Pulse',
+    score: 'A3+E4 - - - - - - - C4+G4 - - - - - - - | B3+G4 - - - - - - - D4+A4 - - - - - - -',
+    sound: 'Tremolo Strings'
+  },
   {
     genre: 'Trance',
     instrument: 'Bass',

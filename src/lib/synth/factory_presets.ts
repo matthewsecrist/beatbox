@@ -3,6 +3,87 @@ import type { SynthParams } from '../types.js'
 import { DEFAULT_FORMANTS } from './formants.js'
 import { DEFAULT_UNISON } from './unison.js'
 
+// Keep the original Strings patch as the common starting point.
+const strings: Omit<SynthParams, 'volume'> = {
+  ...DEFAULT_FORMANTS,
+  ...DEFAULT_UNISON,
+  attack: 0.4,
+  decay: 0.5,
+  drive: 0,
+  drive_mix: 1,
+  drive_type: 'soft',
+  // Blooms open as the bow swells in.
+  filter_attack: 0.6,
+  filter_cutoff: 2000,
+  filter_decay: 0.8,
+  filter_env_amount: 1,
+  filter_release: 1.2,
+  filter_resonance: 1,
+  filter_sustain: 0.5,
+  filter_type: 'lowpass',
+  filter_velocity: 0,
+  fx_chorus_depth: 0.5,
+  fx_chorus_flanger: false,
+  fx_chorus_mix: 0.5,
+  fx_chorus_rate: 0.3,
+  fx_crush: 0,
+  fx_delay_feedback: 0.35,
+  fx_delay_mix: 0,
+  fx_delay_time: '1/8d',
+  fx_reverb_mix: 0,
+  fx_reverb_size: 2,
+  glide: 0,
+  glide_mode: 'legato',
+  lfo1_depth: 0.15,
+  lfo1_note: '1/4',
+  lfo1_rate: 5.5,
+  lfo1_sync: false,
+  lfo1_target: 'filter',
+  lfo2_depth: 8, // section vibrato
+  lfo2_note: '1/4',
+  lfo2_rate: 5.5,
+  lfo2_sync: false,
+  lfo2_target: 'pitch',
+  noise_level: 0,
+  osc1_detune: -9,
+  osc1_level: 0.5,
+  osc1_octave: 0,
+  osc1_wave: 'sawtooth',
+  osc2_detune: 9,
+  osc2_level: 0.5,
+  osc2_octave: 0,
+  osc2_wave: 'sawtooth',
+  pan: 0,
+  pitch_env_amount: 0,
+  pitch_env_decay: 0.1,
+  pluck_brightness: 0.5,
+  pluck_decay: 2,
+  release: 1.2,
+  sound_mode: 'synth',
+  sub_level: 0,
+  sustain: 0.85
+}
+
+const choir: Omit<SynthParams, 'volume'> = {
+  ...strings,
+  filter_cutoff: 4500,
+  filter_env_amount: 0,
+  formant_mix: 0.6,
+  fx_chorus_mix: 0.18,
+  lfo1_depth: 0,
+  lfo2_depth: 4,
+  lfo2_rate: 4.8,
+  osc1_detune: -3,
+  osc1_level: 1,
+  osc2_detune: 3,
+  osc2_level: 1,
+  osc2_wave: 'square',
+  sustain: 1,
+  unison_count: 3,
+  unison_detune: 8,
+  unison_drift: 5
+}
+
 // Built-in sounds, listed by name. Loaded over DEFAULT_PARAMS; master volume is left as-is.
 export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'> }[] = [
   {
@@ -563,6 +644,32 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sound_mode: 'synth',
       sub_level: 0,
       sustain: 0.8
+    }
+  },
+  {
+    name: 'Choir Ahh',
+    params: {
+      ...choir,
+      attack: 0.23,
+      formant_a: 'Ah',
+      formant_morph: 0,
+      release: 1.1,
+      unison_width: 0.85
+    }
+  },
+  {
+    name: 'Choir Ooh',
+    params: {
+      ...choir,
+      attack: 0.58,
+      filter_cutoff: 2600,
+      formant_a: 'Oo',
+      formant_b: 'Oh',
+      formant_mix: 0.87,
+      formant_morph: 0,
+      release: 1.65,
+      unison_drift: 3,
+      unison_width: 0.55
     }
   },
   {
@@ -1433,6 +1540,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sustain: 0.9,
       unison_count: 3,
       unison_detune: 21,
+      unison_drift: 0,
       unison_width: 0.65
     }
   },
@@ -2428,65 +2536,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   },
   {
     name: 'Strings',
-    params: {
-      ...DEFAULT_FORMANTS,
-      ...DEFAULT_UNISON,
-      attack: 0.4,
-      decay: 0.5,
-      drive: 0,
-      drive_mix: 1,
-      drive_type: 'soft',
-      // Blooms open as the bow swells in.
-      filter_attack: 0.6,
-      filter_cutoff: 2000,
-      filter_decay: 0.8,
-      filter_env_amount: 1,
-      filter_release: 1.2,
-      filter_resonance: 1,
-      filter_sustain: 0.5,
-      filter_type: 'lowpass',
-      filter_velocity: 0,
-      fx_chorus_depth: 0.5,
-      fx_chorus_flanger: false,
-      fx_chorus_mix: 0.5,
-      fx_chorus_rate: 0.3,
-      fx_crush: 0,
-      fx_delay_feedback: 0.35,
-      fx_delay_mix: 0,
-      fx_delay_time: '1/8d',
-      fx_reverb_mix: 0,
-      fx_reverb_size: 2,
-      glide: 0,
-      glide_mode: 'legato',
-      lfo1_depth: 0.15,
-      lfo1_note: '1/4',
-      lfo1_rate: 5.5,
-      lfo1_sync: false,
-      lfo1_target: 'filter',
-      lfo2_depth: 8, // section vibrato
-      lfo2_note: '1/4',
-      lfo2_rate: 5.5,
-      lfo2_sync: false,
-      lfo2_target: 'pitch',
-      noise_level: 0,
-      osc1_detune: -9,
-      osc1_level: 0.5,
-      osc1_octave: 0,
-      osc1_wave: 'sawtooth',
-      osc2_detune: 9,
-      osc2_level: 0.5,
-      osc2_octave: 0,
-      osc2_wave: 'sawtooth',
-      pan: 0,
-      pitch_env_amount: 0,
-      pitch_env_decay: 0.1,
-      pluck_brightness: 0.5,
-      pluck_decay: 2,
-      release: 1.2,
-      sound_mode: 'synth',
-      sub_level: 0,
-      sustain: 0.85
-    }
+    params: { ...strings }
   },
   {
     // A short plucked saw on top and a round sub underneath: the house bass.
@@ -2611,6 +2661,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sustain: 0.8,
       unison_count: 5,
       unison_detune: 16,
+      unison_drift: 0,
       unison_width: 0.8
     }
   },
@@ -2801,6 +2852,23 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sound_mode: 'synth',
       sub_level: 0.24,
       sustain: 0.9
+    }
+  },
+  {
+    name: 'Tremolo Strings',
+    params: {
+      ...strings,
+      attack: 0.055,
+      lfo1_depth: 0.65,
+      lfo1_rate: 7.5,
+      lfo1_target: 'amp',
+      osc1_level: 0.8,
+      osc2_level: 0.8,
+      release: 0.32,
+      sustain: 1,
+      unison_count: 2,
+      unison_drift: 4,
+      unison_width: 0.48
     }
   },
   {
@@ -3050,6 +3118,22 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sound_mode: 'synth',
       sub_level: 0,
       sustain: 0.7
+    }
+  },
+  {
+    name: 'Warm Strings',
+    params: {
+      ...strings,
+      attack: 0.48,
+      filter_cutoff: 1150,
+      osc1_level: 0.72,
+      osc2_level: 0.72,
+      release: 1.4,
+      sustain: 0.95,
+      unison_count: 3,
+      unison_detune: 7,
+      unison_drift: 5,
+      unison_width: 0.78
     }
   },
   {
