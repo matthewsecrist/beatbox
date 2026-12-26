@@ -203,6 +203,8 @@ export const HELP = {
   panel_sub_noise:
     'Two more sounds to mix in with the oscillators: a deep sub underneath for weight, and noise on top for breath and hiss. Both are off until you turn them up.',
   panel_unison: 'Stack copies of both oscillators for a fuller sound. Sub and noise stay single.',
+  panel_voice:
+    "Type words and press Speak to hear a robot say them. Commas and full stops make it pause. Your browser builds the voice from buzzes and hisses, with no recordings, and your words never leave your device. It's just for trying words out: they aren't saved with the song. If a made-up word comes out wrong, try spelling it the way it sounds.",
   pitch_env_amount:
     'How far off each note starts, in semitones (12 is an octave). Above zero it starts high and swoops down; below zero it starts low and swoops up. Off keeps notes on pitch.',
   pitch_env_decay:

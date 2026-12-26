@@ -1,7 +1,7 @@
 # English lyric pronunciation
 
 `src/lib/vocals/lyrics.ts` turns text into an ordered sequence for the speech
-and singing engines. It does not play audio. Call it on an edit or before
+and singing engines. It does not play audio (see [Speech](#speech) for that). Call it on an edit or before
 scheduling playback, outside the audio thread.
 
 ```ts
@@ -47,6 +47,29 @@ Output phonemes omit the digit. Consonants never take one.
 For American English, DH is the voiced sound in “this”, TH is the unvoiced
 sound in “thin”, and AH0 commonly represents schwa. Syllabification puts the
 longest recognized English consonant cluster at the next syllable's start.
+
+## Speech
+
+`src/lib/vocals/speech.ts` turns the tokens into sound and
+`src/lib/vocals/speaker.ts` plays it, for the synth's **Voice** tab.
+
+- `planSpeech(tokens)` gives a timeline of segments: the resonances, voicing, breath
+  and noise of each sound, with its length and pitch. Stressed syllables are longer,
+  louder and higher, and the last one falls.
+- `renderSpeech(segments)` renders it to samples. A pulse train and breath noise pass
+  through moving vocal-tract resonances; fricatives and the bursts of stops add
+  separately filtered noise. Resonances bend smoothly between neighbouring sounds.
+- `createSpeaker()` plays the samples as one source on the audio clock, so timing is
+  exact however busy the page is, and stops or restarts it with a short fade.
+
+It uses no recorded samples, speech service or microphone. The starting resonance
+values are from Klatt, "Software for a cascade/parallel formant synthesizer" (1980).
+
+Intelligibility was checked with a speech recognizer (PocketSphinx) choosing among
+about 2,900 English words, on single words with nothing else to go on. It heard
+“hello”, “computer” and “beatbox” correctly, and 35 of 50 common words that had not
+been used for tuning (38 of 50 for eSpeak NG on the same words). Words with nasals (M, N, NG)
+were misheard most.
 
 ## Data and limitations
 

@@ -41,6 +41,7 @@
   import { createPlayer, createRecorder } from './synth/looper.js'
   import Tabs from './Tabs.svelte'
   import { transport } from './transport.js'
+  import Voice from './Voice.svelte'
 
   // Synth settings and loops live in the song store (and its undo history); this
   // component reads them and changes them through the store. `savePreset`/
@@ -69,7 +70,7 @@
     store: SongStore
   } = $props()
 
-  type Tab = 'amp' | 'drive' | 'filter' | 'fx' | 'mix' | 'mod' | 'osc' | 'pads'
+  type Tab = 'amp' | 'drive' | 'filter' | 'fx' | 'mix' | 'mod' | 'osc' | 'pads' | 'voice'
   const TABS: [Tab, string][] = [
     ['pads', 'Pads'],
     ['osc', 'Osc'],
@@ -78,9 +79,11 @@
     ['mod', 'Mod'],
     ['drive', 'Drive & Glide'],
     ['fx', 'FX'],
-    ['mix', 'Mix']
+    ['mix', 'Mix'],
+    ['voice', 'Voice']
   ]
   let tab: Tab = $state('pads')
+  let voiceText = $state('') // what the Voice tab speaks, kept while another tab is open
 
   type NumericParam = {
     [K in keyof SynthParams]: SynthParams[K] extends number ? K : never
@@ -1325,6 +1328,8 @@
           {@render panel('Delay', echo, 'sound_delay')}
           {@render panel('Reverb', room, 'sound_reverb')}
         </div>
+      {:else if tab === 'voice'}
+        <Voice level={params.volume} bind:text={voiceText} />
       {:else}
         <div class="space-y-4">
           <div id="synth-sound-mix">
