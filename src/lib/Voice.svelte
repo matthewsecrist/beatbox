@@ -35,7 +35,7 @@
       (spoke) => {
         if (!spoke) status = 'Type a word with letters or numbers'
       },
-      () => (status = 'Could not load the pronunciation dictionary')
+      () => (status = 'Could not generate speech')
     )
   }
 

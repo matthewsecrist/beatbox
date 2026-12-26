@@ -391,6 +391,13 @@ export interface Synth {
     sung?: SungSyllable
   ): void
   now(): number
+  // Warm the vocal cache before the note enters the playback window.
+  prepareSung?(
+    sung: SungSyllable,
+    midi: number,
+    duration: number,
+    bend?: NoteBend
+  ): Promise<unknown>
   // Load the plucked-string processor before enabling notes or starting a player.
   ready(): Promise<void>
   // A loop's changed sound, for its voices already sounding (keys starting `prefix`).
@@ -1175,6 +1182,8 @@ export function createSynth(
     noteOff,
     noteOn,
     now,
+    prepareSung: (sung, midi, duration, bend) =>
+      singer.prepare(ensureContext().ctx, sung, midi, duration, bend),
     ready: async () => preparePluck(ensureContext().ctx),
     setOwnParams,
     setParams,

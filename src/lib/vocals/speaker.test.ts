@@ -91,3 +91,26 @@ test('says when there is nothing to speak', async () => {
   expect(sources).toHaveLength(0)
   expect(states.at(-1)).toBe(false)
 })
+
+test('stop skips renders during lookup and terminates an in-flight speech worker', async () => {
+  const postMessage = vi.fn()
+  const terminate = vi.fn()
+  vi.stubGlobal(
+    'Worker',
+    class {
+      postMessage = postMessage
+      terminate = terminate
+    }
+  )
+  const { sources, speaker } = setup()
+  const first = speaker.speak('hello')
+  speaker.stop()
+  await first
+  expect(postMessage).not.toHaveBeenCalled()
+  const second = speaker.speak('robot')
+  await vi.waitFor(() => expect(postMessage).toHaveBeenCalledOnce())
+  speaker.stop()
+  await second
+  expect(terminate).toHaveBeenCalledOnce()
+  expect(sources).toHaveLength(0)
+})

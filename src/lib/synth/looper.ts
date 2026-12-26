@@ -52,13 +52,11 @@ interface BeatEvent {
 }
 
 export function createPlayer(
-  synth: Pick<Synth, 'cancelPending' | 'noteOff' | 'noteOn' | 'setOwnParams'>,
+  synth: Pick<Synth, 'cancelPending' | 'noteOff' | 'noteOn' | 'prepareSung' | 'setOwnParams'>,
   prefix: string,
   initial: PlayerLoop,
-  transport: Pick<
-    Transport,
-    'acquire' | 'beatAt' | 'bpm' | 'nextBar' | 'now' | 'release' | 'timeAt'
-  >
+  transport: Partial<Pick<Transport, 'running'>> &
+    Pick<Transport, 'acquire' | 'beatAt' | 'bpm' | 'nextBar' | 'now' | 'release' | 'timeAt'>
 ): Player {
   let loop = initial
   let lengthBeats = 0
@@ -125,6 +123,60 @@ export function createPlayer(
     events.sort((a, b) => a.beat - b.beat || Number(a.on) - Number(b.on))
   }
 
+  function timingFor(e: (typeof events)[number], cycle: number, limit: number) {
+    const beat = cycle + e.beat
+    const at = transport.timeAt(beat)
+    const end = Math.min(cycle + e.end, limit)
+    const duration = Math.max(0, transport.timeAt(end) - at)
+    let bend: NoteBend | undefined
+    if (e.bend) {
+      const [into, out] = bendDurations(e.bend, end - beat)
+      bend = {
+        ...(e.bend.in && {
+          in: {
+            duration: transport.timeAt(beat + into) - at,
+            semitones: e.bend.in.semitones
+          }
+        }),
+        ...(e.bend.out && {
+          out: {
+            duration: transport.timeAt(end) - transport.timeAt(end - out),
+            semitones: e.bend.out.semitones
+          }
+        })
+      }
+    }
+
+    return { bend, duration }
+  }
+
+  // Give the worker more lead than the audio scheduler. Only queue nearby
+  // syllables, even for a very long song or a pad that is never launched.
+  let warmUntil = -Infinity
+  let warmTempo = 0
+  let starting = 0
+  let generation = 0
+  function warm(cycle: number, phase: number, limit: number) {
+    const jobs: Promise<unknown>[] = []
+    if (!loop.lyrics || !synth.prepareSung) return jobs
+    const from = transport.timeAt(cycle + phase)
+    for (const event of events) {
+      if (!event.sung || event.beat < phase) continue
+      if (cycle + event.beat >= limit || transport.timeAt(cycle + event.beat) > from + 2) break
+      const { bend, duration } = timingFor(event, cycle, limit)
+      jobs.push(synth.prepareSung(event.sung, event.midi, duration, bend).catch(() => null))
+    }
+    return jobs
+  }
+
+  function prime() {
+    warmUntil = -Infinity
+    if (!loop.lyrics) return
+    load()
+    void warm(0, 0, Infinity)
+  }
+  prime()
+
   // Stops notes already scheduled or sounding, so the loop can be rescheduled.
   function silence(at?: number) {
     synth.cancelPending((key) => typeof key === 'string' && key.startsWith(prefix))
@@ -147,7 +199,7 @@ export function createPlayer(
 
   return {
     get playing(): boolean {
-      return playing
+      return playing || !!starting
     },
     setLoop(next: PlayerLoop): void {
       // Only the sound changed: notes already sounding take it on, nothing restarts.
@@ -165,7 +217,15 @@ export function createPlayer(
         }
         return synth.setOwnParams(prefix, next.params)
       }
-      if (!playing) return
+      if (!playing) {
+        prime()
+        if (starting) {
+          starting = 0
+          this.start()
+        }
+        return
+      }
+      warmUntil = -Infinity
       silence()
       load()
       // Pick up at the same point of the (possibly shorter) cycle.
@@ -185,7 +245,28 @@ export function createPlayer(
     // Default: next bar line; 'now': current beat after acquiring the grid.
     // Offset seeks within the loop (modulo its length), without replaying earlier notes.
     // Already playing: cancel a pending stopAt() without changing phase or a one-shot's end.
-    start(atBeat: 'now' | number = transport.nextBar(), offsetBeats = 0): void {
+    start(atBeat?: 'now' | number, offsetBeats = 0): void {
+      if (
+        atBeat === undefined &&
+        !playing &&
+        !transport.running &&
+        loop.lyrics &&
+        synth.prepareSung &&
+        !offsetBeats
+      ) {
+        // When launching a pad by itself, keep its first attack intact.
+        const token = (starting = ++generation)
+        load()
+        void Promise.all(warm(0, 0, Infinity)).then(() => {
+          if (starting !== token) return
+          starting = 0
+          this.start(transport.nextBar())
+        })
+        return
+      }
+      starting = 0
+      warmUntil = -Infinity
+      atBeat ??= transport.nextBar()
       stopBeat = Infinity
       setEnd()
       if (playing) return
@@ -207,6 +288,7 @@ export function createPlayer(
     // Stops now: releases held loop notes and silences any note scheduled but not
     // yet started, including ones whose note-off was already scheduled.
     stop(): void {
+      starting = 0
       if (!playing) return
       playing = false
       silence()
@@ -215,6 +297,8 @@ export function createPlayer(
     // Stops on `beat` (a section boundary): notes before it still play, anything
     // held is released exactly on it.
     stopAt(beat: number): void {
+      starting = 0
+      warmUntil = -Infinity
       if (!playing) return
       stopBeat = beat
       setEnd()
@@ -226,6 +310,13 @@ export function createPlayer(
   function tick(): number {
     if (!playing) return 0
     const now = transport.now()
+    if (loop.lyrics && (now >= warmUntil || warmTempo !== transport.bpm)) {
+      warmTempo = transport.bpm
+      warmUntil = now + 0.5
+      void warm(cycleStart, events[cursor]?.beat ?? 0, endBeat)
+      if (transport.timeAt(cycleStart + lengthBeats) < now + 2)
+        void warm(cycleStart + lengthBeats, 0, endBeat)
+    }
     // An empty loop schedules nothing but still stops on its stop beat.
     if (events.length === 0 && transport.timeAt(endBeat) < now + LOOKAHEAD) finish()
     while (events.length > 0) {
@@ -240,26 +331,7 @@ export function createPlayer(
       if (at >= now + LOOKAHEAD) break
       const key = prefix + e.midi
       if (e.on) {
-        const end = Math.min(cycleStart + e.end, endBeat)
-        const duration = Math.max(0, transport.timeAt(end) - at)
-        let bend: NoteBend | undefined
-        if (e.bend) {
-          const [into, out] = bendDurations(e.bend, end - beat)
-          bend = {
-            ...(e.bend.in && {
-              in: {
-                duration: transport.timeAt(beat + into) - at,
-                semitones: e.bend.in.semitones
-              }
-            }),
-            ...(e.bend.out && {
-              out: {
-                duration: transport.timeAt(end) - transport.timeAt(end - out),
-                semitones: e.bend.out.semitones
-              }
-            })
-          }
-        }
+        const { bend, duration } = timingFor(e, cycleStart, endBeat)
         synth.noteOn(e.midi, at, key, loop.params, e.velocity, bend, duration, e.sung)
         sounding.add(key)
       } else {
