@@ -96,6 +96,12 @@ export const HELP = {
     'Which part of the sound the filter keeps. Low keeps the deep part and cuts the fizz (the usual synth sound). High keeps the bright part and cuts the bass, thin and airy. Band keeps only the sound around the Cutoff, nasal like a telephone or a "wah". Notch cuts a gap out at the Cutoff, hollow and phasey when it moves.',
   filter_velocity:
     'How much softer notes open the filter less. Off, every note gets the same "wow" from the envelope however hard it\'s played. Turned up, a soft note stays darker and a hard one opens bright, like hitting a real piano or guitar harder. Set how hard each note plays in the piano roll\'s Vel lane.',
+  formant_a: 'The vowel at the start of the Morph slider.',
+  formant_b: 'The vowel at the end of the Morph slider.',
+  formant_mix:
+    'Blend in the vowel sound. Off leaves the original sound alone. The sub stays outside the vowel filters.',
+  formant_morph:
+    'Move from vowel A to vowel B. Set this halfway and use an LFO at full depth to sweep between them.',
   fx_chorus_depth:
     "How far this sound's chorus copies drift out of tune: a little shimmers, a lot warbles. As a flanger, how far the swoosh sweeps.",
   fx_chorus_flanger:
@@ -131,7 +137,7 @@ export const HELP = {
   lfo_sync:
     "Hz sets the wobble's speed by itself. Sync locks it to the song's beat instead, so it speeds up and slows down with the tempo (and a section's own tempo): the way a dubstep wobble or a gated pad keeps in time.",
   lfo_target:
-    'What the LFO moves. Filter makes a "wub wub" wobble. Pitch makes the note wave up and down, like a singer\'s vibrato. Amp makes the volume pulse, like a tremolo.',
+    'What the LFO moves. Filter makes a "wub wub" wobble. Pitch makes the note wave up and down, like a singer\'s vibrato. Amp makes the volume pulse, like a tremolo. Morph moves between vowels when Mix is up on the Filter tab.',
   master_crush:
     'How crunchy the whole-song bitcrusher is: 12-bit is a light, gritty edge, 2-bit a harsh buzz, like an old game console or a cheap sampler. Mix sets how much of it you hear.',
   master_crush_mix:
@@ -164,6 +170,8 @@ export const HELP = {
     'The envelope shapes how loud each note is over time: how it starts, how it holds while you keep the key down, and how it fades away when you let go.',
   panel_filter:
     'The filter is like a tone knob. Usually it lets the low, deep part of the sound through and blocks the high, fizzy part, so it can make a sound bright and sharp or dark and muffled. Its Type can flip that round, or keep or cut just a slice of the sound.',
+  panel_formants:
+    'Give a sound a talking quality. Try a saw wave with the filter open. Turn up Mix and move Morph, or choose Morph on the Mod tab.',
   panel_glide:
     'Glide makes each note slide up or down into the next one, like a trombone or a singer swooping between notes, instead of jumping straight there.',
   panel_lfo:

@@ -37,6 +37,7 @@
   import { PAD_COUNT } from './song.svelte.js'
   import { chordNotes, createArp } from './synth/arp.js'
   import { createSynth, DEFAULT_PARAMS, LFO_DEPTH_MAX, LFO_NOTES } from './synth/engine.js'
+  import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
   import Tabs from './Tabs.svelte'
   import { transport } from './transport.js'
@@ -165,7 +166,7 @@
   }
 
   const WAVES: Wave[] = ['sine', 'triangle', 'sawtooth', 'square']
-  const LFO_TARGETS: LfoTarget[] = ['filter', 'pitch', 'amp']
+  const LFO_TARGETS: LfoTarget[] = ['filter', 'pitch', 'amp', 'morph']
   // Mildest to wildest.
   const DRIVE_TYPES: DriveType[] = ['soft', 'tube', 'hard', 'fold']
   const FILTER_TYPES: [FilterType, string][] = [
@@ -614,11 +615,17 @@
   const fmtSemis = (v: number) => (v === 0 ? 'off' : fmtInt(v) + ' st')
   const fmtPctOrOff = (v: number) => (v === 0 ? 'off' : fmtPct(v))
   const fmtCrush = (v: number) => (v === 0 ? 'off' : crushBits(v) + '-bit')
-  // Depth slider per LFO target: octaves of cutoff, cents of pitch, share of level.
-  const LFO_DEPTH_STEP: Record<LfoTarget, number> = { amp: 0.01, filter: 0.05, pitch: 1 }
+  // Depth slider per LFO target: octaves of cutoff, cents of pitch, share of level or vowel range.
+  const LFO_DEPTH_STEP: Record<LfoTarget, number> = {
+    amp: 0.01,
+    filter: 0.05,
+    morph: 0.01,
+    pitch: 1
+  }
   const LFO_DEPTH_FORMAT: Record<LfoTarget, (v: number) => string> = {
     amp: fmtPctOrOff,
     filter: fmtOct,
+    morph: fmtPctOrOff,
     pitch: fmtVibrato
   }
   // "1/8d" -> "1/8 dotted", "1/8t" -> "1/8T", as the delay's times read.
@@ -741,6 +748,26 @@
   {@render slider('pitch_env_decay', 'Decay', 0.001, 2, 0.001, fmtSec)}
 {/snippet}
 
+{#snippet formants()}
+  {#each ['formant_a', 'formant_b'] as const as key (key)}
+    <label class="block space-y-1" for={'synth-' + key}>
+      {@render caption(key, key === 'formant_a' ? 'Vowel A' : 'Vowel B')}
+      <select
+        id={'synth-' + key}
+        class={select}
+        disabled={store.readOnly}
+        value={edited[key]}
+        onchange={(e) =>
+          store.setParam(key, e.currentTarget.value as SynthParams['formant_a'], soundPad)}
+      >
+        {#each VOWELS as vowel (vowel)}<option value={vowel}>{vowel}</option>{/each}
+      </select>
+    </label>
+  {/each}
+  {@render slider('formant_morph', 'Morph', 0, 1, 0.01, fmtPct)}
+  {@render slider('formant_mix', 'Mix', 0, 1, 0.01, fmtPctOrOff)}
+{/snippet}
+
 {#snippet unison()}
   {@render slider('unison_count', 'Voices', 1, 7, 1, String)}
   {@render slider('unison_detune', 'Detune', 0, 50, 1, (v) => '±' + v + '¢')}
@@ -853,7 +880,7 @@
   {@render caption(`lfo${n}_target`, 'Moves')}
   <div
     id={`synth-lfo${n}_target`}
-    class="-mt-2 grid grid-cols-3 gap-1 rounded-lg bg-zinc-950/60 p-1"
+    class="-mt-2 grid grid-cols-4 gap-1 rounded-lg bg-zinc-950/60 p-1"
     role="group"
     aria-label="LFO {n} target"
   >
@@ -1277,6 +1304,7 @@
         </div>
       {:else if tab === 'filter'}
         {@render panel('Filter', filter, 'filter', 'sm:grid-cols-2 lg:grid-cols-4')}
+        {@render panel('Vowels', formants, 'formants', 'sm:grid-cols-2 lg:grid-cols-4')}
       {:else if tab === 'amp'}
         {@render panel('Envelope', envelope, 'envelope', 'sm:grid-cols-2 lg:grid-cols-4')}
       {:else if tab === 'mod'}

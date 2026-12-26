@@ -1083,3 +1083,58 @@ test('Low CPU keeps a single pair even for a seven-way stack', () => {
     setLowCpu(false)
   }
 })
+
+test('vowel bank is lazy, isolated from the sub and disconnected after release', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({ formant_mix: 0, sub_level: 0.3 }, () => ctx)
+  synth.noteOn(48)
+  const bands = () => nodes.filter((n) => n.type === 'bandpass')
+  expect(bands()).toHaveLength(0)
+  const [main, , sub] = toneOscs(nodes)
+  const gainOf = (osc?: FakeNode) => {
+    const gain = osc?.outputs[0]
+    if (!gain || !('outputs' in gain)) throw new Error('missing gain')
+    return gain
+  }
+  const drive = gainOf(sub).outputs[0]
+  synth.setParams({ formant_mix: 1 })
+  expect(bands()).toHaveLength(3)
+  expect(gainOf(sub).outputs[0]).toBe(drive)
+  expect(gainOf(main).outputs[0]).not.toBe(drive)
+  synth.setParams({ formant_a: 'Oo', formant_morph: 1 })
+  expect(bands()[0]?.frequency.setTargetAtTime).toHaveBeenCalledWith(350, 0, 0.01)
+  synth.noteOff(48)
+  main?.onended?.()
+  expect(bands().every((n) => n.outputs.length === 0)).toBe(true)
+})
+
+test('both synced LFOs move Morph through one clamped signal and follow tempo', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth(
+    {
+      formant_mix: 1,
+      lfo1_depth: 1,
+      lfo1_sync: true,
+      lfo1_target: 'morph',
+      lfo2_depth: 8,
+      lfo2_sync: true,
+      lfo2_target: 'morph'
+    },
+    () => ctx
+  )
+  synth.setTempo(120)
+  synth.noteOn(52)
+  const control = nodes.find((n) => n.kind === 'const')
+  expect(control?.offset.value).toBe(0.5)
+  for (const n of [1, 2] as const) {
+    expect(lfoDepth(nodes, n).gain.value).toBe(0.5)
+    expect(lfoDepth(nodes, n).outputs[0]).toBe(control?.offset)
+  }
+  const clamp = control?.outputs[0]
+  expect(clamp && 'curve' in clamp && clamp.curve).toEqual(new Float32Array([0, 0, 1]))
+  synth.setTempo(90)
+  for (const osc of modulationOscs(nodes))
+    expect(osc.frequency.setTargetAtTime).toHaveBeenCalledWith(1.5, 0, 0.01)
+  synth.setParams({ lfo2_target: 'pitch' })
+  expect(lfoDepth(nodes, 2).outputs[0]).not.toBe(control?.offset)
+})

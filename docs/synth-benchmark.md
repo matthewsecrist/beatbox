@@ -89,3 +89,26 @@ oscillators and silent output after drain.
 
 The virtual output struggled even on Classic. These are stress and cleanup
 checks only. Timing varied too much to rank the presets by cost.
+
+## Vowel morphing (#116)
+
+One run per preset on 333131f with the vowel changes in headless Chromium
+156 at 44.1 kHz. Both reached 16 held notes with no late burst starts and
+drained to zero voices and silent output.
+
+| Preset          | Peak alive | Median scheduling (ms) | Heap change after drain (bytes) | Underruns |
+| --------------- | ---------- | ---------------------- | ------------------------------- | --------- |
+| Classic default | 68         | 12.45                  | +726290                         | 269       |
+| Talking Bass    | 184        | 36.85                  | +1569484                        | 1139      |
+
+These were deliberately dense chords on every pad. The extra cost warrants
+a physical-device check before using the effect across a full arrangement.
+Keep Mix off for sounds that do not need it. Voices starting at zero Mix
+allocate no vowel bank.
+
+For a separate signal check, render Talking Bass offline at 48 kHz for
+two seconds at 120 BPM, MIDI 52, key up at 1.7 seconds. The moving note
+peaked at 0.119 with maximum adjacent sample change 0.0153 or less. With
+both main levels at zero, enabling the sweep left the sub sample-identical.
+With LFO depth zero, put each vowel at A with Morph 0 and then at B with
+Morph 1. The largest absolute difference was below 0.00007 for all five.

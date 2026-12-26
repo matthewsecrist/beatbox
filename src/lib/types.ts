@@ -1,3 +1,4 @@
+import type { Vowel } from './synth/formants.js'
 // Shapes shared by the instruments, the page and the server.
 
 // Arpeggiator pattern over the held notes; 'off' plays them as they're held.
@@ -195,9 +196,9 @@ export type KitId = '606' | '808' | '909' | 'classic' | 'lofi' | 'trap'
 // dotted (d, half as long again) or triplet (t, two thirds as long).
 export type LfoNote = `1/${1 | 2 | 4 | 8 | 16 | 32}${'' | 'd' | 't'}`
 
-// What the synth's LFO modulates: filter cutoff (wobble), pitch (vibrato) or
+// What the synth's LFO modulates: filter cutoff (wobble), pitch (vibrato), vowel morph or
 // level (tremolo).
-export type LfoTarget = 'amp' | 'filter' | 'pitch'
+export type LfoTarget = 'amp' | 'filter' | 'morph' | 'pitch'
 
 // One recorded loop pad.
 export interface Loop {
@@ -322,6 +323,10 @@ export interface SynthParams {
   filter_type: FilterType
   // How much a note's velocity scales the filter envelope amount, 0-1 (0: not at all).
   filter_velocity: number
+  formant_a: Vowel
+  formant_b: Vowel
+  formant_mix: number
+  formant_morph: number
   // The sound's own effects, after the amp: a bitcrusher (0-1, 0 = off), then an
   // echo (`fx_delay_mix` 0 = off; a note value at the tempo playing; feedback
   // 0-0.9) and a reverb (`fx_reverb_mix` 0 = off; size in seconds, 0.3-6).
