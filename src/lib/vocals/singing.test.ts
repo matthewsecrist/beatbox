@@ -121,8 +121,14 @@ function setup() {
   transport.setBpm(120) // 0.5 s a beat
   const synth = createSynth({}, getContext)
   return {
-    advance: (to: number, player: Player) => {
-      for (; ctx.currentTime < to; ctx.currentTime += 0.025) player.tick()
+    advance: async (to: number, player: Player) => {
+      // Let preparation settle before advancing audio time, then give queued
+      // buffer starts a microtask between scheduler ticks.
+      await new Promise((resolve) => setTimeout(resolve, 0))
+      for (; ctx.currentTime < to; ctx.currentTime += 0.025) {
+        player.tick()
+        await Promise.resolve()
+      }
     },
     ctx,
     played,
@@ -165,7 +171,7 @@ test('“Hello robot” is sung on four notes, survives saving, and follows edit
   const { advance, played, synth, transport } = setup()
   const player = createPlayer(synth, 'pad0:', loop, transport)
   player.start()
-  advance(1.99, player)
+  await advance(1.99, player)
   const [first] = played
   expect(played.slice(0, 4).map((v) => +(v.start - (first?.start ?? 0)).toFixed(3))).toStrictEqual([
     0, 0.5, 1, 1.5
@@ -186,7 +192,7 @@ test('“Hello robot” is sung on four notes, survives saving, and follows edit
   const again = setup()
   const second = createPlayer(again.synth, 'pad0:', edited, again.transport)
   second.start()
-  again.advance(1.99, second)
+  await again.advance(1.99, second)
   const changed = again.played[3]?.samples ?? new Float32Array(0)
   expect(changed.length).toBeLessThan((played[3]?.samples.length ?? 0) * 0.6)
   expect(Math.abs(12 * Math.log2(pitchAt(changed, 0.1, hz(65)) / hz(65)))).toBeLessThan(0.6)
@@ -200,7 +206,7 @@ test('the words come round with the loop, reusing what was rendered', async () =
   const { advance, played, synth, transport } = setup()
   const player = createPlayer(synth, 'pad0:', await helloRobot(), transport)
   player.start()
-  advance(3.9, player)
+  await advance(3.9, player)
   expect(played).toHaveLength(8)
   expect((played[4]?.start ?? 0) - (played[0]?.start ?? 0)).toBeCloseTo(2)
   expect(played[5]?.samples).toBe(played[1]?.samples)
@@ -211,7 +217,7 @@ test('starting partway sings from there, and stopping silences what is sounding 
   const loop = await helloRobot()
   const player = createPlayer(synth, 'pad0:', loop, transport)
   player.start('now', 2)
-  advance(0.45, player)
+  await advance(0.45, player)
   const ro = renderSung(
     { ...syllable('R', 'OW'), after: { phonemes: ['B', 'AA', 'T'], stress: 2 } },
     55,
@@ -224,7 +230,7 @@ test('starting partway sings from there, and stopping silences what is sounding 
   expect(played[1]?.stop).toBeLessThan(played[1]?.start ?? 0)
 
   player.start('now', 2)
-  advance(ctx.currentTime + 0.2, player) // stopped in the middle of “ro”
+  await advance(ctx.currentTime + 0.2, player) // stopped in the middle of “ro”
   player.stop()
   expect(played).toHaveLength(3)
   expect(played[2]?.stop).toBeCloseTo(ctx.currentTime, 1)
@@ -250,7 +256,7 @@ test('syllables run together without a rest, end at the next one, and keep apart
   )
   transport.setBpm(60) // slower than it was made: the notes, and so the words, last longer
   player.start()
-  advance(3.9, player)
+  await advance(3.9, player)
   const sung = calls.slice(0, 4).map((args) => args.slice(6))
   expect(sung).toMatchObject([
     [expect.closeTo(1), { after: { phonemes: ['L', 'OW'] }, phonemes: ['HH', 'AH'] }],
