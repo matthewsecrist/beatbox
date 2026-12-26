@@ -52,6 +52,7 @@
     "@libsql/client": "^0.18.0",
     "@lucide/svelte": "^1.48.0",
     "better-auth": "^1.7.6",
+    "cmu-pronouncing-dictionary": "3.0.0",
     "drizzle-orm": "^0.45.3",
     "posthog-js": "^1.434.17",
     "posthog-node": "^5.54.1",
