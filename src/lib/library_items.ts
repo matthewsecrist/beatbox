@@ -11,6 +11,8 @@ import type { BeatsPerBar, NoteBend, TrackId } from './types.js'
 // funk bass or an acid line. `sound` is a factory preset.
 // Optional `bends` are keyed by note start beat (including every note of a chord);
 // their signed pitch offsets are semitones and their ramp durations are beats.
+// Optional `lyrics` are sung, one of their `syllables` per note, in order: each is
+// its spelling and its pronunciation in CMU's notation (see `docs/lyrics.md`).
 //
 // A beat is one 16-step drum pattern, one string per track (the ids in `TRACKS`,
 // `src/lib/drums/kits.ts`, percussion included): `x` hit, `X` accented hit, `o`
@@ -33,7 +35,8 @@ export interface LoopSpec {
   beatsPerBar?: BeatsPerBar
   bends?: Record<number, NoteBend>
   genre: string
-  instrument: 'Arp' | 'Bass' | 'Choir' | 'Chords' | 'Lead' | 'Strings'
+  instrument: 'Arp' | 'Bass' | 'Choir' | 'Chords' | 'Lead' | 'Strings' | 'Vocal'
+  lyrics?: { syllables: [text: string, pronunciation: string][]; text: string }
   name: string
   score: string
   sound: string
@@ -606,6 +609,27 @@ export const LOOP_SPECS: LoopSpec[] = [
       'C3 C4 G3 C4 Eb4 C4 G3 C4 C3 C4 G3 C4 Bb3 C4 G3 C4',
       'Ab3 C4 Eb4 C4 G4 C4 Eb4 C4 Bb3 D4 F4 D4 G4 D4 F4 D4'
     ].join(' | '),
+    sound: 'Square Lead'
+  },
+  {
+    genre: 'Electro',
+    instrument: 'Vocal',
+    lyrics: {
+      syllables: [
+        ['Hel', 'HH AH0'],
+        ['lo', 'L OW1'],
+        ['ro', 'R OW1'],
+        ['bot', 'B AA2 T'],
+        ['Hel', 'HH AH0'],
+        ['lo', 'L OW1'],
+        ['com', 'K AH0 M'],
+        ['pu', 'P Y UW1'],
+        ['ter', 'T ER0']
+      ],
+      text: 'Hello, robot. Hello, computer.'
+    },
+    name: 'Hello Robot',
+    score: 'C3 - Eb3 - - . G3 - F3 - - - . . . . | C3 - Eb3 - - . G3 - Bb3 - G3 - - - . .',
     sound: 'Square Lead'
   },
 

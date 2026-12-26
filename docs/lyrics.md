@@ -71,6 +71,22 @@ about 2,900 English words, on single words with nothing else to go on. It heard
 been used for tuning (38 of 50 for eSpeak NG on the same words). Words with nasals (M, N, NG)
 were misheard most.
 
+## Singing
+
+A loop's `lyrics` hold its text and syllables (phonemes, stress and spelling), and
+each sung note-on's `syllable` is an index into them. Playback needs no dictionary.
+
+- `alignment.ts` lines syllables up with notes and says what's wrong when they don't fit.
+- `singing.ts` renders one syllable on one note. The vowel holds for whatever the
+  consonants leave, and consonants take at most 40% of the note. Pitch follows the
+  note and its bends, and the held sound is levelled so every vowel is as loud.
+- The looper gives each sung note its length at the tempo playing, and the syllables
+  it runs on from and into, so their sounds bend towards each other. `singer.ts`
+  plays the result and keeps it for the next time round.
+
+The recognizer check above covers speech only. Held vowels and high notes make sung
+words harder to make out.
+
 ## Data and limitations
 
 The browser loads [cmu-pronouncing-dictionary 3.0.0](https://www.npmjs.com/package/cmu-pronouncing-dictionary)

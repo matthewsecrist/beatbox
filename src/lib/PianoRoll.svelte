@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { Play, Square, X } from '@lucide/svelte'
-  import { onMount, untrack } from 'svelte'
+  import { MicVocal, Play, Square, X } from '@lucide/svelte'
+  import { onMount, tick, untrack } from 'svelte'
+  import { SvelteSet } from 'svelte/reactivity'
 
-  import type { BeatsPerBar, Loop, NoteBend } from './types.js'
+  import type { BeatsPerBar, Loop, LyricSyllable, NoteBend } from './types.js'
 
   import { HELP } from './help.js'
   import Info from './Info.svelte'
@@ -19,6 +20,14 @@
     snap,
     snapDown
   } from './synth/notes.js'
+  import {
+    alignLyrics,
+    lyricSyllables,
+    MAX_LYRICS_CHARS,
+    silenceNotes,
+    singNotes
+  } from './vocals/alignment.js'
+  import { convertLyrics } from './vocals/lyrics.js'
 
   // Note editor for one loop pad. Opens on `loop` and reports every finished edit
   // as a whole new loop through `onchange`; when `loop` changes from outside (undo,
@@ -76,10 +85,60 @@
   let sent = untrack(() => JSON.stringify(loop))
   let grid = $state(0.25)
   let selected: null | number = $state(null)
-  let mode: 'bend' | 'notes' = $state('notes')
+  let mode: 'bend' | 'lyrics' | 'notes' = $state('notes')
   const selectedNote = $derived(view.notes.find((n) => n.id === selected))
   // Length of the next drawn note: the last one drawn or resized.
   let drawLength = $state(0.25)
+
+  // Lyrics: the words typed (`lyrics`) and their syllables, which reach the loop when
+  // Sing is pressed. They go on the notes picked for them, or on every note when none are.
+  let lyrics = $state(untrack(() => loop.lyrics?.text ?? ''))
+  let syllables: LyricSyllable[] = $state.raw(untrack(() => loop.lyrics?.syllables ?? []))
+  let lyricsStatus = $state('')
+  let converting = $state(false)
+  let latestLyrics = 0
+  const picked = new SvelteSet<number>()
+  untrack(pickSung)
+  const chosen = $derived(view.notes.filter((n) => picked.has(n.id)))
+  const targets = $derived(chosen.length ? chosen : view.notes)
+  const alignment = $derived(alignLyrics(syllables, targets))
+  // Whether the loop already sings exactly this.
+  const applied = $derived(
+    lyrics === loop.lyrics?.text &&
+      alignment.pairs.every(({ note }, i) => note?.syllable === i) &&
+      view.notes.filter((n) => n.syllable !== undefined).length === syllables.length
+  )
+  // A line-up that can't be sung yet, after a note was deleted say, shows where the
+  // words still are; otherwise, where Sing puts them.
+  const pairs = $derived(
+    alignment.problem && lyrics === loop.lyrics?.text
+      ? syllables.map((syllable, i) => ({
+          note: view.notes.find((n) => n.syllable === i) ?? null,
+          syllable
+        }))
+      : alignment.pairs
+  )
+  // The words on the notes now, which stay in place while a new line-up isn't ready.
+  const singing = $derived(
+    new Map(
+      view.notes.flatMap((n) => {
+        const text = loop.lyrics?.syllables[n.syllable ?? -1]?.text
+        return text === undefined ? [] : [[n.id, text] as const]
+      })
+    )
+  )
+  const lyricsNote = $derived.by(() => {
+    if (lyricsStatus || !lyrics.trim()) return lyricsStatus
+    if (converting) return 'Working out the syllables…'
+    if (!syllables.length) return 'Type a word with letters or numbers'
+    if (alignment.problem) return alignment.problem
+    const fits = `${syllables.length} ${syllables.length === 1 ? 'syllable' : 'syllables'}, each on its own note`
+    const n = alignment.extra.length
+    const rest = n
+      ? `. ${n} more ${n === 1 ? 'note has no word and keeps' : 'notes have no words and keep'} the pad's sound`
+      : ''
+    return fits + rest + (applied ? '' : '. Press Sing to hear it')
+  })
 
   const bars = $derived(view.beats / beatsPerBar)
   const pitches = Array.from({ length: HIGHEST - LOWEST + 1 }, (_, i) => HIGHEST - i)
@@ -104,15 +163,55 @@
     commit()
   }
 
-  function commit() {
+  // Sends the edit up, with new words or (null) none; the loop's own by default.
+  function commit(words: Loop['lyrics'] | null = loop.lyrics) {
     const next = loopFromNotes($state.snapshot(loop), $state.snapshot(view), tempo)
+    if (words) next.lyrics = words
+    else delete next.lyrics
     sent = JSON.stringify(next)
     onchange(next)
   }
 
+  // Finds the typed words' syllables; only the latest edit counts.
+  async function convert() {
+    const request = ++latestLyrics
+    lyricsStatus = ''
+    converting = true
+    try {
+      const next = lyricSyllables(await convertLyrics(lyrics))
+      if (request === latestLyrics) syllables = next
+    } catch {
+      if (request !== latestLyrics) return
+      syllables = []
+      lyricsStatus = 'Could not load the pronunciation dictionary'
+    } finally {
+      if (request === latestLyrics) converting = false
+    }
+  }
+
+  // Picks the notes that sing, when others in the loop don't.
+  function pickSung() {
+    picked.clear()
+    const sung = view.notes.filter((n) => n.syllable !== undefined)
+    if (sung.length < view.notes.length) for (const { id } of sung) picked.add(id)
+  }
+
   function remove(id: number) {
     if (selected === id) selected = null
+    picked.delete(id)
     setNotes(view.notes.filter((n) => n.id !== id))
+  }
+
+  function removeLyrics() {
+    latestLyrics++
+    converting = false
+    lyrics = lyricsStatus = ''
+    syllables = []
+    picked.clear()
+    if (mode === 'lyrics') mode = 'notes'
+    if (!loop.lyrics) return
+    view.notes = silenceNotes(view.notes)
+    commit(null)
   }
 
   function setBars(n: number) {
@@ -146,6 +245,21 @@
     commit()
   }
 
+  // Puts the words on the notes and plays the pad.
+  async function sing() {
+    if (converting || !syllables.length || alignment.problem) return
+    if (!applied) {
+      view.notes = singNotes(view.notes, alignment)
+      commit({ syllables, text: lyrics })
+      await tick() // the pad's player takes on the words first
+    }
+    if (!playing) ontoggle()
+  }
+
+  function togglePicked(id: number) {
+    if (!picked.delete(id)) picked.add(id)
+  }
+
   // Dragging: a new or grabbed note moves (body) or changes length (right edge or
   // while drawing), snapped to the grid. The edit is committed on release.
   let drag: null | {
@@ -160,10 +274,20 @@
   $effect(() => {
     const json = JSON.stringify(loop)
     if (json === sent) return
+    const sungText = (JSON.parse(sent) as Loop).lyrics?.text
     sent = json
     untrack(() => {
       tempo = loop.bpm ?? bpm
       view = notesFromLoop(loop, tempo, beatsPerBar)
+      // Undoing a note edit leaves words still being typed alone.
+      if (loop.lyrics?.text !== sungText) {
+        latestLyrics++
+        converting = false
+        lyricsStatus = ''
+        lyrics = loop.lyrics?.text ?? ''
+        syllables = loop.lyrics?.syllables ?? []
+      }
+      pickSung()
       selected = null
       drag = null
     })
@@ -176,7 +300,7 @@
   }
 
   function onGridDown(e: PointerEvent) {
-    if (mode === 'bend' || e.button !== 0 || e.target !== gridEl) return
+    if (mode !== 'notes' || e.button !== 0 || e.target !== gridEl) return
     const { beat, midi } = pointAt(e)
     const note = clampNote(
       { id: newNoteId(), length: drawLength, midi, start: snapDown(beat, grid), velocity: 1 },
@@ -192,7 +316,8 @@
     e.stopPropagation()
     if (e.button === 2) return
     selected = note.id
-    if (mode === 'bend') return
+    if (mode === 'lyrics') togglePicked(note.id)
+    if (mode !== 'notes') return
     const edge = e.target instanceof HTMLElement && e.target.dataset.edge !== undefined
     onpreview(note.midi, note.velocity)
     beginDrag(e, note, edge ? 'resize' : 'move', false)
@@ -205,7 +330,12 @@
     const note = view.notes[index]
     if (!note) return
     selected = id
-    if (mode === 'bend' && e.key.startsWith('Arrow')) return
+    if (mode !== 'notes' && e.key.startsWith('Arrow')) return
+    if (mode === 'lyrics' && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault()
+      togglePicked(id)
+      return
+    }
     const moves: Record<string, Partial<Note>> = {
       ArrowDown: { midi: note.midi - (e.shiftKey ? 12 : 1) },
       ArrowLeft: { start: note.start - grid },
@@ -407,6 +537,7 @@
       >
         <option value="notes">Notes</option>
         <option value="bend">Bend</option>
+        <option value="lyrics">Pick notes to sing</option>
       </select>
       <Info label="Bend" text={HELP.roll_bend} />
     </label>
@@ -440,6 +571,97 @@
     >
       <X class="size-4" />
     </button>
+  </div>
+
+  <div id="roll-lyrics" class="space-y-2 rounded-lg bg-zinc-950/60 p-3">
+    <form
+      class="flex flex-wrap items-center gap-2"
+      onsubmit={(e) => {
+        e.preventDefault()
+        void sing()
+      }}
+    >
+      <label
+        for="roll-lyrics-text"
+        class="flex items-center gap-1.5 text-xs tracking-wider text-zinc-400 uppercase"
+      >
+        Lyrics<Info label="Lyrics" text={HELP.roll_lyrics} />
+      </label>
+      <input
+        id="roll-lyrics-text"
+        type="text"
+        autocomplete="off"
+        maxlength={MAX_LYRICS_CHARS}
+        placeholder="Draw notes, then type words to sing, like: hello robot"
+        bind:value={lyrics}
+        oninput={() => void convert()}
+        class="min-w-0 flex-1 basis-60 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-amber-400 focus:outline-none"
+      />
+      <button
+        id="roll-sing"
+        type="submit"
+        disabled={converting || !syllables.length || !!alignment.problem || (applied && playing)}
+        class="flex items-center gap-1.5 rounded-md bg-amber-400 px-3 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+      >
+        <MicVocal class="size-3.5" /> Sing
+      </button>
+      <button
+        id="roll-pick"
+        type="button"
+        class={[btn, mode === 'lyrics' && 'border-amber-400 text-amber-300']}
+        aria-pressed={mode === 'lyrics'}
+        disabled={view.notes.length === 0}
+        onclick={() => (mode = mode === 'lyrics' ? 'notes' : 'lyrics')}
+      >
+        {chosen.length ? `${chosen.length} of ${view.notes.length} notes` : 'Pick notes'}
+      </button>
+      {#if chosen.length}
+        <button id="roll-pick-all" type="button" class={btn} onclick={() => picked.clear()}>
+          Use every note
+        </button>
+      {/if}
+      {#if loop.lyrics ?? lyrics}
+        <button id="roll-lyrics-remove" type="button" class={btn} onclick={removeLyrics}>
+          Remove lyrics
+        </button>
+      {/if}
+    </form>
+    {#if syllables.length}
+      <!-- Which note each syllable goes on; one without a note is marked. -->
+      <ol
+        id="roll-lyrics-map"
+        aria-label="Syllables and their notes"
+        class="flex max-h-24 flex-wrap gap-1 overflow-y-auto"
+      >
+        {#each pairs as { note, syllable }, i (i)}
+          <li
+            class={[
+              'rounded border px-1.5 py-0.5 text-xs',
+              note
+                ? 'border-zinc-700 bg-zinc-800 text-zinc-100'
+                : 'border-red-500/60 bg-red-500/10 text-red-300'
+            ]}
+          >
+            {syllable.text}
+            <span class="font-mono text-[10px] opacity-70"
+              >{note ? noteName(note.midi) : 'no note'}</span
+            >
+          </li>
+        {/each}
+      </ol>
+    {/if}
+    <p
+      id="roll-lyrics-status"
+      aria-live="polite"
+      class={[
+        'text-xs',
+        lyricsStatus || (!converting && syllables.length && alignment.problem)
+          ? 'text-red-300'
+          : 'text-zinc-400'
+      ]}
+    >
+      {lyricsNote}
+    </p>
   </div>
 
   {#if mode === 'bend'}
@@ -526,7 +748,9 @@
         role="application"
         aria-label={mode === 'bend'
           ? 'Bends: select a note, then set its bend in and out above'
-          : 'Notes: click to add, drag to move, drag the right edge to resize, right-click to delete; a focused note moves with the arrow keys'}
+          : mode === 'lyrics'
+            ? 'Notes to sing: click a note, or press Enter on it, to pick it or put it back'
+            : 'Notes: click to add, drag to move, drag the right edge to resize, right-click to delete; a focused note moves with the arrow keys'}
         class="relative flex-1 cursor-crosshair touch-none outline-none select-none focus-visible:ring-1 focus-visible:ring-amber-400/60"
         style="width: max(100%, {bars * BAR_PX}px); min-width: {bars *
           BAR_PX}px; background-image: linear-gradient(to right, rgb(113 113 122 / 0.55) 1px, transparent 1px), linear-gradient(to right, rgb(63 63 70 / 0.8) 1px, transparent 1px), linear-gradient(to right, rgb(39 39 42 / 0.9) 1px, transparent 1px); background-size: {100 /
@@ -550,26 +774,29 @@
           <button
             type="button"
             data-note={note.id}
-            aria-label={`${noteName(note.midi)} at beat ${note.start + 1}, ${note.length} beats, velocity ${Math.round(note.velocity * 100)}%${note.bend ? `, bend in ${note.bend.in?.semitones ?? 0}, bend out ${note.bend.out?.semitones ?? 0} semitones` : ''}`}
-            aria-pressed={selected === note.id}
+            aria-label={`${noteName(note.midi)} at beat ${note.start + 1}, ${note.length} beats, velocity ${Math.round(note.velocity * 100)}%${note.bend ? `, bend in ${note.bend.in?.semitones ?? 0}, bend out ${note.bend.out?.semitones ?? 0} semitones` : ''}${singing.has(note.id) ? `, sings ${singing.get(note.id) ?? ''}` : ''}`}
+            aria-pressed={mode === 'lyrics' ? picked.has(note.id) : selected === note.id}
             onpointerdown={(e) => onNoteDown(e, note)}
             oncontextmenu={(e) => {
               e.preventDefault()
               remove(note.id)
             }}
-            ondblclick={() => remove(note.id)}
+            ondblclick={() => mode !== 'lyrics' && remove(note.id)}
             onkeydown={(e) => onNoteKey(e, note.id)}
             onfocus={() => (selected = note.id)}
             class={[
               'absolute cursor-grab rounded-sm border text-left font-mono text-[9px] leading-none text-zinc-900 active:cursor-grabbing',
               selected === note.id
                 ? 'z-10 border-white bg-amber-300 shadow shadow-amber-400/40'
-                : 'border-amber-600 bg-amber-400 hover:bg-amber-300'
+                : 'border-amber-600 bg-amber-400 hover:bg-amber-300',
+              picked.has(note.id) && 'ring-2 ring-sky-400'
             ]}
             style="left: {pct(note.start)}; width: {pct(note.length)}; top: {(HIGHEST - note.midi) *
               ROW}px; height: {ROW - 1}px; opacity: {0.4 + 0.6 * note.velocity}"
           >
-            <span class="pointer-events-none block truncate pl-0.5">{noteName(note.midi)}</span>
+            <span class="pointer-events-none block truncate pl-0.5"
+              >{singing.get(note.id) ?? noteName(note.midi)}</span
+            >
             {#if note.bend}
               <svg
                 data-bend={note.id}
@@ -656,6 +883,9 @@
     {#if mode === 'bend'}
       Select a note · negative Bend in scoops up, negative Bend out dives down · times follow the
       tempo; if both bends are too long, they shrink together to fit · Play to hear the bends
+    {:else if mode === 'lyrics'}
+      Click the notes that should sing (or press Enter on one) · with none picked, the words go on
+      every note · they sing in order, left to right
     {:else}
       Click to add a note and drag to set its length · drag a note to move it, its right edge to
       resize · right-click or double-click to delete · arrow keys nudge the selected note · drag up

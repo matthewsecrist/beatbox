@@ -6,6 +6,8 @@ import { lane } from '../automation.js'
 import { INSTRUMENT_IDS } from '../drums/kits.js'
 import { LFO_NOTES } from '../synth/engine.js'
 import { VOWELS } from '../synth/formants.js'
+import { MAX_LYRICS_CHARS, MAX_PHONEMES, MAX_SYLLABLES } from '../vocals/alignment.js'
+import { CONSONANTS, VOWELS as VOWEL_PHONEMES } from '../vocals/lyrics.js'
 
 const wave = z.enum(['sawtooth', 'sine', 'square', 'triangle'])
 const lfoTarget = z.enum(['amp', 'filter', 'pitch', 'morph'])
@@ -228,34 +230,68 @@ const bend = z
     message: 'a bend needs an in or out ramp'
   })
 
-// One recorded loop pad.
-const loop = z.object({
-  // Tempo the loop was recorded at; playback converts to beats so the loop follows
-  // the song tempo. null for loops recorded before tempo sync.
-  bpm: z.int().min(60).max(200).nullable().exactOptional(),
-  events: z
+// Words a loop's notes sing, as the syllables their note-ons refer to.
+const lyrics = z.strictObject({
+  syllables: z
     .array(
-      z
-        .object({
-          bend: bend.exactOptional(),
-          midi: z.int().min(0).max(127),
-          on: z.boolean(),
-          t: z.number().min(0),
-          velocity: z.number().min(0).max(1).exactOptional()
-        })
-        .refine((event) => event.on || event.bend === undefined, {
-          message: 'only note-ons can bend',
-          path: ['bend']
-        })
+      z.strictObject({
+        phonemes: z
+          .array(z.enum([...VOWEL_PHONEMES, ...CONSONANTS]))
+          .min(1)
+          .max(MAX_PHONEMES),
+        stress: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+        text: z.string().min(1).max(MAX_LYRICS_CHARS)
+      })
     )
-    .max(4000),
-  // Seconds; one full cycle of the loop.
-  length: z.number().min(0.1).max(300),
-  once: z.boolean().exactOptional(),
-  // Synth params captured at record time, so the loop keeps its own sound.
-  params,
-  slot: z.int().min(0).max(7)
+    .min(1)
+    .max(MAX_SYLLABLES),
+  text: z.string().min(1).max(MAX_LYRICS_CHARS)
 })
+
+// One recorded loop pad.
+const loop = z
+  .object({
+    // Tempo the loop was recorded at; playback converts to beats so the loop follows
+    // the song tempo. null for loops recorded before tempo sync.
+    bpm: z.int().min(60).max(200).nullable().exactOptional(),
+    events: z
+      .array(
+        z
+          .object({
+            bend: bend.exactOptional(),
+            midi: z.int().min(0).max(127),
+            on: z.boolean(),
+            syllable: z.int().min(0).exactOptional(),
+            t: z.number().min(0),
+            velocity: z.number().min(0).max(1).exactOptional()
+          })
+          .refine((event) => event.on || event.bend === undefined, {
+            message: 'only note-ons can bend',
+            path: ['bend']
+          })
+          .refine((event) => event.on || event.syllable === undefined, {
+            message: 'only note-ons can sing',
+            path: ['syllable']
+          })
+      )
+      .max(4000),
+    // Seconds; one full cycle of the loop.
+    length: z.number().min(0.1).max(300),
+    lyrics: lyrics.exactOptional(),
+    once: z.boolean().exactOptional(),
+    // Synth params captured at record time, so the loop keeps its own sound.
+    params,
+    slot: z.int().min(0).max(7)
+  })
+  .refine(
+    ({ events, lyrics }) => {
+      const sung = events.flatMap((e) => e.syllable ?? [])
+      return (
+        new Set(sung).size === sung.length && sung.every((i) => i < (lyrics?.syllables.length ?? 0))
+      )
+    },
+    { message: 'each sung note needs a syllable of its own from the lyrics', path: ['lyrics'] }
+  )
 
 // Chord and arpeggiator settings for the synth keyboard.
 const performance = z.object({

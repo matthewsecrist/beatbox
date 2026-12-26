@@ -1,4 +1,5 @@
 import type { DriveType, LfoNote, LfoTarget, NoteBend, Ramp, SynthParams, Wave } from '../types.js'
+import type { SungSyllable } from '../vocals/singing.js'
 
 import {
   type Chorus,
@@ -14,6 +15,7 @@ import {
 } from '../audio.js'
 import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
+import { createSinger } from '../vocals/singer.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
@@ -376,6 +378,8 @@ export interface Synth {
   noteOff(key: VoiceKey, at?: number): void
   // `velocity` (0-1) scales the note's level, and its filter envelope by `filter_velocity`.
   // Optional per-note bend; here its durations and the note's length are SECONDS.
+  // With `sung`, the robot voice sings that syllable for `duration` in place of the
+  // oscillators, through the sound's own effects and pan.
   noteOn(
     midi: number,
     at?: number,
@@ -383,7 +387,8 @@ export interface Synth {
     own?: null | Partial<SynthParams>,
     velocity?: number,
     bend?: NoteBend,
-    duration?: number
+    duration?: number,
+    sung?: SungSyllable
   ): void
   now(): number
   // Load the plucked-string processor before enabling notes or starting a player.
@@ -479,6 +484,7 @@ export function createSynth(
   let shift: ConstantSourceNode | null = null
   // Each sound's effects, by fxName; made on its first note.
   const fxs = new Map<string, SoundFx>()
+  const singer = createSinger<VoiceKey>()
 
   function ensureContext(): { ctx: BaseAudioContext; master: GainNode } {
     ctx = getCtx()
@@ -744,11 +750,18 @@ export function createSynth(
     own: null | Partial<SynthParams> = null,
     velocity = 1,
     bend?: NoteBend,
-    duration?: number
+    duration?: number,
+    sung?: SungSyllable
   ): void {
     const { ctx } = ensureContext()
     const p = own ? { ...DEFAULT_PARAMS, ...own } : params
     const t = Math.max(at ?? 0, ctx.currentTime)
+    if (sung) {
+      const fx = soundFx(fxName(key, own), p)
+      applyFx(fx, p)
+      singer.sing(ctx, fx.input, key, sung, { at: t, bend, duration, midi, velocity })
+      return
+    }
     const pluck = p.sound_mode === 'pluck' ? createPluck(ctx, t) : null
     if (voices.has(key)) release(key, undefined, t)
     const oldest = voices.keys().next()
@@ -964,9 +977,11 @@ export function createSynth(
     const last = lastNotes.get(source(key))
     if (last?.key === key) last.off = t
     release(key, undefined, t)
+    singer.stop(t, (sung) => sung === key)
   }
 
   function allNotesOff(): void {
+    if (ctx) singer.stop(ctx.currentTime)
     for (const key of [...voices.keys()]) noteOff(key)
   }
 
@@ -974,6 +989,7 @@ export function createSynth(
   // even if their release is already scheduled. Started voices are left alone.
   function cancelPending(match: (key: VoiceKey) => boolean): void {
     if (!ctx) return
+    singer.cancelPending(ctx.currentTime, match)
     for (const v of alive) {
       if (v.t0 <= ctx.currentTime || !match(v.key)) continue
       v.cleanup()
@@ -1109,6 +1125,7 @@ export function createSynth(
   // Detach from the shared AudioContext (it outlives this component).
   function close(): void {
     for (const v of alive) v.cleanup()
+    singer.close()
     master?.disconnect()
     master = null
     for (const fx of fxs.values()) {

@@ -13,6 +13,8 @@ export interface Note {
   length: number
   midi: number
   start: number
+  // Which of the loop's syllables it sings; absent plays the pad's sound.
+  syllable?: number
   // How hard it's played, 0-1.
   velocity: number
 }
@@ -70,7 +72,8 @@ export function eventsFromNotes(notes: Note[], bpm: number): LoopEvent[] {
       on: true,
       t: sec(n.start),
       ...(n.velocity < 1 && { velocity: n.velocity }),
-      ...(n.bend && { bend: n.bend })
+      ...(n.bend && { bend: n.bend }),
+      ...(n.syllable !== undefined && { syllable: n.syllable })
     },
     { midi: n.midi, on: false, t: sec(n.start + n.length) }
   ])
@@ -113,7 +116,7 @@ export function notesFromLoop(
   const beats =
     Math.max(1, Math.ceil((loop.length * toBeats) / beatsPerBar - BAR_TOLERANCE)) * beatsPerBar
   const notes: Note[] = []
-  const held = new Map<number, { bend?: NoteBend; start: number; velocity: number }>()
+  const held = new Map<number, Pick<Note, 'bend' | 'start' | 'syllable' | 'velocity'>>()
   const close = (midi: number, end: number) => {
     const on = held.get(midi)
     if (on === undefined) return
@@ -124,7 +127,8 @@ export function notesFromLoop(
       midi,
       start: on.start,
       velocity: on.velocity,
-      ...(on.bend && { bend: on.bend })
+      ...(on.bend && { bend: on.bend }),
+      ...(on.syllable !== undefined && { syllable: on.syllable })
     })
   }
   const events = [...loop.events].sort((a, b) => a.t - b.t || Number(a.on) - Number(b.on))
@@ -132,7 +136,12 @@ export function notesFromLoop(
     const beat = round(Math.round((e.t * toBeats) / TICK) * TICK)
     if (e.on) {
       close(e.midi, beat) // a repeated note-on ends the previous one
-      held.set(e.midi, { start: beat, velocity: e.velocity ?? 1, ...(e.bend && { bend: e.bend }) })
+      held.set(e.midi, {
+        start: beat,
+        velocity: e.velocity ?? 1,
+        ...(e.bend && { bend: e.bend }),
+        ...(e.syllable !== undefined && { syllable: e.syllable })
+      })
     } else {
       close(e.midi, beat)
     }

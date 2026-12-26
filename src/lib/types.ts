@@ -1,4 +1,5 @@
 import type { Vowel } from './synth/formants.js'
+import type { Syllable } from './vocals/lyrics.js'
 // Shapes shared by the instruments, the page and the server.
 
 // Arpeggiator pattern over the held notes; 'off' plays them as they're held.
@@ -207,6 +208,8 @@ export interface Loop {
   events: LoopEvent[]
   // Seconds; one full cycle of the loop.
   length: number
+  // Words its notes sing; absent plays every note with the pad's sound.
+  lyrics?: Lyrics
   // Plays through once and stops (a one-shot: a stinger, riser or sound effect)
   // instead of looping; absent loops.
   once?: boolean
@@ -220,11 +223,24 @@ export interface LoopEvent {
   bend?: NoteBend
   midi: number
   on: boolean
+  // Note-on only: which of the loop's `lyrics.syllables` it sings, each on one note at
+  // most; absent plays the pad's sound.
+  syllable?: number
   // Seconds from the start of the loop.
   t: number
   // How hard a note-on is played, 0-1; absent means full (1).
   velocity?: number
 }
+
+// Words typed for a loop. The syllables keep their sounds, so singing them needs no
+// dictionary; one that no note refers to has lost its note and isn't sung.
+export interface Lyrics {
+  syllables: LyricSyllable[]
+  text: string
+}
+
+// One syllable, with the part of the word it's written with.
+export type LyricSyllable = Syllable & { text: string }
 
 // Offsets relative to a note's pitch; durations in beats in saved loops/editor notes.
 // Bend-in returns from its offset to pitch; bend-out reaches its offset at note-off.

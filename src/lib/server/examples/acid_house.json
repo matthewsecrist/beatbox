@@ -50,7 +50,7 @@
       "bars": 8,
       "drums": true,
       "name": "Breakdown",
-      "pads": [2, 3],
+      "pads": [2, 3, 5],
       "pattern": 2
     },
     {
@@ -68,7 +68,7 @@
       "bpm": 128,
       "drums": true,
       "name": "Peak 2",
-      "pads": [1, 2, 3],
+      "pads": [1, 2, 3, 5],
       "pattern": 1
     },
     {
@@ -3354,6 +3354,43 @@
         "sustain": 0.3
       },
       "slot": 4
+    },
+    {
+      "bpm": 126,
+      "events": [
+        { "midi": 57, "on": true, "t": 0, "syllable": 0 },
+        { "midi": 57, "on": false, "t": 0.476 },
+        { "midi": 60, "on": true, "t": 0.476, "syllable": 1 },
+        { "midi": 60, "on": false, "t": 1.429 },
+        { "midi": 60, "on": true, "t": 1.905, "syllable": 2 },
+        { "midi": 60, "on": false, "t": 2.381 },
+        { "midi": 57, "on": true, "t": 2.381, "syllable": 3 },
+        { "midi": 57, "on": false, "t": 3.333 },
+        { "midi": 62, "on": true, "t": 3.81, "syllable": 4 },
+        { "midi": 62, "on": false, "t": 4.286 },
+        { "midi": 57, "on": true, "t": 4.286, "syllable": 5 },
+        { "midi": 57, "on": false, "t": 5.238 },
+        { "midi": 59, "on": true, "t": 5.714, "syllable": 6 },
+        { "midi": 59, "on": false, "t": 6.19 },
+        { "midi": 55, "on": true, "t": 6.19, "syllable": 7 },
+        { "midi": 55, "on": false, "t": 7.381 }
+      ],
+      "length": 7.619,
+      "lyrics": {
+        "syllables": [
+          { "phonemes": ["W", "EY", "K"], "stress": 1, "text": "Wake" },
+          { "phonemes": ["AH", "P"], "stress": 1, "text": "up" },
+          { "phonemes": ["R", "OW"], "stress": 1, "text": "ro" },
+          { "phonemes": ["B", "AA", "T"], "stress": 2, "text": "bot" },
+          { "phonemes": ["AE"], "stress": 1, "text": "A" },
+          { "phonemes": ["S", "AH", "D"], "stress": 0, "text": "cid" },
+          { "phonemes": ["S", "AH", "N"], "stress": 1, "text": "sun" },
+          { "phonemes": ["R", "AY", "Z"], "stress": 2, "text": "rise" }
+        ],
+        "text": "Wake up, robot. Acid sunrise."
+      },
+      "params": { "fx_delay_mix": 0.25, "fx_reverb_mix": 0.2 },
+      "slot": 5
     }
   ],
   "name": "Acid Sunrise",
