@@ -37,6 +37,8 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 
 See the [synth benchmark](docs/synth-benchmark.md) for desktop and mobile performance checks.
 
+The [English lyrics converter](docs/lyrics.md) uses the [CMU Pronouncing Dictionary](static/cmudict-license.txt). Speech playback is planned separately.
+
 ## Getting started
 
 Requirements: Node.js 22+.
