@@ -17,7 +17,7 @@ import { lowCpu } from '../playback_quality.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
-import { DEFAULT_UNISON, MAX_EXTRA_OSCILLATORS } from './unison.js'
+import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
@@ -412,6 +412,7 @@ interface Voice {
   attack: number
   cleanup(): void
   decay: number
+  drift: null | { depth: GainNode; split: ChannelSplitterNode }
   // Drive stage between the oscillators and the filter (see driveGains).
   drive: DriveStage
   // The filter envelope this note started with; amount in cents.
@@ -883,6 +884,7 @@ export function createSynth(
       attack,
       cleanup,
       decay,
+      drift: null,
       drive,
       fenv,
       filter,
@@ -908,6 +910,8 @@ export function createSynth(
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      v.drift?.depth.disconnect()
+      v.drift?.split.disconnect()
       v.formants?.close()
       extras -= extra
       alive.delete(v)
@@ -942,6 +946,7 @@ export function createSynth(
     if (first) first.onended = cleanup
     if (pluck) pluck.onended = cleanup
     for (const s of srcs) s.start(t)
+    updateDrift(ctx, v, p, t, false)
     if (hiss) {
       // From a random point in the shared second, so notes played together don't
       // hiss in step (which would comb-filter them).
@@ -979,6 +984,33 @@ export function createSynth(
     return ensureContext().ctx.currentTime
   }
 
+  function updateDrift(
+    ctx: BaseAudioContext,
+    v: Voice,
+    p: SynthParams,
+    t: number,
+    smooth: boolean
+  ) {
+    if (v.layers.length < 2) return
+    if (!v.drift && p.unison_drift > 0) {
+      const source = ctx.createBufferSource()
+      source.buffer = driftPattern(ctx, v.layers.length)
+      source.loop = true
+      source.playbackRate.value = 1 / 16
+      const depth = ctx.createGain()
+      depth.gain.value = smooth ? 0 : p.unison_drift
+      const split = ctx.createChannelSplitter(v.layers.length)
+      source.connect(depth).connect(split)
+      v.layers.forEach((layer, i) => {
+        for (const { osc } of layer.tones) split.connect(osc.detune, i)
+      })
+      source.start(t, Math.random() * source.buffer.duration)
+      v.srcs.push(source)
+      v.drift = { depth, split }
+    }
+    if (smooth) v.drift?.depth.gain.setTargetAtTime(p.unison_drift, t, 0.02)
+  }
+
   function updateFormants(
     ctx: BaseAudioContext,
     v: Voice,
@@ -1002,6 +1034,7 @@ export function createSynth(
 
   // Sounding voices take on changed settings, gliding so nothing clicks.
   function follow(ctx: BaseAudioContext, v: Voice, p: SynthParams, t: number): void {
+    updateDrift(ctx, v, p, Math.max(t, v.t0), true)
     updateFormants(ctx, v, p, Math.max(t, v.t0), true)
     v.filter.frequency.setTargetAtTime(p.filter_cutoff, t, 0.01)
     v.filter.type = p.filter_type

@@ -816,3 +816,21 @@ test('vowels persist in presets and song pads, including a reversible LFO assign
   ])
     expect(presetSchema.safeParse({ name: 'bad', params: invalid }).success).toBe(false)
 })
+
+test('shared song and preset keep independent drift on keyboard and pad', () => {
+  const store = new SongStore(song)
+  store.setParam('unison_drift', 4)
+  store.setParam('unison_drift', 6.5, 2)
+  const saved = { ...store.toSongDoc(), name: 'Choir' }
+  const parsed = songSchema.parse(saved)
+  const copy = new SongStore(parsed, vi.fn(), { readOnly: true })
+  expect(copy.synth.unison_drift).toBe(4)
+  expect(copy.loops[2]?.params.unison_drift).toBe(6.5)
+  expect(
+    presetSchema.parse({ name: 'Choir', params: copy.loops[2]?.params }).params.unison_drift
+  ).toBe(6.5)
+  for (const unison_drift of [-1, 16])
+    expect(presetSchema.safeParse({ name: 'Choir', params: { unison_drift } }).success).toBe(false)
+  store.undo()
+  expect(store.loops[2]?.params.unison_drift).toBeUndefined()
+})

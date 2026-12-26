@@ -771,6 +771,7 @@
 {#snippet unison()}
   {@render slider('unison_count', 'Voices', 1, 7, 1, String)}
   {@render slider('unison_detune', 'Detune', 0, 50, 1, (v) => '±' + v + '¢')}
+  {@render slider('unison_drift', 'Drift', 0, 15, 0.5, (v) => (v === 0 ? 'off' : v + '¢'))}
   {@render slider('unison_width', 'Stereo spread', 0, 1, 0.01, fmtPct)}
 {/snippet}
 

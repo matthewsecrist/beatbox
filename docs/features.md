@@ -122,6 +122,11 @@ while holding a note. The keyboard and pads share 24 extra oscillators, includin
 release tails. New notes use fewer copies when needed. Low CPU uses a single pair.
 The sub, noise and plucked strings are never doubled.
 
+**Drift** lets each unison copy wander slowly by up to 15 cents without shifting
+the centre pitch. It starts off and needs two or more voices. Try Choir Ahh or
+Choir Ooh for sustained vowels, Warm Strings for a slow swell and Tremolo Strings
+for a fast volume pulse. Find their loops under Choir and Strings.
+
 Two oscillators (sine, triangle, saw, square; octave, detune, level)
 plus a sub and noise, with a pitch envelope,
 a drive (distortion), a resonant filter (low-pass, high-pass, band-pass or notch) with

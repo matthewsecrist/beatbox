@@ -77,6 +77,7 @@ const params = z.object({
   sustain: z.number().exactOptional(),
   unison_count: z.number().int().min(1).max(7).exactOptional(),
   unison_detune: z.number().min(0).max(50).exactOptional(),
+  unison_drift: z.number().min(0).max(15).exactOptional(),
   unison_width: z.number().min(0).max(1).exactOptional(),
   volume: z.number().exactOptional()
 })

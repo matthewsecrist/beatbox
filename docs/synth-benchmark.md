@@ -112,3 +112,28 @@ peaked at 0.119 with maximum adjacent sample change 0.0153 or less. With
 both main levels at zero, enabling the sweep left the sub sample-identical.
 With LFO depth zero, put each vowel at A with Morph 0 and then at B with
 Morph 1. The largest absolute difference was below 0.00007 for all five.
+
+## Ensemble balance (#119)
+
+On eba8f2e with drift enabled for the four new presets, render a four-second
+C major chord (MIDI 60, 64, 67) into a six-second stereo OfflineAudioContext at
+48 kHz. Measure RMS from seconds 1–4, averaging channel power for stereo and
+averaging samples before measuring for mono. Peak covers the entire render.
+
+| Preset          | Stereo RMS | Mono RMS | Peak  |
+| --------------- | ---------- | -------- | ----- |
+| Strings         | 0.121      | 0.115    | 0.558 |
+| Choir Ahh       | 0.095      | 0.081    | 0.389 |
+| Choir Ooh       | 0.136      | 0.128    | 0.477 |
+| Warm Strings    | 0.112      | 0.095    | 0.465 |
+| Tremolo Strings | 0.110      | 0.098    | 0.566 |
+
+These are signal checks in Chromium 156. Drift starts at a random point,
+so expect some variation. The new presets were within 2.2 dB of Strings
+in stereo and lost less than 1.6 dB when folded to mono.
+
+One run each of the eight-pad stress test on the same virtual output reached
+silence with no voices left. Strings, Choir Ahh and Warm Strings reported
+792, 1181 and 743 underruns respectively. Choir Ahh had three late bursts,
+Warm Strings one and Strings zero. Test on physical hardware before judging
+how many choir parts will play comfortably together.
