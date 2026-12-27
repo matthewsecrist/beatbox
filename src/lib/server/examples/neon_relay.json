@@ -23,7 +23,7 @@
     {
       "name": "Neon relay",
       "bars": 4,
-      "pads": [0, 1, 2, 4, 5],
+      "pads": [0, 4, 5],
       "drums": true,
       "pattern": 2,
       "fill": false
@@ -31,7 +31,7 @@
     {
       "name": "Your turn",
       "bars": 4,
-      "pads": [0, 1, 2, 3, 4, 5],
+      "pads": [0, 1, 3, 4, 5],
       "drums": true,
       "pattern": 2,
       "fill": true
@@ -69,7 +69,7 @@
     {
       "name": "All windows",
       "bars": 8,
-      "pads": [0, 1, 2, 3, 4, 5],
+      "pads": [0, 1, 3, 4, 5],
       "drums": true,
       "pattern": 2,
       "fill": true
@@ -2308,230 +2308,206 @@
       "length": 8,
       "events": [
         {
-          "t": 0,
+          "t": 0.06,
           "midi": 52,
           "on": true,
-          "velocity": 0.96,
+          "velocity": 1,
           "syllable": 0
         },
         {
-          "t": 0.24,
+          "t": 0.39,
           "midi": 52,
           "on": false
         },
         {
-          "t": 0.25,
-          "midi": 55,
+          "t": 0.4,
+          "midi": 47,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.94,
           "syllable": 1
         },
         {
-          "t": 0.615,
-          "midi": 55,
+          "t": 0.685,
+          "midi": 47,
           "on": false
         },
         {
-          "t": 0.625,
-          "midi": 59,
+          "t": 0.81,
+          "midi": 52,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 1,
           "syllable": 2
         },
         {
-          "t": 0.865,
-          "midi": 59,
+          "t": 1.11,
+          "midi": 52,
           "on": false
         },
         {
-          "t": 0.875,
-          "midi": 57,
+          "t": 1.12,
+          "midi": 50,
           "on": true,
-          "velocity": 0.9,
-          "bend": {
-            "in": {
-              "duration": 0.16,
-              "semitones": -1
-            }
-          },
+          "velocity": 0.96,
           "syllable": 3
         },
         {
-          "t": 1.225,
-          "midi": 57,
+          "t": 1.435,
+          "midi": 50,
           "on": false
         },
         {
-          "t": 2,
-          "midi": 55,
+          "t": 2.05,
+          "midi": 52,
           "on": true,
-          "velocity": 0.96,
+          "velocity": 1,
           "syllable": 4
         },
         {
-          "t": 2.24,
-          "midi": 55,
+          "t": 2.38,
+          "midi": 52,
           "on": false
         },
         {
-          "t": 2.25,
-          "midi": 52,
+          "t": 2.42,
+          "midi": 50,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.83,
           "syllable": 5
         },
         {
-          "t": 2.615,
-          "midi": 52,
+          "t": 2.585,
+          "midi": 50,
           "on": false
         },
         {
           "t": 2.625,
-          "midi": 59,
+          "midi": 48,
           "on": true,
-          "velocity": 0.9,
-          "syllable": 6,
-          "bend": {
-            "in": {
-              "duration": 0.16,
-              "semitones": -1
-            }
-          }
+          "velocity": 0.98,
+          "syllable": 6
         },
         {
           "t": 3,
-          "midi": 59,
+          "midi": 48,
           "on": false
         },
         {
           "t": 3,
-          "midi": 55,
+          "midi": 47,
           "on": true,
-          "velocity": 0.77,
+          "velocity": 0.88,
           "syllable": 7
         },
         {
-          "t": 3.225,
-          "midi": 55,
+          "t": 3.18,
+          "midi": 47,
           "on": false
         },
         {
-          "t": 4,
-          "midi": 57,
+          "t": 4.03,
+          "midi": 52,
           "on": true,
-          "velocity": 0.96,
+          "velocity": 0.98,
           "syllable": 8
         },
         {
-          "t": 4.225,
-          "midi": 57,
+          "t": 4.25,
+          "midi": 52,
           "on": false
         },
         {
-          "t": 4.24,
-          "midi": 60,
+          "t": 4.26,
+          "midi": 48,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.88,
           "syllable": 9
         },
         {
-          "t": 4.445,
-          "midi": 60,
+          "t": 4.45,
+          "midi": 48,
           "on": false
         },
         {
-          "t": 4.46,
-          "midi": 59,
+          "t": 4.49,
+          "midi": 47,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.82,
           "syllable": 10
         },
         {
-          "t": 4.61,
-          "midi": 59,
+          "t": 4.645,
+          "midi": 47,
           "on": false
         },
         {
-          "t": 4.625,
-          "midi": 55,
+          "t": 4.69,
+          "midi": 52,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 1,
           "syllable": 11
-        },
-        {
-          "t": 4.985,
-          "midi": 55,
-          "on": false
         },
         {
           "t": 5,
           "midi": 52,
+          "on": false
+        },
+        {
+          "t": 5.01,
+          "midi": 45,
           "on": true,
-          "velocity": 0.9,
-          "bend": {
-            "in": {
-              "duration": 0.16,
-              "semitones": -1
-            }
-          },
+          "velocity": 0.98,
           "syllable": 12
         },
         {
-          "t": 5.335,
-          "midi": 52,
+          "t": 5.34,
+          "midi": 45,
           "on": false
         },
         {
-          "t": 6,
-          "midi": 54,
+          "t": 6.04,
+          "midi": 50,
           "on": true,
-          "velocity": 0.96,
+          "velocity": 1,
           "syllable": 13
         },
         {
-          "t": 6.265,
-          "midi": 54,
+          "t": 6.34,
+          "midi": 50,
           "on": false
         },
         {
-          "t": 6.28,
-          "midi": 57,
+          "t": 6.38,
+          "midi": 47,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.85,
           "syllable": 14
         },
         {
-          "t": 6.445,
-          "midi": 57,
+          "t": 6.52,
+          "midi": 47,
           "on": false
         },
         {
-          "t": 6.46,
-          "midi": 54,
+          "t": 6.56,
+          "midi": 45,
           "on": true,
-          "velocity": 0.79,
+          "velocity": 0.83,
           "syllable": 15
         },
         {
-          "t": 6.61,
-          "midi": 54,
+          "t": 6.72,
+          "midi": 45,
           "on": false
         },
         {
-          "t": 6.625,
+          "t": 6.76,
           "midi": 50,
           "on": true,
-          "velocity": 0.9,
-          "bend": {
-            "in": {
-              "duration": 0.16,
-              "semitones": -1
-            }
-          },
+          "velocity": 1,
           "syllable": 16
         },
         {
-          "t": 7.055,
+          "t": 7.135,
           "midi": 50,
           "on": false
         }
@@ -2660,74 +2636,74 @@
       "length": 8,
       "events": [
         {
-          "t": 1.25,
+          "t": 1.52,
           "midi": 52,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.83,
           "syllable": 0
         },
         {
-          "t": 1.49,
+          "t": 1.68,
           "midi": 52,
           "on": false
         },
         {
-          "t": 1.5,
+          "t": 1.72,
           "midi": 55,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.88,
           "syllable": 1
         },
         {
-          "t": 1.89375,
+          "t": 1.97,
           "midi": 55,
           "on": false
         },
         {
-          "t": 3.25,
+          "t": 3.3,
           "midi": 55,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.83,
           "syllable": 2
         },
         {
-          "t": 3.49,
+          "t": 3.5,
           "midi": 55,
           "on": false
         },
         {
-          "t": 3.5,
+          "t": 3.54,
           "midi": 52,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.88,
           "syllable": 3
         },
         {
-          "t": 3.89375,
+          "t": 3.88,
           "midi": 52,
           "on": false
         },
         {
-          "t": 5.375,
+          "t": 5.45,
           "midi": 52,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.88,
           "syllable": 4
         },
         {
-          "t": 5.615,
+          "t": 5.68,
           "midi": 52,
           "on": false
         },
         {
-          "t": 5.625,
+          "t": 5.72,
           "midi": 55,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.83,
           "syllable": 5
         },
         {
-          "t": 5.89375,
+          "t": 5.94,
           "midi": 55,
           "on": false
         },
@@ -2735,7 +2711,7 @@
           "midi": 54,
           "t": 6,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.32,
           "syllable": 6
         },
         {
@@ -2744,38 +2720,38 @@
           "on": false
         },
         {
-          "t": 7.14,
+          "t": 7.25,
           "midi": 54,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.89,
           "syllable": 7
         },
         {
-          "t": 7.405,
+          "t": 7.46,
           "midi": 54,
           "on": false
         },
         {
-          "t": 7.42,
+          "t": 7.5,
           "midi": 52,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.84,
           "syllable": 8
         },
         {
-          "t": 7.61,
+          "t": 7.64,
           "midi": 52,
           "on": false
         },
         {
-          "t": 7.625,
+          "t": 7.68,
           "midi": 55,
           "on": true,
-          "velocity": 0.9,
+          "velocity": 0.89,
           "syllable": 9
         },
         {
-          "t": 7.955,
+          "t": 7.97,
           "midi": 55,
           "on": false
         }
