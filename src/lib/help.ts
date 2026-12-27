@@ -315,6 +315,7 @@ export const HELP = {
 
 // The help for a setting or panel: `osc1_level` and `osc2_level` share `osc_level`.
 export function help(key: string): string | undefined {
+  if (key === 'routes') return HELP.panel_matrix
   const general = key.replace(/^(osc|lfo)[12]($|_)/, '$1$2')
   return general in HELP ? HELP[general as keyof typeof HELP] : undefined
 }
