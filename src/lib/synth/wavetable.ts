@@ -61,3 +61,6 @@ export function prepareTables(ctx: BaseAudioContext): Promise<void> {
   preparations.set(ctx, pending)
   return pending
 }
+export function tablesReady(ctx: BaseAudioContext): boolean {
+  return ready.has(ctx)
+}

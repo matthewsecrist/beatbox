@@ -3,10 +3,12 @@ import type { SynthParams } from '../types.js'
 import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { DEFAULT_FORMANTS } from './formants.js'
 import { DEFAULT_UNISON } from './unison.js'
+import { DEFAULT_TABLES } from './wavetable_dsp.js'
 
 // Keep the original Strings patch as the common starting point.
 const strings: Omit<SynthParams, 'volume'> = {
   ...DEFAULT_VOICE,
+  ...DEFAULT_TABLES,
   ...DEFAULT_FORMANTS,
   ...DEFAULT_UNISON,
   attack: 0.4,
@@ -93,6 +95,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: '8-Bit Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -155,6 +158,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Acid Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -220,6 +224,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Airy Pad',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.8,
@@ -284,6 +289,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Auto-Wah Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -346,6 +352,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Bell',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -408,6 +415,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Brass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.06,
@@ -472,6 +480,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Breathy Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.06,
@@ -536,6 +545,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Buzz Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.004,
@@ -599,6 +609,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Chiptune',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -688,6 +699,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Clean Guitar',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -750,6 +762,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Deep Sub',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -815,6 +828,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Dirty 808',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -877,6 +891,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Driven Guitar',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -940,6 +955,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Dub Chord',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1002,6 +1018,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Dubstep Wobble',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1064,6 +1081,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Electric Piano',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1127,6 +1145,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Flute',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.08,
@@ -1190,6 +1209,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Fold Growl',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1253,6 +1273,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Fuzz Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1317,6 +1338,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Garage Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1380,6 +1402,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Glass Pluck',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1444,6 +1467,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Hollow Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1506,6 +1530,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Hoover',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       attack: 0.02,
       decay: 0.4,
@@ -1574,6 +1599,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Jet Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -1637,6 +1663,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Laser',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1700,6 +1727,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Lo-fi Keys',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1763,6 +1791,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Moog Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.003,
@@ -1825,6 +1854,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Muted Guitar',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1889,6 +1919,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Noise Hat',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1952,6 +1983,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Ocean Pad',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 1.2,
@@ -2014,6 +2046,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Organ',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2077,6 +2110,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Overdrive Organ',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2140,6 +2174,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Phaser Pad',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.6,
@@ -2202,6 +2237,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Pluck',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2265,6 +2301,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Pulse Pad',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.3,
@@ -2328,6 +2365,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Radio Keys',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -2390,6 +2428,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Reese Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2455,6 +2494,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Riser',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.5,
@@ -2517,6 +2557,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Square Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -2584,6 +2625,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Sub Pluck Bass',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -2646,6 +2688,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Supersaw Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       attack: 0.01,
       decay: 0.2,
@@ -2714,6 +2757,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Synth Kick',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2777,6 +2821,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Synth Snare',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2840,6 +2885,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_UNISON,
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       attack: 0.008,
       decay: 0.3,
       drive: 0,
@@ -2921,6 +2967,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Vibrato Lead',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.02,
@@ -2985,6 +3032,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Vinyl Keys',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -3049,6 +3097,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Wah Clav',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -3111,6 +3160,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Warm Pad',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.8,
@@ -3191,6 +3241,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Wind',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 1.5,
@@ -3254,6 +3305,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Zap',
     params: {
       ...DEFAULT_VOICE,
+      ...DEFAULT_TABLES,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -3310,6 +3362,54 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sound_mode: 'synth',
       sub_level: 0,
       sustain: 0
+    }
+  },
+  {
+    name: 'Prism Pad',
+    params: {
+      ...strings,
+      attack: 0.22,
+      filter_cutoff: 4600,
+      lfo1_depth: 0.85,
+      lfo1_rate: 0.33,
+      lfo1_target: 'table1',
+      lfo2_depth: 0.46,
+      lfo2_rate: 0.18,
+      lfo2_target: 'table2',
+      osc1_bank: 'glass',
+      osc1_level: 0.76,
+      osc1_mode: 'wavetable',
+      osc1_position: 0.46,
+      osc2_bank: 'basic',
+      osc2_level: 0.48,
+      osc2_mode: 'wavetable',
+      osc2_octave: 0,
+      osc2_position: 0.28
+    }
+  },
+  {
+    name: 'Gravel Bass',
+    params: {
+      ...strings,
+      attack: 0.005,
+      drive: 0.25,
+      filter_cutoff: 2100,
+      filter_env_amount: 1.2,
+      fx_chorus_mix: 0,
+      lfo1_depth: 0.92,
+      lfo1_note: '1/8',
+      lfo1_sync: true,
+      lfo1_target: 'table1',
+      lfo2_depth: 0,
+      osc1_bank: 'growl',
+      osc1_level: 0.85,
+      osc1_mode: 'wavetable',
+      osc1_octave: 0,
+      osc1_position: 0.48,
+      osc2_level: 0.44,
+      osc2_octave: -1,
+      osc2_wave: 'sine',
+      release: 0.12
     }
   }
 ]

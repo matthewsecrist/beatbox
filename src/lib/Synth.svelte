@@ -27,7 +27,7 @@
     Wave
   } from './types.js'
 
-  import { crushBits } from './audio.js'
+  import { crushBits, getContext } from './audio.js'
   import Channel from './Channel.svelte'
   import { DELAY_TIMES, effects, panLabel } from './effects.js'
   import { help } from './help.js'
@@ -39,6 +39,8 @@
   import { createSynth, DEFAULT_PARAMS, LFO_DEPTH_MAX, LFO_NOTES } from './synth/engine.js'
   import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
+  import { tablesReady } from './synth/wavetable.js'
+  import { type Bank, BANKS, waveform } from './synth/wavetable_dsp.js'
   import Tabs from './Tabs.svelte'
   import { transport } from './transport.js'
   import { INTERVALS, MAX_SINGERS, type VoiceSettings } from './vocals/characters.js'
@@ -104,6 +106,7 @@
   const held = new SvelteMap<number, number>()
   const heldKeys = new SvelteMap<string, number>()
   let synth: null | Synth = $state.raw(null)
+  let tablesEnabled = $state(false)
   let audioStatus = $state('Loading sound…')
   // With the arpeggiator on (`arpOn`), held notes go to it instead of the synth.
   let arp: Arp | null = null
@@ -170,7 +173,7 @@
   }
 
   const WAVES: Wave[] = ['sine', 'triangle', 'sawtooth', 'square']
-  const LFO_TARGETS: LfoTarget[] = ['filter', 'pitch', 'amp', 'morph']
+  const LFO_TARGETS: LfoTarget[] = ['filter', 'pitch', 'amp', 'morph', 'table1', 'table2']
   // Mildest to wildest.
   const DRIVE_TYPES: DriveType[] = ['soft', 'tube', 'hard', 'fold']
   const FILTER_TYPES: [FilterType, string][] = [
@@ -503,6 +506,7 @@
         created.setTempo(bpm)
         synth = created
         arp = createdArp
+        tablesEnabled = tablesReady(getContext())
         audioStatus = ''
         // The store may change while audio loads.
         if (performance.arp !== 'off') createdArp.set(performance.arp, performance.arp_rate)
@@ -624,13 +628,17 @@
     amp: 0.01,
     filter: 0.05,
     morph: 0.01,
-    pitch: 1
+    pitch: 1,
+    table1: 0.01,
+    table2: 0.01
   }
   const LFO_DEPTH_FORMAT: Record<LfoTarget, (v: number) => string> = {
     amp: fmtPctOrOff,
     filter: fmtOct,
     morph: fmtPctOrOff,
-    pitch: fmtVibrato
+    pitch: fmtVibrato,
+    table1: fmtPctOrOff,
+    table2: fmtPctOrOff
   }
   // "1/8d" -> "1/8 dotted", "1/8t" -> "1/8T", as the delay's times read.
   const fmtNote = (note: LfoNote) =>
@@ -738,7 +746,59 @@
 {/snippet}
 
 {#snippet osc(n: 1 | 2)}
-  {@render waveSelect(`osc${n}_wave`)}
+  {@const mode = edited[`osc${n}_mode`]}
+  {@const bank = edited[`osc${n}_bank`]}
+  <label class="flex flex-wrap items-center justify-between gap-2">
+    {@render caption(`osc${n}_mode`, 'Source')}
+    <select
+      class={select}
+      id={`synth-osc${n}_mode`}
+      value={mode}
+      disabled={store.readOnly}
+      onchange={(e) =>
+        store.setParam(
+          `osc${n}_mode`,
+          e.currentTarget.value === 'classic' ? 'classic' : 'wavetable',
+          soundPad
+        )}
+    >
+      <option value="classic">Classic</option><option value="wavetable">Wavetable</option>
+    </select></label
+  >
+  {#if mode === 'wavetable'}
+    {#if !tablesEnabled}<p role="status" class="text-sm text-amber-300">
+        Wavetable unavailable. Playing the classic wave.
+      </p>{/if}
+    <label class="flex flex-wrap items-center justify-between gap-2">
+      {@render caption(`osc${n}_bank`, 'Bank')}
+      <select
+        class={select}
+        id={`synth-osc${n}_bank`}
+        value={bank}
+        disabled={store.readOnly}
+        onchange={(e) => store.setParam(`osc${n}_bank`, e.currentTarget.value as Bank, soundPad)}
+      >
+        {#each Object.entries(BANKS) as [id, name] (id)}<option value={id}>{name}</option>{/each}
+      </select></label
+    >
+    <svg
+      role="img"
+      aria-label={BANKS[bank] + ' waveform'}
+      viewBox="0 0 512 100"
+      class="w-full rounded-lg bg-zinc-950"
+    >
+      <path d="M0 50H512" stroke="#3f3f46" />
+      <polyline
+        points={waveform(bank, edited[`osc${n}_position`])}
+        fill="none"
+        stroke="#fbbf24"
+        stroke-width="2"
+      />
+    </svg>
+    {@render slider(`osc${n}_position`, 'Position', 0, 1, 0.01, fmtPct, 0.5)}
+  {:else}
+    {@render waveSelect(`osc${n}_wave`)}
+  {/if}
   {@render slider(`osc${n}_octave`, 'Octave', -2, 2, 1, fmtInt)}
   {@render slider(`osc${n}_detune`, 'Detune', -50, 50, 1, fmtCents)}
   {@render slider(`osc${n}_level`, 'Level', 0, 1, 0.01, fmtPct)}
@@ -885,7 +945,7 @@
   {@render caption(`lfo${n}_target`, 'Moves')}
   <div
     id={`synth-lfo${n}_target`}
-    class="-mt-2 grid grid-cols-4 gap-1 rounded-lg bg-zinc-950/60 p-1"
+    class="-mt-2 grid grid-cols-3 gap-1 rounded-lg bg-zinc-950/60 p-1"
     role="group"
     aria-label="LFO {n} target"
   >
@@ -902,7 +962,7 @@
             : 'text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100'
         ]}
       >
-        {option}
+        {option === 'table1' ? 'Scan 1' : option === 'table2' ? 'Scan 2' : option}
       </button>
     {/each}
   </div>
