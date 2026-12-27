@@ -80,6 +80,10 @@ export const HELP = {
     'How far the synth drops each time the kick hits. Off leaves it alone; a little gently makes room for the kick; a lot makes the synth nearly vanish on every kick for a big, obvious pump. Softer kicks duck it less.',
   duck_release:
     'How long the synth takes to come back after each kick, as a note length at the song tempo: 1/16 is a quick flick, 1/4 swells back just as the next four-on-the-floor kick lands, for the deepest pump.',
+  env_attack: 'Time from pressing a key until the modulation reaches its full amount.',
+  env_decay: 'Time to fall from full modulation to the sustain level.',
+  env_release: 'Time to return to zero modulation after you let go of the key.',
+  env_sustain: 'How much modulation remains while the key stays down.',
   filter_attack:
     'How quickly the filter opens at the start of each note. Short gives a snappy "blip"; long gives a slow "wooow".',
   filter_cutoff:
@@ -318,6 +322,6 @@ export const HELP = {
 // The help for a setting or panel: `osc1_level` and `osc2_level` share `osc_level`.
 export function help(key: string): string | undefined {
   if (key === 'routes') return HELP.panel_matrix
-  const general = key.replace(/^(osc|lfo)[12]($|_)/, '$1$2')
+  const general = key.replace(/^(osc|lfo|env)[12]($|_)/, '$1$2')
   return general in HELP ? HELP[general as keyof typeof HELP] : undefined
 }
