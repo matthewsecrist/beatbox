@@ -45,6 +45,14 @@
   } from './synth/engine.js'
   import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
+  import {
+    MAX_ROUTES,
+    type Route,
+    type Source,
+    SOURCES,
+    type Target,
+    TARGETS
+  } from './synth/matrix.js'
   import { vocoderReady } from './synth/vocoder.js'
   import { tablesReady } from './synth/wavetable.js'
   import { type Bank, BANKS, waveform } from './synth/wavetable_dsp.js'
@@ -658,6 +666,16 @@
         ? note.slice(0, -1) + 'T'
         : note
 
+  function changeRoute(index: number, patch: null | Partial<Route>) {
+    const rows = $state.snapshot(edited.routes)
+    if (!patch) rows.splice(index, 1)
+    else
+      rows[index] = {
+        ...(rows[index] ?? { amount: 0.25, bypass: false, source: 'lfo1', target: 'filter' }),
+        ...patch
+      }
+    store.setParam('routes', rows, soundPad)
+  }
   const btn =
     'rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm font-medium text-zinc-200 transition hover:border-amber-400/60 hover:bg-zinc-700 active:scale-95 disabled:pointer-events-none disabled:opacity-40'
   // No dimming when disabled: a read-only song locks Chord and Rate but keeps them
@@ -812,6 +830,61 @@
   {@render slider(`osc${n}_octave`, 'Octave', -2, 2, 1, fmtInt)}
   {@render slider(`osc${n}_detune`, 'Detune', -50, 50, 1, fmtCents)}
   {@render slider(`osc${n}_level`, 'Level', 0, 1, 0.01, fmtPct)}
+{/snippet}
+
+{#snippet matrix()}
+  <fieldset disabled={store.readOnly} class="space-y-3">
+    {#each edited.routes as row, i (i)}
+      <div class="flex flex-wrap items-center gap-2" id={'route-' + i}>
+        <select
+          class={select}
+          aria-label={'Source ' + (i + 1)}
+          value={row.source}
+          onchange={(e) => changeRoute(i, { source: e.currentTarget.value as Source })}
+        >
+          {#each Object.entries(SOURCES) as [key, name] (key)}<option value={key}>{name}</option
+            >{/each}
+        </select>
+        <select
+          class={select}
+          aria-label={'Destination ' + (i + 1)}
+          value={row.target}
+          onchange={(e) => changeRoute(i, { target: e.currentTarget.value as Target })}
+        >
+          {#each Object.entries(TARGETS) as [key, name] (key)}<option value={key}>{name}</option
+            >{/each}
+        </select>
+        <input
+          class="min-w-24 flex-1 accent-amber-400"
+          type="range"
+          aria-label={'Amount ' + (i + 1)}
+          min="-1"
+          max="1"
+          step="0.01"
+          value={row.amount}
+          oninput={(e) => changeRoute(i, { amount: e.currentTarget.valueAsNumber })}
+        />
+        <span class="w-14 text-right font-mono text-sm text-amber-300"
+          >{row.amount > 0 ? '+' : ''}{Math.round(row.amount * 100)}%</span
+        >
+        <label class="text-sm"
+          ><input
+            type="checkbox"
+            checked={row.bypass}
+            onchange={(e) => changeRoute(i, { bypass: e.currentTarget.checked })}
+          /> Bypass</label
+        >
+        <button class={btn} type="button" onclick={() => changeRoute(i, null)}>Remove</button>
+      </div>
+    {/each}
+    <button
+      type="button"
+      class={btn}
+      id="add-route"
+      disabled={edited.routes.length >= MAX_ROUTES}
+      onclick={() => changeRoute(edited.routes.length, {})}>Add route</button
+    >
+  </fieldset>
 {/snippet}
 
 {#snippet osc1()}{@render osc(1)}{/snippet}
@@ -1408,6 +1481,7 @@
           {@render panel('LFO 1', lfo1, 'lfo')}
           {@render panel('LFO 2', lfo2, 'lfo')}
         </div>
+        {@render panel('Modulation matrix', matrix, 'matrix')}
       {:else if tab === 'drive'}
         <div class="grid gap-4 sm:grid-cols-2">
           {@render panel('Drive', drive, 'drive')}

@@ -6,6 +6,7 @@ import { lane } from '../automation.js'
 import { INSTRUMENT_IDS } from '../drums/kits.js'
 import { LFO_NOTES } from '../synth/engine.js'
 import { VOWELS } from '../synth/formants.js'
+import { MAX_ROUTES, type Source, SOURCES, type Target, TARGETS } from '../synth/matrix.js'
 import { type Bank, BANKS } from '../synth/wavetable_dsp.js'
 import { MAX_LYRICS_CHARS, MAX_PHONEMES, MAX_SYLLABLES } from '../vocals/alignment.js'
 import { INTERVALS, MAX_SINGERS } from '../vocals/characters.js'
@@ -86,6 +87,17 @@ const params = z.object({
   pluck_brightness: z.number().min(0).max(1).exactOptional(),
   pluck_decay: z.number().min(0.1).max(10).exactOptional(),
   release: z.number().exactOptional(),
+  routes: z
+    .array(
+      z.object({
+        amount: z.number().min(-1).max(1),
+        bypass: z.boolean(),
+        source: z.enum(Object.keys(SOURCES) as Source[]),
+        target: z.enum(Object.keys(TARGETS) as Target[])
+      })
+    )
+    .max(MAX_ROUTES)
+    .exactOptional(),
   sound_mode: z.enum(['synth', 'pluck']).exactOptional(),
   sub_level: z.number().min(0).max(1).exactOptional(),
   sustain: z.number().exactOptional(),
