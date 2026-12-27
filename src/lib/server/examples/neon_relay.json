@@ -1,0 +1,3673 @@
+{
+  "name": "Neon Relay",
+  "arrangement": [
+    {
+      "name": "Moving in",
+      "bars": 4,
+      "pads": [3, 2],
+      "drums": true,
+      "pattern": 0,
+      "fill": true,
+      "automation": {
+        "synth_delay": [0.03, 0.05]
+      }
+    },
+    {
+      "name": "The new room",
+      "bars": 8,
+      "pads": [0, 1, 6],
+      "drums": true,
+      "pattern": 1,
+      "fill": true
+    },
+    {
+      "name": "Two for hello",
+      "bars": 8,
+      "pads": [0, 4],
+      "drums": true,
+      "pattern": 1,
+      "fill": false
+    },
+    {
+      "name": "Sidewalk chalk",
+      "bars": 8,
+      "pads": [0, 1, 5],
+      "drums": true,
+      "pattern": 3,
+      "fill": false,
+      "automation": {
+        "synth_filter": [-1.4, 0]
+      }
+    },
+    {
+      "name": "Lights out",
+      "bars": 4,
+      "pads": [0, 2],
+      "drums": true,
+      "pattern": 2,
+      "fill": true
+    },
+    {
+      "name": "Up till two",
+      "bars": 8,
+      "pads": [3, 7],
+      "drums": false,
+      "pattern": 0,
+      "fill": false,
+      "automation": {
+        "synth_reverb": [0.06, 0.11]
+      }
+    },
+    {
+      "name": "Leave on your light",
+      "bars": 8,
+      "pads": [0, 1, 3, 4],
+      "drums": true,
+      "pattern": 2,
+      "fill": false
+    }
+  ],
+  "drums": {
+    "bpm": 120,
+    "kit": "909",
+    "swing": 52,
+    "volume": 0.62,
+    "voices": {
+      "shaker": {
+        "pan": -0.35
+      },
+      "chat": {
+        "pan": 0.22
+      },
+      "kick": {
+        "decay": 0.83
+      }
+    },
+    "patterns": [
+      {
+        "rim": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false
+        ]
+      },
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          }
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false
+        ],
+        "ohat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false
+        ],
+        "shaker": [
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          }
+        ]
+      },
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false
+        ]
+      }
+    ],
+    "fills": [
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          {
+            "on": true,
+            "velocity": 0.8
+          }
+        ]
+      },
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          false
+        ],
+        "tom": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false
+        ]
+      },
+      {
+        "kick": [
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.9
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          false,
+          false,
+          false
+        ],
+        "chat": [
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.2
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          }
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          {
+            "on": true,
+            "velocity": 0.7
+          },
+          {
+            "on": true,
+            "velocity": 0.8
+          },
+          {
+            "on": true,
+            "velocity": 0.9
+          }
+        ],
+        "ohat": [
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.5
+          },
+          false,
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.6
+          },
+          false
+        ],
+        "shaker": [
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          },
+          {
+            "on": true,
+            "velocity": 0.4
+          },
+          false,
+          false,
+          {
+            "on": true,
+            "velocity": 0.3
+          }
+        ]
+      }
+    ]
+  },
+  "loops": [
+    {
+      "slot": 0,
+      "bpm": 120,
+      "length": 8,
+      "events": [
+        {
+          "t": 0,
+          "midi": 40,
+          "on": true,
+          "velocity": 0.752
+        },
+        {
+          "t": 0.325,
+          "midi": 40,
+          "on": false
+        },
+        {
+          "t": 0.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.451
+        },
+        {
+          "t": 0.475,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 0.75,
+          "midi": 40,
+          "on": true,
+          "velocity": 0.714
+        },
+        {
+          "t": 0.9625,
+          "midi": 40,
+          "on": false
+        },
+        {
+          "t": 1.125,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.592
+        },
+        {
+          "t": 1.325,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 1.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.517
+        },
+        {
+          "t": 1.5,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 1.75,
+          "midi": 38,
+          "on": true,
+          "velocity": 0.611
+        },
+        {
+          "t": 1.95,
+          "midi": 38,
+          "on": false
+        },
+        {
+          "t": 2,
+          "midi": 36,
+          "on": true,
+          "velocity": 0.752
+        },
+        {
+          "t": 2.325,
+          "midi": 36,
+          "on": false
+        },
+        {
+          "t": 2.375,
+          "midi": 48,
+          "on": true,
+          "velocity": 0.451
+        },
+        {
+          "t": 2.475,
+          "midi": 48,
+          "on": false
+        },
+        {
+          "t": 2.75,
+          "midi": 36,
+          "on": true,
+          "velocity": 0.714
+        },
+        {
+          "t": 2.9625,
+          "midi": 36,
+          "on": false
+        },
+        {
+          "t": 3.125,
+          "midi": 43,
+          "on": true,
+          "velocity": 0.592
+        },
+        {
+          "t": 3.325,
+          "midi": 43,
+          "on": false
+        },
+        {
+          "t": 3.375,
+          "midi": 48,
+          "on": true,
+          "velocity": 0.517
+        },
+        {
+          "t": 3.5,
+          "midi": 48,
+          "on": false
+        },
+        {
+          "t": 3.75,
+          "midi": 35,
+          "on": true,
+          "velocity": 0.611
+        },
+        {
+          "t": 3.95,
+          "midi": 35,
+          "on": false
+        },
+        {
+          "t": 4,
+          "midi": 33,
+          "on": true,
+          "velocity": 0.752
+        },
+        {
+          "t": 4.325,
+          "midi": 33,
+          "on": false
+        },
+        {
+          "t": 4.375,
+          "midi": 45,
+          "on": true,
+          "velocity": 0.451
+        },
+        {
+          "t": 4.475,
+          "midi": 45,
+          "on": false
+        },
+        {
+          "t": 4.75,
+          "midi": 33,
+          "on": true,
+          "velocity": 0.714
+        },
+        {
+          "t": 4.9625,
+          "midi": 33,
+          "on": false
+        },
+        {
+          "t": 5.125,
+          "midi": 40,
+          "on": true,
+          "velocity": 0.592
+        },
+        {
+          "t": 5.325,
+          "midi": 40,
+          "on": false
+        },
+        {
+          "t": 5.375,
+          "midi": 45,
+          "on": true,
+          "velocity": 0.517
+        },
+        {
+          "t": 5.5,
+          "midi": 45,
+          "on": false
+        },
+        {
+          "t": 5.75,
+          "midi": 36,
+          "on": true,
+          "velocity": 0.611
+        },
+        {
+          "t": 5.95,
+          "midi": 36,
+          "on": false
+        },
+        {
+          "t": 6,
+          "midi": 38,
+          "on": true,
+          "velocity": 0.752
+        },
+        {
+          "t": 6.325,
+          "midi": 38,
+          "on": false
+        },
+        {
+          "t": 6.375,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.451
+        },
+        {
+          "t": 6.475,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 6.75,
+          "midi": 38,
+          "on": true,
+          "velocity": 0.714
+        },
+        {
+          "t": 6.9625,
+          "midi": 38,
+          "on": false
+        },
+        {
+          "t": 7.125,
+          "midi": 45,
+          "on": true,
+          "velocity": 0.592
+        },
+        {
+          "t": 7.325,
+          "midi": 45,
+          "on": false
+        },
+        {
+          "t": 7.375,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.517
+        },
+        {
+          "t": 7.5,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 7.75,
+          "midi": 39,
+          "on": true,
+          "velocity": 0.611
+        },
+        {
+          "t": 7.95,
+          "midi": 39,
+          "on": false
+        }
+      ],
+      "params": {
+        "osc1_wave": "sawtooth",
+        "osc1_level": 0.46,
+        "osc2_wave": "square",
+        "osc2_octave": 0,
+        "osc2_level": 0.17,
+        "osc2_detune": 3,
+        "sub_level": 0.22,
+        "attack": 0.004,
+        "decay": 0.14,
+        "sustain": 0.42,
+        "release": 0.05,
+        "filter_cutoff": 290,
+        "filter_env_amount": 2.4,
+        "filter_decay": 0.12,
+        "filter_sustain": 0.06,
+        "filter_resonance": 2,
+        "drive": 0.14,
+        "drive_mix": 0.24
+      }
+    },
+    {
+      "slot": 1,
+      "bpm": 120,
+      "length": 8,
+      "events": [
+        {
+          "t": 0.25,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 0.25,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 0.25,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 0.25,
+          "midi": 66,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 0.3875,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 0.3875,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 0.3875,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 0.3875,
+          "midi": 66,
+          "on": false
+        },
+        {
+          "t": 0.875,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 0.875,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 0.875,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 0.875,
+          "midi": 66,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 1.075,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 1.075,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 1.075,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 1.075,
+          "midi": 66,
+          "on": false
+        },
+        {
+          "t": 1.5,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 1.5,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 1.5,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 1.5,
+          "midi": 66,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 1.625,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 1.625,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 1.625,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 1.625,
+          "midi": 66,
+          "on": false
+        },
+        {
+          "t": 2.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 2.25,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 2.25,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 2.25,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 2.3875,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 2.3875,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 2.3875,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 2.3875,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 2.875,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 2.875,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 2.875,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 2.875,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 3.075,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 3.075,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 3.075,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 3.075,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 3.5,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 3.5,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 3.5,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 3.5,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 3.8125,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 4.25,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 4.25,
+          "midi": 60,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 4.25,
+          "midi": 64,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 4.25,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 4.3875,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 4.3875,
+          "midi": 60,
+          "on": false
+        },
+        {
+          "t": 4.3875,
+          "midi": 64,
+          "on": false
+        },
+        {
+          "t": 4.3875,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 4.875,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 4.875,
+          "midi": 60,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 4.875,
+          "midi": 64,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 4.875,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 5.075,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 5.075,
+          "midi": 60,
+          "on": false
+        },
+        {
+          "t": 5.075,
+          "midi": 64,
+          "on": false
+        },
+        {
+          "t": 5.075,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 5.5,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 5.5,
+          "midi": 60,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 5.5,
+          "midi": 64,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 5.5,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 5.625,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 5.625,
+          "midi": 60,
+          "on": false
+        },
+        {
+          "t": 5.625,
+          "midi": 64,
+          "on": false
+        },
+        {
+          "t": 5.625,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 6.25,
+          "midi": 54,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 6.25,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 6.25,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 6.25,
+          "midi": 69,
+          "on": true,
+          "velocity": 0.274
+        },
+        {
+          "t": 6.3875,
+          "midi": 54,
+          "on": false
+        },
+        {
+          "t": 6.3875,
+          "midi": 57,
+          "on": false
+        },
+        {
+          "t": 6.3875,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 6.3875,
+          "midi": 69,
+          "on": false
+        },
+        {
+          "t": 6.875,
+          "midi": 54,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 6.875,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 6.875,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 6.875,
+          "midi": 69,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 7.075,
+          "midi": 54,
+          "on": false
+        },
+        {
+          "t": 7.075,
+          "midi": 57,
+          "on": false
+        },
+        {
+          "t": 7.075,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 7.075,
+          "midi": 69,
+          "on": false
+        },
+        {
+          "t": 7.5,
+          "midi": 54,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 7.5,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 7.5,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 7.5,
+          "midi": 69,
+          "on": true,
+          "velocity": 0.243
+        },
+        {
+          "t": 7.8125,
+          "midi": 54,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 57,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 69,
+          "on": false
+        }
+      ],
+      "params": {
+        "osc1_wave": "triangle",
+        "osc1_level": 0.45,
+        "osc2_wave": "sawtooth",
+        "osc2_level": 0.18,
+        "osc2_octave": 0,
+        "attack": 0.009,
+        "decay": 0.16,
+        "sustain": 0.26,
+        "release": 0.14,
+        "filter_cutoff": 1150,
+        "filter_env_amount": 1.3,
+        "filter_decay": 0.08,
+        "filter_sustain": 0,
+        "pan": -0.2,
+        "fx_chorus_mix": 0.32
+      }
+    },
+    {
+      "slot": 2,
+      "bpm": 120,
+      "length": 8,
+      "events": [
+        {
+          "t": 0.125,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 0.275,
+          "midi": 74,
+          "on": false
+        },
+        {
+          "t": 0.625,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.205
+        },
+        {
+          "t": 0.775,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 1,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.327
+        },
+        {
+          "t": 1.15,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 1.25,
+          "midi": 78,
+          "on": true,
+          "velocity": 0.251
+        },
+        {
+          "t": 1.4,
+          "midi": 78,
+          "on": false
+        },
+        {
+          "t": 1.875,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.167
+        },
+        {
+          "t": 2.025,
+          "midi": 74,
+          "on": false
+        },
+        {
+          "t": 2.125,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 2.275,
+          "midi": 74,
+          "on": false
+        },
+        {
+          "t": 2.625,
+          "midi": 64,
+          "on": true,
+          "velocity": 0.205
+        },
+        {
+          "t": 2.775,
+          "midi": 64,
+          "on": false
+        },
+        {
+          "t": 3,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.327
+        },
+        {
+          "t": 3.15,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 3.25,
+          "midi": 79,
+          "on": true,
+          "velocity": 0.251
+        },
+        {
+          "t": 3.4,
+          "midi": 79,
+          "on": false
+        },
+        {
+          "t": 3.875,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.167
+        },
+        {
+          "t": 4.025,
+          "midi": 74,
+          "on": false
+        },
+        {
+          "t": 4.125,
+          "midi": 76,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 4.275,
+          "midi": 76,
+          "on": false
+        },
+        {
+          "t": 4.625,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.205
+        },
+        {
+          "t": 4.775,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 5,
+          "midi": 72,
+          "on": true,
+          "velocity": 0.327
+        },
+        {
+          "t": 5.15,
+          "midi": 72,
+          "on": false
+        },
+        {
+          "t": 5.25,
+          "midi": 83,
+          "on": true,
+          "velocity": 0.251
+        },
+        {
+          "t": 5.4,
+          "midi": 83,
+          "on": false
+        },
+        {
+          "t": 5.875,
+          "midi": 76,
+          "on": true,
+          "velocity": 0.167
+        },
+        {
+          "t": 6.025,
+          "midi": 76,
+          "on": false
+        },
+        {
+          "t": 6.125,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.319
+        },
+        {
+          "t": 6.275,
+          "midi": 74,
+          "on": false
+        },
+        {
+          "t": 6.625,
+          "midi": 66,
+          "on": true,
+          "velocity": 0.205
+        },
+        {
+          "t": 6.775,
+          "midi": 66,
+          "on": false
+        },
+        {
+          "t": 7,
+          "midi": 69,
+          "on": true,
+          "velocity": 0.327
+        },
+        {
+          "t": 7.15,
+          "midi": 69,
+          "on": false
+        },
+        {
+          "t": 7.25,
+          "midi": 81,
+          "on": true,
+          "velocity": 0.251
+        },
+        {
+          "t": 7.4,
+          "midi": 81,
+          "on": false
+        },
+        {
+          "t": 7.875,
+          "midi": 74,
+          "on": true,
+          "velocity": 0.167
+        },
+        {
+          "t": 8.025,
+          "midi": 74,
+          "on": false
+        }
+      ],
+      "params": {
+        "osc1_wave": "sine",
+        "osc1_level": 0.54,
+        "osc2_level": 0.13,
+        "osc2_octave": 1,
+        "attack": 0.002,
+        "decay": 0.1,
+        "sustain": 0.09,
+        "release": 0.12,
+        "filter_cutoff": 4200,
+        "pan": 0.32,
+        "fx_delay_mix": 0.26,
+        "fx_delay_feedback": 0.3
+      }
+    },
+    {
+      "slot": 3,
+      "bpm": 120,
+      "length": 8,
+      "events": [
+        {
+          "t": 0,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 0,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 0,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 0,
+          "midi": 66,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 1.8125,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 1.8125,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 1.8125,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 1.8125,
+          "midi": 66,
+          "on": false
+        },
+        {
+          "t": 2,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 2,
+          "midi": 59,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 2,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 2,
+          "midi": 67,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 3.8125,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 3.8125,
+          "midi": 67,
+          "on": false
+        },
+        {
+          "t": 4,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 4,
+          "midi": 60,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 4,
+          "midi": 64,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 4,
+          "midi": 71,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 5.8125,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 5.8125,
+          "midi": 60,
+          "on": false
+        },
+        {
+          "t": 5.8125,
+          "midi": 64,
+          "on": false
+        },
+        {
+          "t": 5.8125,
+          "midi": 71,
+          "on": false
+        },
+        {
+          "t": 6,
+          "midi": 54,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 6,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 6,
+          "midi": 62,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 6,
+          "midi": 69,
+          "on": true,
+          "velocity": 0.22
+        },
+        {
+          "t": 7.8125,
+          "midi": 54,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 57,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 62,
+          "on": false
+        },
+        {
+          "t": 7.8125,
+          "midi": 69,
+          "on": false
+        }
+      ],
+      "params": {
+        "osc1_wave": "triangle",
+        "osc1_level": 0.35,
+        "osc2_level": 0.14,
+        "osc2_octave": 0,
+        "attack": 0.43,
+        "decay": 0.6,
+        "sustain": 0.62,
+        "release": 0.5,
+        "filter_cutoff": 1200,
+        "fx_chorus_mix": 0.43,
+        "pan": 0.12
+      }
+    },
+    {
+      "slot": 4,
+      "bpm": 120,
+      "length": 16,
+      "events": [
+        {
+          "t": 0.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 0
+        },
+        {
+          "t": 0.905,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 1,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 1
+        },
+        {
+          "t": 1.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 1.75,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.81,
+          "syllable": 2
+        },
+        {
+          "t": 2.365,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 2.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 3
+        },
+        {
+          "t": 3.4,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 4
+        },
+        {
+          "t": 4.905,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 5,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 5
+        },
+        {
+          "t": 5.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 5.75,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 6
+        },
+        {
+          "t": 6.405,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 6.5,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 7
+        },
+        {
+          "t": 7.45,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 7.65,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.4,
+          "syllable": 8
+        },
+        {
+          "t": 7.970000000000001,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 8.125,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 9
+        },
+        {
+          "t": 8.655,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 8.75,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 10
+        },
+        {
+          "t": 9.28,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 9.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 11
+        },
+        {
+          "t": 10.03,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 10.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.81,
+          "syllable": 12
+        },
+        {
+          "t": 10.615,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 10.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 13
+        },
+        {
+          "t": 11.48,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 12.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 14
+        },
+        {
+          "t": 12.905,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 13,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 15
+        },
+        {
+          "t": 13.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 13.75,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 16
+        },
+        {
+          "t": 14.405,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 14.5,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 17
+        },
+        {
+          "t": 15.5,
+          "midi": 50,
+          "on": false
+        }
+      ],
+      "params": {
+        "voice_breath": 0,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_formant": 0,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 48,
+        "voice_vibrato": 8
+      },
+      "lyrics": {
+        "text": "Two for hello. Three for good night. If you feel alone, leave on your light.",
+        "syllables": [
+          {
+            "phonemes": ["T", "UW"],
+            "stress": 1,
+            "text": "Two",
+            "word": 0
+          },
+          {
+            "phonemes": ["F", "AO", "R"],
+            "stress": 1,
+            "text": "for",
+            "word": 1
+          },
+          {
+            "phonemes": ["HH", "AH"],
+            "stress": 0,
+            "text": "hel",
+            "word": 2
+          },
+          {
+            "phonemes": ["L", "OW"],
+            "stress": 1,
+            "text": "lo",
+            "word": 2
+          },
+          {
+            "phonemes": ["TH", "R", "IY"],
+            "stress": 1,
+            "text": "Three",
+            "word": 3
+          },
+          {
+            "phonemes": ["F", "AO", "R"],
+            "stress": 1,
+            "text": "for",
+            "word": 4
+          },
+          {
+            "phonemes": ["G", "UH", "D"],
+            "stress": 1,
+            "text": "good",
+            "word": 5
+          },
+          {
+            "phonemes": ["N", "AY", "T"],
+            "stress": 1,
+            "text": "night",
+            "word": 6
+          },
+          {
+            "text": "rest",
+            "pause": "rest",
+            "stress": 0,
+            "phonemes": ["HH"]
+          },
+          {
+            "phonemes": ["IH", "F"],
+            "stress": 1,
+            "text": "If",
+            "word": 7
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you",
+            "word": 8
+          },
+          {
+            "phonemes": ["F", "IY", "L"],
+            "stress": 1,
+            "text": "feel",
+            "word": 9
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a",
+            "word": 10
+          },
+          {
+            "phonemes": ["L", "OW", "N"],
+            "stress": 1,
+            "text": "lone",
+            "word": 10
+          },
+          {
+            "phonemes": ["L", "IY", "V"],
+            "stress": 1,
+            "text": "leave",
+            "word": 11
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on",
+            "word": 12
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your",
+            "word": 13
+          },
+          {
+            "phonemes": ["L", "AY", "T"],
+            "stress": 1,
+            "text": "light",
+            "word": 14
+          }
+        ]
+      }
+    },
+    {
+      "slot": 5,
+      "bpm": 120,
+      "length": 16,
+      "events": [
+        {
+          "t": 0.25,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 0
+        },
+        {
+          "t": 0.78,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 0.875,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 1
+        },
+        {
+          "t": 1.53,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 1.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 2
+        },
+        {
+          "t": 2.28,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 2.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 3
+        },
+        {
+          "t": 3.38,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 4
+        },
+        {
+          "t": 4.78,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.875,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 5
+        },
+        {
+          "t": 5.615,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 5.625,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.81,
+          "syllable": 6
+        },
+        {
+          "t": 6.28,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 6.375,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 7
+        },
+        {
+          "t": 7.3,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 7.65,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.4,
+          "syllable": 8
+        },
+        {
+          "t": 7.970000000000001,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 8.5,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 9
+        },
+        {
+          "t": 8.905,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 9,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 10
+        },
+        {
+          "t": 9.53,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 9.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 11
+        },
+        {
+          "t": 10.28,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 10.375,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 12
+        },
+        {
+          "t": 11.42,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 12.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 13
+        },
+        {
+          "t": 12.78,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 12.875,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 14
+        },
+        {
+          "t": 13.53,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 13.625,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 15
+        },
+        {
+          "t": 14.28,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 14.375,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 16
+        },
+        {
+          "t": 15.5,
+          "midi": 50,
+          "on": false
+        }
+      ],
+      "params": {
+        "voice_breath": 0,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_formant": 0,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 48,
+        "voice_vibrato": 8
+      },
+      "lyrics": {
+        "text": "We wrote our code in sidewalk chalk. When it got dark, our lamps could talk.",
+        "syllables": [
+          {
+            "phonemes": ["W", "IY"],
+            "stress": 1,
+            "text": "We",
+            "word": 0
+          },
+          {
+            "phonemes": ["R", "OW", "T"],
+            "stress": 1,
+            "text": "wrote",
+            "word": 1
+          },
+          {
+            "phonemes": ["AA", "R"],
+            "stress": 1,
+            "text": "our",
+            "word": 2
+          },
+          {
+            "phonemes": ["K", "OW", "D"],
+            "stress": 1,
+            "text": "code",
+            "word": 3
+          },
+          {
+            "phonemes": ["IH", "N"],
+            "stress": 0,
+            "text": "in",
+            "word": 4
+          },
+          {
+            "phonemes": ["S", "AY"],
+            "stress": 1,
+            "text": "side",
+            "word": 5
+          },
+          {
+            "phonemes": ["D", "W", "AO", "K"],
+            "stress": 2,
+            "text": "walk",
+            "word": 5
+          },
+          {
+            "phonemes": ["CH", "AA", "K"],
+            "stress": 1,
+            "text": "chalk",
+            "word": 6
+          },
+          {
+            "text": "rest",
+            "pause": "rest",
+            "stress": 0,
+            "phonemes": ["HH"]
+          },
+          {
+            "phonemes": ["W", "EH", "N"],
+            "stress": 1,
+            "text": "When",
+            "word": 7
+          },
+          {
+            "phonemes": ["IH", "T"],
+            "stress": 1,
+            "text": "it",
+            "word": 8
+          },
+          {
+            "phonemes": ["G", "AA", "T"],
+            "stress": 1,
+            "text": "got",
+            "word": 9
+          },
+          {
+            "phonemes": ["D", "AA", "R", "K"],
+            "stress": 1,
+            "text": "dark",
+            "word": 10
+          },
+          {
+            "phonemes": ["AA", "R"],
+            "stress": 1,
+            "text": "our",
+            "word": 11
+          },
+          {
+            "phonemes": ["L", "AE", "M", "P", "S"],
+            "stress": 1,
+            "text": "lamps",
+            "word": 12
+          },
+          {
+            "phonemes": ["K", "UH", "D"],
+            "stress": 1,
+            "text": "could",
+            "word": 13
+          },
+          {
+            "phonemes": ["T", "AO", "K"],
+            "stress": 1,
+            "text": "talk",
+            "word": 14
+          }
+        ]
+      }
+    },
+    {
+      "slot": 6,
+      "bpm": 120,
+      "length": 16,
+      "events": [
+        {
+          "t": 0.25,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 0
+        },
+        {
+          "t": 0.78,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 0.875,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 1
+        },
+        {
+          "t": 1.53,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 1.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 2
+        },
+        {
+          "t": 2.28,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 2.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 3
+        },
+        {
+          "t": 3.38,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 4
+        },
+        {
+          "t": 4.905,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 5,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 5
+        },
+        {
+          "t": 5.345,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 5.4399999999999995,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.81,
+          "syllable": 6
+        },
+        {
+          "t": 6.24,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 6.25,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 7
+        },
+        {
+          "t": 7.3,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 7.65,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.4,
+          "syllable": 8
+        },
+        {
+          "t": 7.970000000000001,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 8.5,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 9
+        },
+        {
+          "t": 8.905,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 9,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 10
+        },
+        {
+          "t": 9.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 9.75,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 11
+        },
+        {
+          "t": 10.53,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 10.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 12
+        },
+        {
+          "t": 11.42,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 12.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 13
+        },
+        {
+          "t": 12.865,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 12.875,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 14
+        },
+        {
+          "t": 13.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 13.75,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.81,
+          "syllable": 15
+        },
+        {
+          "t": 14.28,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 14.375,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 16
+        },
+        {
+          "t": 15.5,
+          "midi": 50,
+          "on": false
+        }
+      ],
+      "params": {
+        "voice_breath": 0,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_formant": 0,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 48,
+        "voice_vibrato": 8
+      },
+      "lyrics": {
+        "text": "My first night here, I lay awake. A lamp blinked twice across the street.",
+        "syllables": [
+          {
+            "phonemes": ["M", "AY"],
+            "stress": 1,
+            "text": "My",
+            "word": 0
+          },
+          {
+            "phonemes": ["F", "ER", "S", "T"],
+            "stress": 1,
+            "text": "first",
+            "word": 1
+          },
+          {
+            "phonemes": ["N", "AY", "T"],
+            "stress": 1,
+            "text": "night",
+            "word": 2
+          },
+          {
+            "phonemes": ["HH", "IY", "R"],
+            "stress": 1,
+            "text": "here",
+            "word": 3
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I",
+            "word": 4
+          },
+          {
+            "phonemes": ["L", "EY"],
+            "stress": 1,
+            "text": "lay",
+            "word": 5
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a",
+            "word": 6
+          },
+          {
+            "phonemes": ["W", "EY", "K"],
+            "stress": 1,
+            "text": "wake",
+            "word": 6
+          },
+          {
+            "text": "rest",
+            "pause": "rest",
+            "stress": 0,
+            "phonemes": ["HH"]
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "A",
+            "word": 7
+          },
+          {
+            "phonemes": ["L", "AE", "M", "P"],
+            "stress": 1,
+            "text": "lamp",
+            "word": 8
+          },
+          {
+            "phonemes": ["B", "L", "IH", "NG", "K", "T"],
+            "stress": 1,
+            "text": "blinked",
+            "word": 9
+          },
+          {
+            "phonemes": ["T", "W", "AY", "S"],
+            "stress": 1,
+            "text": "twice",
+            "word": 10
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "ac",
+            "word": 11
+          },
+          {
+            "phonemes": ["K", "R", "AO", "S"],
+            "stress": 1,
+            "text": "ross",
+            "word": 11
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the",
+            "word": 12
+          },
+          {
+            "phonemes": ["S", "T", "R", "IY", "T"],
+            "stress": 1,
+            "text": "street",
+            "word": 13
+          }
+        ]
+      }
+    },
+    {
+      "slot": 7,
+      "bpm": 120,
+      "length": 16,
+      "events": [
+        {
+          "t": 0.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 0
+        },
+        {
+          "t": 0.905,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 1,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 1
+        },
+        {
+          "t": 1.655,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 1.75,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 2
+        },
+        {
+          "t": 2.28,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 2.375,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 3
+        },
+        {
+          "t": 3.38,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.25,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 4
+        },
+        {
+          "t": 4.78,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 4.875,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 5
+        },
+        {
+          "t": 5.53,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 5.625,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 6
+        },
+        {
+          "t": 6.28,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 6.375,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 7
+        },
+        {
+          "t": 7.3,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 7.65,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.4,
+          "syllable": 8
+        },
+        {
+          "t": 7.970000000000001,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 8.25,
+          "midi": 47,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 9
+        },
+        {
+          "t": 8.78,
+          "midi": 47,
+          "on": false
+        },
+        {
+          "t": 8.875,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 10
+        },
+        {
+          "t": 9.53,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 9.625,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 11
+        },
+        {
+          "t": 10.28,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 10.375,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 12
+        },
+        {
+          "t": 11.42,
+          "midi": 55,
+          "on": false
+        },
+        {
+          "t": 12.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.98,
+          "syllable": 13
+        },
+        {
+          "t": 12.655,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 12.75,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 14
+        },
+        {
+          "t": 13.405,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 13.5,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 15
+        },
+        {
+          "t": 14.03,
+          "midi": 50,
+          "on": false
+        },
+        {
+          "t": 14.125,
+          "midi": 52,
+          "on": true,
+          "velocity": 0.94,
+          "syllable": 16
+        },
+        {
+          "t": 14.625,
+          "midi": 52,
+          "on": false
+        },
+        {
+          "t": 14.625,
+          "midi": 50,
+          "on": true,
+          "velocity": 0.84,
+          "syllable": 17
+        },
+        {
+          "t": 15.54,
+          "midi": 50,
+          "on": false
+        }
+      ],
+      "params": {
+        "voice_breath": 0,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_formant": 0,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 48,
+        "voice_vibrato": 8
+      },
+      "lyrics": {
+        "text": "Last night your light stayed on till two. I left mine on to sit with you.",
+        "syllables": [
+          {
+            "phonemes": ["L", "AE", "S", "T"],
+            "stress": 1,
+            "text": "Last",
+            "word": 0
+          },
+          {
+            "phonemes": ["N", "AY", "T"],
+            "stress": 1,
+            "text": "night",
+            "word": 1
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your",
+            "word": 2
+          },
+          {
+            "phonemes": ["L", "AY", "T"],
+            "stress": 1,
+            "text": "light",
+            "word": 3
+          },
+          {
+            "phonemes": ["S", "T", "EY", "D"],
+            "stress": 1,
+            "text": "stayed",
+            "word": 4
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on",
+            "word": 5
+          },
+          {
+            "phonemes": ["T", "IH", "L"],
+            "stress": 1,
+            "text": "till",
+            "word": 6
+          },
+          {
+            "phonemes": ["T", "UW"],
+            "stress": 1,
+            "text": "two",
+            "word": 7
+          },
+          {
+            "text": "rest",
+            "pause": "rest",
+            "stress": 0,
+            "phonemes": ["HH"]
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I",
+            "word": 8
+          },
+          {
+            "phonemes": ["L", "EH", "F", "T"],
+            "stress": 1,
+            "text": "left",
+            "word": 9
+          },
+          {
+            "phonemes": ["M", "AY", "N"],
+            "stress": 1,
+            "text": "mine",
+            "word": 10
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on",
+            "word": 11
+          },
+          {
+            "phonemes": ["T", "UW"],
+            "stress": 1,
+            "text": "to",
+            "word": 12
+          },
+          {
+            "phonemes": ["S", "IH", "T"],
+            "stress": 1,
+            "text": "sit",
+            "word": 13
+          },
+          {
+            "phonemes": ["W", "IH", "DH"],
+            "stress": 1,
+            "text": "with",
+            "word": 14
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you",
+            "word": 15
+          },
+          {
+            "phonemes": ["UW"],
+            "stress": 1,
+            "text": "—",
+            "word": 15
+          }
+        ]
+      }
+    }
+  ],
+  "synth": {
+    "osc1_wave": "sawtooth",
+    "osc1_level": 0.46,
+    "osc2_wave": "square",
+    "osc2_octave": 0,
+    "osc2_level": 0.17,
+    "osc2_detune": 3,
+    "sub_level": 0.22,
+    "attack": 0.004,
+    "decay": 0.14,
+    "sustain": 0.42,
+    "release": 0.05,
+    "filter_cutoff": 290,
+    "filter_env_amount": 2.4,
+    "filter_decay": 0.12,
+    "filter_sustain": 0.06,
+    "filter_resonance": 2,
+    "drive": 0.14,
+    "drive_mix": 0.24,
+    "volume": 0.8
+  },
+  "effects": {
+    "synth_reverb": 0.06,
+    "synth_delay": 0.03,
+    "delay_pingpong": true,
+    "delay_time": "1/8d",
+    "delay_feedback": 0.29,
+    "drums_reverb": 0.06,
+    "duck_amount": 0.2,
+    "duck_release": "1/8",
+    "comp_on": true,
+    "comp_amount": 0.35
+  },
+  "performance": {
+    "arp": "off",
+    "chord": "off",
+    "arp_rate": "1/16"
+  }
+}

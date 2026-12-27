@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import { SongStore } from '../../song.svelte.js'
+import { voiceOf } from '../../vocals/characters.js'
 import { EXAMPLES, getExample, listExamples } from './index.js'
 
 test('Midnight Arcade is an example with loops and an arrangement', () => {
@@ -57,4 +58,39 @@ test.each([
     t: 0
   })
   expect(loop?.events.filter((event) => !event.on).every((event) => !event.bend)).toBe(true)
+})
+
+test('Neon Relay keeps its four vocal parts aligned when opened', () => {
+  const example = getExample('neon-relay')
+  if (!example) throw new Error('Missing Neon Relay')
+  const store = new SongStore(example)
+  const vocals = store.loops.filter((loop) => loop?.lyrics)
+  expect(vocals).toHaveLength(4)
+  const lead = voiceOf(vocals[0]?.params ?? {})
+  expect(lead).toMatchObject({ voice_breath: 0, voice_size: 1 })
+  for (const loop of vocals) expect(voiceOf(loop?.params ?? {})).toEqual(lead)
+  const parts = vocals.flatMap((loop) => loop?.lyrics?.syllables ?? [])
+  expect(parts.some((s) => s.pause === 'breath')).toBe(false)
+  expect(parts.some((s) => s.pause === 'rest')).toBe(true)
+  expect(parts.some((s) => s.text === '—' && s.phonemes.join(' ') === 'UW')).toBe(true)
+  for (const loop of vocals) {
+    if (!loop?.lyrics) throw new Error('Missing vocal part')
+    expect(loop.events.filter((event) => event.on).map((event) => event.syllable)).toEqual(
+      loop.lyrics.syllables.map((_, index) => index)
+    )
+    expect(example.arrangement.some((section) => section.pads.includes(loop.slot))).toBe(true)
+  }
+})
+
+test('Neon Relay gives the chorus room for a single slow two-note melody', () => {
+  const song = getExample('neon-relay')
+  const hook = song?.loops.find((loop) => loop.slot === 4)
+  if (!hook?.lyrics || !song) throw new Error('Missing chorus')
+  const notes = hook.events.filter((e) => e.on && !hook.lyrics?.syllables[e.syllable ?? -1]?.pause)
+  expect(new Set(notes.map((n) => n.midi))).toEqual(new Set([50, 52]))
+  expect(notes.every((n, i) => i === 0 || n.t - (notes[i - 1]?.t ?? 0) >= 0.5)).toBe(true)
+  for (const section of song.arrangement.filter((s) => s.pads.includes(4))) {
+    expect(section.pads.filter((slot) => slot >= 4)).toEqual([4])
+    expect(section.bars).toBe(8)
+  }
 })
