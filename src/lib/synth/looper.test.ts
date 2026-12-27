@@ -830,3 +830,31 @@ test('a solo vocal waits for its attack, can be stopped during preparation and l
   expect(synth.calls.at(-1)).toEqual(['on', 60, 2.05])
   player.stop()
 })
+
+test('a saved vocal rest silences the pad and a breath still sings', () => {
+  const { clock, transport } = fakeAudio()
+  const synth = spySynth()
+  const player = createPlayer(
+    synth,
+    'pad:',
+    {
+      ...oneBar,
+      events: [
+        { midi: 60, on: true, syllable: 0, t: 0 },
+        { midi: 62, on: true, syllable: 1, t: 0.5 }
+      ],
+      lyrics: {
+        syllables: [
+          { pause: 'rest', phonemes: ['HH'], stress: 0, text: 'rest' },
+          { pause: 'breath', phonemes: ['HH'], stress: 0, text: 'breath' }
+        ],
+        text: 'oh'
+      }
+    },
+    transport
+  )
+  player.start(0)
+  clock.now = 0.5
+  player.tick()
+  expect(synth.calls.filter((c) => c[0] === 'on')).toEqual([['on', 62, 0.55]])
+})

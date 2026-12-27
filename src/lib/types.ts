@@ -240,7 +240,7 @@ export interface Lyrics {
 }
 
 // One syllable, with the part of the word it's written with.
-export type LyricSyllable = Syllable & { text: string }
+export type LyricSyllable = Syllable & { pause?: 'breath' | 'rest'; text: string; word?: number }
 
 // Offsets relative to a note's pitch; durations in beats in saved loops/editor notes.
 // Bend-in returns from its offset to pitch; bend-out reaches its offset at note-off.

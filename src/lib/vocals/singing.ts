@@ -26,6 +26,12 @@ export function planSinging(syllable: Syllable, duration: number): Segment[] {
   const most = held.length ? duration * CONSONANT_SHARE : duration
   const squeeze = Math.min(1, most / consonants)
   const hold = duration - Math.min(consonants, most)
+  // Joined syllables share the sustain across all vowel segments.
+  if (syllable.phonemes.filter(isVowel).length > 1)
+    return plan.map((s) => ({
+      ...s,
+      duration: held.includes(s) ? hold / held.length : s.duration * squeeze
+    }))
   const glide = held.length > 1 ? Math.min(GLIDE, hold / 2) : 0
   return plan.map((s) => {
     if (s === held[0]) return { ...s, duration: hold - glide }
