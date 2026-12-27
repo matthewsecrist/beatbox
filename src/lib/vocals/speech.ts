@@ -1,3 +1,4 @@
+import { DEFAULT_VOICE, ratios, type VoiceSettings } from './characters.js'
 import { type LyricToken, type Phoneme, type Syllable, VOWELS } from './lyrics.js'
 
 // A formant speech synthesizer: a buzz (voicing) and noise (breath) shaped by the
@@ -177,6 +178,7 @@ export interface Voicing {
   // The sounds it runs on from and into without a breath, which its ends bend towards.
   after?: Segment | undefined
   before?: Segment | undefined
+  character?: undefined | VoiceSettings
   // Hz at a time in seconds, in place of the segments' own pitches.
   pitchAt?: (time: number) => number
   // Seconds it rings on past its last segment.
@@ -390,8 +392,18 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const ease = (t: number) => t * t * (3 - 2 * t)
 
 // Renders a timeline to samples at SPEECH_RATE, peaking at PEAK.
-export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
-  const out = synthesize(plan)
+export function renderSpeech(
+  plan: Segment[],
+  character = DEFAULT_VOICE
+): Float32Array<ArrayBuffer> {
+  const out = synthesize(
+    plan.map((s) =>
+      s.phoneme && !isVowel(s.phoneme)
+        ? { ...s, duration: s.duration * character.voice_consonants }
+        : s
+    ),
+    { character }
+  )
   let peak = 0
   for (const x of out) peak = Math.max(peak, Math.abs(x))
   if (peak > 0) for (let i = 0; i < out.length; i++) out[i] = ((out[i] ?? 0) / peak) * PEAK
@@ -402,7 +414,7 @@ export function renderSpeech(plan: Segment[]): Float32Array<ArrayBuffer> {
 // same phrase always sounds (and tests) the same.
 export function synthesize(
   plan: Segment[],
-  { after, before: lead, pitchAt, tail = 0.04 }: Voicing = {}
+  { after, before: lead, character = DEFAULT_VOICE, pitchAt, tail = 0.04 }: Voicing = {}
 ): Float32Array<ArrayBuffer> {
   const last = plan.at(-1)
   if (!last) return new Float32Array(0)
@@ -434,6 +446,14 @@ export function synthesize(
 
   const frame = Math.round(FRAME * SPEECH_RATE)
   let seed = 1
+  // One shared tract and noise path keeps every attack sample-aligned. Only
+  // the excitation phases multiply, with no additional Web Audio voices.
+  const frequencies = ratios(character)
+  const phases = new Float64Array(frequencies.length)
+  const norm = 1 / Math.sqrt(frequencies.length)
+  const shift = 2 ** (character.voice_formant / 12)
+  const width = character.voice_transition / 1000
+  const air = character.voice_breath
   let phase = 0
   let index = 0
   let previous = 0
@@ -443,7 +463,8 @@ export function synthesize(
     const now = segments[index] ?? last
     const before = segments[index - 1] ?? lead
     const into = time - (ends[index] ?? 0) + now.duration
-    const tract = tractAt(now, before, segments[index + 1], into)
+    const tract = tractAt(now, before, segments[index + 1], into, width)
+    if (shift !== 1) for (let j = 0; j < 3; j++) tract[j] = (tract[j] ?? 0) * shift
     // Sung high, the mouth opens so its first resonance keeps up with the note.
     const sung = pitchAt && Math.min(pitchAt(time), SPEECH_RATE * 0.4)
     if (sung) tract[0] = Math.max(tract[0] ?? 0, sung)
@@ -455,8 +476,13 @@ export function synthesize(
     const breath = mix(before?.breath ?? 0, now.breath, t) * BREATH
     const nasal = mix(before?.nasal ?? 0, now.nasal, t)
     nasalZero.tune(NASAL_HZ + NASAL_NOTCH * nasal, 100)
+    const vibrato =
+      2 **
+      ((character.voice_vibrato * Math.sin(2 * Math.PI * 5.3 * time) * Math.min(1, time / 0.16)) /
+        1200)
     const step =
-      (sung ?? mix(before?.pitch ?? now.pitch, now.pitch, Math.min(1, into / 0.03))) / SPEECH_RATE
+      (vibrato * (sung ?? mix(before?.pitch ?? now.pitch, now.pitch, Math.min(1, into / 0.03)))) /
+      SPEECH_RATE
     const old = before?.noise ?? SILENT
     const colour = now.noise === SILENT ? old : now.noise
     low.tune(colour[0], colour[1])
@@ -475,15 +501,21 @@ export function synthesize(
       phase += step
       if (phase >= 1) phase -= 1
       const open = phase / OPEN
-      const buzz = open < 1 ? open * (2 - 3 * open) : 0
-      let x = buzz * voice + noise * breath
+      let buzz = open < 1 ? open * (2 - 3 * open) : 0
+      for (let j = 1; j < frequencies.length; j++) {
+        const next = ((phases[j] ?? 0) + Math.min(0.45, step * (frequencies[j] ?? 1))) % 1
+        phases[j] = next
+        const aperture = next / OPEN
+        if (aperture < 1) buzz += aperture * (2 - 3 * aperture)
+      }
+      let x = buzz * norm * voice * (1 - air) + noise * (breath + air * voice * 0.55)
       for (const filter of cascade) x = filter.next(x)
-      const bright = x - BRIGHT * previous
+      const bright = x - BRIGHT * character.voice_clarity * previous
       previous = x
       x = bright
       // Voiced hiss (Z, V) comes in pulses, with the vocal folds.
       const hiss = low.next(noise) * lowLevel + high.next(noise) * highLevel + noise * flat
-      x += hiss * HISS * (voice > 0.1 && open > 1 ? 0.5 : 1)
+      x += character.voice_clarity * hiss * HISS * (voice > 0.1 && open > 1 ? 0.5 : 1)
       out[i] = x
     }
   }
@@ -496,9 +528,10 @@ function tractAt(
   now: Segment,
   before: Segment | undefined,
   after: Segment | undefined,
-  into: number
+  into: number,
+  transition: number
 ): number[] {
-  const width = Math.min(now.duration / 2, now.firmness > 1 ? 0.035 : 0.065)
+  const width = Math.min(now.duration / 2, now.firmness > 1 ? transition * (35 / 65) : transition)
   const pull = (other: Segment | undefined, distance: number) => {
     if (!other || distance >= width) return 0
     const sum = now.firmness + other.firmness

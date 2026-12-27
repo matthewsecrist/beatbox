@@ -7,6 +7,7 @@
   import { getContext } from './audio.js'
   import { effects } from './effects.js'
   import { lyricSyllables } from './vocals/alignment.js'
+  import { voiceOf, type VoiceSettings } from './vocals/characters.js'
   import { divide, laneWords, movePart, pronunciation, replaceParts } from './vocals/lane.js'
   import { convertLyrics } from './vocals/lyrics.js'
   import { createSpeaker } from './vocals/speaker.js'
@@ -15,13 +16,15 @@
     index,
     label,
     lyrics,
-    notes
+    notes,
+    sound
   }: {
     change: (notes: Note[], parts: LyricSyllable[], index: number) => void
     index: number
     label: (midi: number) => string
     lyrics: Lyrics
     notes: Note[]
+    sound: Partial<VoiceSettings>
   } = $props()
   const parts = $derived(laneWords(lyrics))
   const part = $derived(parts[index])
@@ -185,7 +188,7 @@
               if (speaking) speaker.stop()
               else if (word && phones.trim())
                 void speaker
-                  .speak(word, 0.7, phones)
+                  .speak(word, 0.7, phones, voiceOf(sound))
                   .catch(() => (message = 'Check the pronunciation and stress digits'))
             }}>{speaking ? 'Stop' : 'Preview word'}</button
           >

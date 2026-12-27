@@ -1,4 +1,5 @@
 import type { Vowel } from './synth/formants.js'
+import type { VoiceSettings } from './vocals/characters.js'
 import type { Syllable } from './vocals/lyrics.js'
 // Shapes shared by the instruments, the page and the server.
 
@@ -319,7 +320,7 @@ export interface StateDetail {
 // A step's parameter locks.
 export type StepLocks = Pick<DrumStep, 'decay' | 'tune'>
 
-export interface SynthParams {
+export interface SynthParams extends VoiceSettings {
   attack: number
   decay: number
   // Distortion before the filter, 0-1; 0 = clean. `drive_mix` blends the clean

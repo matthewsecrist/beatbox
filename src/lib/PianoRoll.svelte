@@ -709,6 +709,7 @@
       </ol>
       {#if applied && loop.lyrics && activePart >= 0}
         {#key activePart}<LyricEditor
+            sound={loop.params}
             lyrics={loop.lyrics}
             notes={view.notes}
             index={activePart}

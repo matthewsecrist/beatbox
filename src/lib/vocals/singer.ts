@@ -53,7 +53,7 @@ export function createSinger<Key>(): Singer<Key> {
   const pending = new Map<string, Promise<AudioBuffer | null>>()
   async function prepare(
     ctx: BaseAudioContext,
-    { after, before, phonemes, stress }: SungSyllable,
+    { after, before, character, phonemes, stress }: SungSyllable,
     midi: number,
     duration: number,
     bend?: NoteBend
@@ -62,7 +62,7 @@ export function createSinger<Key>(): Singer<Key> {
     // Parsing also strips reactive proxies before structured cloning for the worker.
     const id = JSON.stringify(
       [
-        { after, before, phonemes, stress },
+        { after, before, character, phonemes, stress },
         midi,
         Math.max(0.001, Math.round(duration * 1000) / 1000),
         ...(bend ? [bend] : [])

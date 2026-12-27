@@ -282,6 +282,17 @@ export const HELP = {
   unison_drift:
     'Let each copy wander slowly in pitch, like different players holding one note. Measured in cents. Use at least two unison voices. Zero keeps the tuning steady.',
   unison_width: 'Spread the copies from left to right. At zero they all play in the centre.',
+  voice_breath: 'Blend air into the buzz. At the top only breath and consonants remain.',
+  voice_clarity: 'Make hiss and crisp consonants stand out over the pitched sound.',
+  voice_consonants:
+    'Stretch the consonants around a sung vowel. Short notes always leave room for the vowel.',
+  voice_formant:
+    'Change the size of the robot’s mouth without moving the note. Higher sounds smaller.',
+  voice_harmony:
+    'Every second singer sings this many semitones from the melody. Try +7 for a fifth or −12 for a low octave. Choosing an interval adds a second singer if needed.',
+  voice_size: 'One solo singer or up to six layered voices. The singers share each word’s timing.',
+  voice_transition: 'How long the mouth takes to blend neighbouring sounds. Zero makes hard edges.',
+  voice_vibrato: 'A gentle pitch wave that grows on longer notes. 100 cents is a semitone.',
   volume: 'How loud the synth is overall, loops included.'
 } as const
 

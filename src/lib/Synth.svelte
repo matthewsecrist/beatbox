@@ -41,6 +41,7 @@
   import { createPlayer, createRecorder } from './synth/looper.js'
   import Tabs from './Tabs.svelte'
   import { transport } from './transport.js'
+  import { INTERVALS, MAX_SINGERS, type VoiceSettings } from './vocals/characters.js'
   import Voice from './Voice.svelte'
 
   // Synth settings and loops live in the song store (and its undo history); this
@@ -1329,7 +1330,51 @@
           {@render panel('Reverb', room, 'sound_reverb')}
         </div>
       {:else if tab === 'voice'}
-        <Voice level={params.volume} bind:text={voiceText} />
+        <Voice
+          level={params.volume}
+          bind:text={voiceText}
+          sound={edited}
+          locked={store.readOnly}
+          apply={(voice: VoiceSettings) => store.setParams({ ...edited, ...voice }, soundPad)}
+        />
+        <div
+          id="voice-controls"
+          class="grid gap-4 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {@render slider('voice_clarity', 'Clarity', 0.5, 1.5, 0.01, fmtPct, 1)}
+          {@render slider('voice_breath', 'Breath', 0, 1, 0.01, fmtPct, 0)}
+          {@render slider('voice_vibrato', 'Vibrato', 0, 60, 1, fmtVibrato, 0)}
+          {@render slider('voice_formant', 'Formant shift', -6, 6, 0.5, fmtSemis, 0)}
+          {@render slider('voice_transition', 'Transition time', 0, 120, 1, (v) => v + ' ms', 65)}
+          {@render slider('voice_consonants', 'Consonant duration', 0.5, 2, 0.05, fmtPct, 1)}
+          {@render slider('voice_size', 'Choir size', 1, MAX_SINGERS, 1, String, 1)}
+          <label class="space-y-1 text-xs text-zinc-400">
+            <span class="flex items-center gap-1 uppercase"
+              >Harmony {@render info('voice_harmony', 'Harmony')}</span
+            >
+            <select
+              id="synth-voice_harmony"
+              class={select}
+              disabled={store.readOnly}
+              value={edited.voice_harmony}
+              onchange={(e) => {
+                const voice_harmony = Number(e.currentTarget.value)
+                store.setParams(
+                  {
+                    ...edited,
+                    voice_harmony,
+                    voice_size: voice_harmony ? Math.max(2, edited.voice_size) : edited.voice_size
+                  },
+                  soundPad
+                )
+              }}
+            >
+              {#each INTERVALS as step (step)}
+                <option value={step}>{step ? fmtSemis(step) : 'Unison'}</option>
+              {/each}
+            </select>
+          </label>
+        </div>
       {:else}
         <div class="space-y-4">
           <div id="synth-sound-mix">

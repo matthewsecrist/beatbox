@@ -17,6 +17,8 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
   a multi-mode filter with its own envelope, two tempo-syncable LFOs, glide, a pitch
   envelope and per-sound FX, with factory presets and your own.
 - **Robot voice**: type words and hear a synthesized robot speak them, or sing them on a loop's notes.
+  Open a pad, then select Voice to audition five characters and set harmony for up to six singers.
+  Presets keep the voice settings. Words and edited pronunciations stay on the pad.
 - **Drum machine**: six core tracks and eight percussion tracks, patterns A–H of
   1–4 bars with fills, triplet grids, per-track lengths (polymeter), Euclidean
   rhythms, swing, humanize, per-step velocity, chance, ratchets and parameter locks,

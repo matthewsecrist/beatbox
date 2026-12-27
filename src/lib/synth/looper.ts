@@ -3,6 +3,7 @@ import type { Loop, LoopEvent, NoteBend } from '../types.js'
 import type { SungSyllable } from '../vocals/singing.js'
 import type { Synth } from './engine.js'
 
+import { voiceOf } from '../vocals/characters.js'
 import { bendDurations } from './notes.js'
 
 // Loop recording/playback on the shared transport's beat grid. Notes are
@@ -163,6 +164,11 @@ export function createPlayer(
   let warmTempo = 0
   let starting = 0
   let generation = 0
+  function withVoice(sung: SungSyllable): SungSyllable {
+    return Object.keys(loop.params).some((k) => k.startsWith('voice_'))
+      ? { ...sung, character: voiceOf(loop.params) }
+      : sung
+  }
   function warm(cycle: number, phase: number, limit: number) {
     const jobs: Promise<unknown>[] = []
     if (!loop.lyrics || !synth.prepareSung) return jobs
@@ -171,7 +177,9 @@ export function createPlayer(
       if (!event.sung || event.beat < phase) continue
       if (cycle + event.beat >= limit || transport.timeAt(cycle + event.beat) > from + 2) break
       const { bend, duration } = timingFor(event, cycle, limit)
-      jobs.push(synth.prepareSung(event.sung, event.midi, duration, bend).catch(() => null))
+      jobs.push(
+        synth.prepareSung(withVoice(event.sung), event.midi, duration, bend).catch(() => null)
+      )
     }
     return jobs
   }
@@ -218,6 +226,7 @@ export function createPlayer(
       const onceChanged = !!next.once !== !!loop.once
       loop = next
       if (sameNotes) {
+        warmUntil = -Infinity
         if (onceChanged && playing) {
           shotEnd = next.once ? cycleEnd() : Infinity
           setEnd()
@@ -339,7 +348,16 @@ export function createPlayer(
       const key = prefix + e.midi
       if (e.on && !e.rest) {
         const { bend, duration } = timingFor(e, cycleStart, endBeat)
-        synth.noteOn(e.midi, at, key, loop.params, e.velocity, bend, duration, e.sung)
+        synth.noteOn(
+          e.midi,
+          at,
+          key,
+          loop.params,
+          e.velocity,
+          bend,
+          duration,
+          e.sung && withVoice(e.sung)
+        )
         sounding.add(key)
       } else {
         synth.noteOff(key, at)
