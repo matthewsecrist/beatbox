@@ -1,4 +1,5 @@
 import type { Vowel } from './synth/formants.js'
+import type { TableSettings } from './synth/wavetable_dsp.js'
 import type { VoiceSettings } from './vocals/characters.js'
 import type { Syllable } from './vocals/lyrics.js'
 // Shapes shared by the instruments, the page and the server.
@@ -200,7 +201,7 @@ export type LfoNote = `1/${1 | 2 | 4 | 8 | 16 | 32}${'' | 'd' | 't'}`
 
 // What the synth's LFO modulates: filter cutoff (wobble), pitch (vibrato), vowel morph or
 // level (tremolo).
-export type LfoTarget = 'amp' | 'filter' | 'morph' | 'pitch'
+export type LfoTarget = 'amp' | 'filter' | 'morph' | 'pitch' | 'table1' | 'table2'
 
 // One recorded loop pad.
 export interface Loop {
@@ -320,7 +321,7 @@ export interface StateDetail {
 // A step's parameter locks.
 export type StepLocks = Pick<DrumStep, 'decay' | 'tune'>
 
-export interface SynthParams extends VoiceSettings {
+export interface SynthParams extends TableSettings, VoiceSettings {
   attack: number
   decay: number
   // Distortion before the filter, 0-1; 0 = clean. `drive_mix` blends the clean

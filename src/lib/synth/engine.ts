@@ -21,10 +21,13 @@ import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
 import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js'
+import { createTable, prepareTables, type TableSource } from './wavetable.js'
+import { DEFAULT_TABLES } from './wavetable_dsp.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
   ...DEFAULT_VOICE,
+  ...DEFAULT_TABLES,
   ...DEFAULT_FORMANTS,
   attack: 0.01,
   decay: 0.3,
@@ -94,7 +97,14 @@ export const DEFAULT_PARAMS: SynthParams = {
 }
 
 // Deepest LFO per target: octaves of cutoff, cents of pitch, share of level or vowel range.
-export const LFO_DEPTH_MAX: Record<LfoTarget, number> = { amp: 1, filter: 4, morph: 1, pitch: 100 }
+export const LFO_DEPTH_MAX: Record<LfoTarget, number> = {
+  amp: 1,
+  filter: 4,
+  morph: 1,
+  pitch: 100,
+  table1: 1,
+  table2: 1
+}
 
 // Synced LFO note values, slowest first.
 export const LFO_NOTES: LfoNote[] = [1, 2, 4, 8, 16, 32].flatMap((d) => [
@@ -136,7 +146,8 @@ function filterQ(p: SynthParams): number {
 // down from full level, so full depth dips to silence.
 function lfoSwing(p: SynthParams, n: 1 | 2): number {
   const { depth, target } = lfoParams(p, n)
-  if (target === 'morph') return Math.min(1, Math.max(0, depth)) / 2
+  if (target === 'table1' || target === 'table2' || target === 'morph')
+    return Math.min(1, Math.max(0, depth)) / 2
   return target === 'filter' ? depth * 1200 : target === 'pitch' ? depth : depth / 2
 }
 
@@ -444,7 +455,7 @@ interface Voice {
   peak: number
   pluck: null | PluckSource
   release: number
-  srcs: AudioScheduledSourceNode[]
+  srcs: (AudioScheduledSourceNode | TableSource)[]
   // The sub oscillator and its level; null when the note started without one.
   sub: null | { gain: GainNode; osc: OscillatorNode }
   sustain: number
@@ -470,7 +481,7 @@ const freq = (midi: number, octave: number): number => 440 * 2 ** ((midi - 69) /
 interface Layer {
   pan: null | StereoPannerNode
   position: number
-  tones: { gain: GainNode; id: 1 | 2; osc: OscillatorNode }[]
+  tones: { gain: GainNode; id: 1 | 2; osc: OscillatorNode | TableSource }[]
 }
 
 type OscId = 1 | 2 | 'sub'
@@ -600,7 +611,7 @@ export function createSynth(
   // `from` (a MIDI note) slides the pitch from there over `glide` seconds.
   function applyOsc(
     t: number,
-    osc: OscillatorNode,
+    osc: OscillatorNode | TableSource,
     gain: GainNode,
     n: OscId,
     midi: number,
@@ -614,7 +625,13 @@ export function createSynth(
     const { octave, wave } = spec
     const detune = spec.detune + offset
     const level = spec.level * scale
-    osc.type = wave
+    if ('position' in osc) {
+      if (n !== 'sub') {
+        const value = p[`osc${n}_position`]
+        if (smooth) osc.position.setTargetAtTime(value, t, 0.012)
+        else osc.position.value = value
+      }
+    } else osc.type = wave
     const f = freq(midi, octave)
     if (smooth) {
       osc.frequency.setTargetAtTime(f, t, 0.01)
@@ -699,7 +716,11 @@ export function createSynth(
     lfo.target = target
     if (target === 'filter') lfo.depth.connect(v.filter.detune)
     else if (target === 'amp') lfo.depth.connect(v.trem.gain)
-    else if (target === 'morph') {
+    else if (target === 'table1' || target === 'table2') {
+      for (const layer of v.layers)
+        for (const { id, osc } of layer.tones)
+          if (target === `table${id}` && 'position' in osc) lfo.depth.connect(osc.position)
+    } else if (target === 'morph') {
       if (v.formants) lfo.depth.connect(v.formants.morph)
     } else {
       if (v.pluck) lfo.depth.connect(v.pluck.detune)
@@ -796,7 +817,9 @@ export function createSynth(
         pan.connect(drive.level)
       }
       const tones = ([1, 2] as const).map((id) => {
-        const osc = ctx.createOscillator()
+        const table =
+          p[`osc${id}_mode`] === 'wavetable' ? createTable(ctx, p[`osc${id}_bank`], t) : null
+        const osc = table ?? ctx.createOscillator()
         const gain = ctx.createGain()
         osc.connect(gain).connect(pan ?? drive.level)
         return { gain, id, osc }
@@ -871,7 +894,7 @@ export function createSynth(
     // The pitch envelope: an offset on the oscillators' detune, falling in a
     // straight line of cents (a curve in pitch) from the amount to nothing.
     // Pitch LFOs and glide work on top of it.
-    const srcs: AudioScheduledSourceNode[] = layers.flatMap((layer) =>
+    const srcs: (AudioScheduledSourceNode | TableSource)[] = layers.flatMap((layer) =>
       layer.tones.map((tone) => tone.osc)
     )
     if (sub) srcs.push(sub.osc)
@@ -967,7 +990,7 @@ export function createSynth(
     const first = layers[0]?.tones[0]?.osc
     if (first) first.onended = cleanup
     if (pluck) pluck.onended = cleanup
-    for (const s of srcs) s.start(t)
+    for (const s of srcs) if ('start' in s) s.start(t)
     updateDrift(ctx, v, p, t, false)
     if (hiss) {
       // From a random point in the shared second, so notes played together don't
@@ -1186,7 +1209,10 @@ export function createSynth(
     now,
     prepareSung: (sung, midi, duration, bend) =>
       singer.prepare(ensureContext().ctx, sung, midi, duration, bend),
-    ready: async () => preparePluck(ensureContext().ctx),
+    ready: async () => {
+      const context = ensureContext().ctx
+      await Promise.all([preparePluck(context), prepareTables(context).catch(() => undefined)])
+    },
     setOwnParams,
     setParams,
     setTempo,

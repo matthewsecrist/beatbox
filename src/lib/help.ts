@@ -137,7 +137,7 @@ export const HELP = {
   lfo_sync:
     "Hz sets the wobble's speed by itself. Sync locks it to the song's beat instead, so it speeds up and slows down with the tempo (and a section's own tempo): the way a dubstep wobble or a gated pad keeps in time.",
   lfo_target:
-    'What the LFO moves. Filter makes a "wub wub" wobble. Pitch makes the note wave up and down, like a singer\'s vibrato. Amp makes the volume pulse, like a tremolo. Morph moves between vowels when Mix is up on the Filter tab.',
+    'What the LFO moves. Filter makes a "wub wub" wobble. Pitch makes the note wave up and down, like a singer\'s vibrato. Amp makes the volume pulse, like a tremolo. Morph moves between vowels when Mix is up on the Filter tab. Scan 1 and Scan 2 move wavetable position on oscillator 1 or 2.',
   master_crush:
     'How crunchy the whole-song bitcrusher is: 12-bit is a light, gritty edge, 2-bit a harsh buzz, like an old game console or a cheap sampler. Mix sets how much of it you hear.',
   master_crush_mix:
@@ -146,11 +146,17 @@ export const HELP = {
     "A DJ filter on the whole song. Slide left and the sound gets darker and more muffled, as if it's coming through a wall, until only the bass is left; slide right and the bass drains away, leaving it thin and tinny. Sweep it slowly for build-ups and breakdowns, and drag it back to the middle (off) for the drop.",
   noise_level:
     'Mixes in white noise: the "shhh" of a radio between stations. A little adds breath to a flute or air to a pad; a lot makes wind, sweeps and risers. With the oscillators turned down and a short envelope, it plays hi-hats on the keys.',
+  osc_bank:
+    'Choose a set of shapes for the next note. Try Glass for clear overtones or Growl for a rough bass.',
   osc_detune:
     'Pushes this oscillator a tiny bit out of tune. When the two oscillators are slightly apart, they rub against each other and sound thick and shimmery, like a choir instead of one singer.',
   osc_level: 'How loud this oscillator is. Turn one all the way down to hear the other on its own.',
+  osc_mode:
+    'Classic plays one standard wave. Wavetable blends a family of waves. Source and bank changes start with the next note.',
   osc_octave:
     'Moves this oscillator up or down by whole octaves. An octave up is the same note but higher, like a kid singing along with a grown-up.',
+  osc_position:
+    'Slide through the waves as a note plays. The picture shows the starting shape. On the Mod tab, Scan 1 or Scan 2 moves the matching oscillator around this position.',
   osc_wave:
     'The shape of the vibration, which changes the character of the sound. Sine is soft and pure, like a whistle. Tri (triangle) is a bit brighter, like a flute. Saw is buzzy and bold, like a trumpet or a big synth. Square is hollow and beepy, like an old video game.',
   pad_once:

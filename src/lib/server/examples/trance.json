@@ -2478,9 +2478,9 @@
         "filter_sustain": 0.5,
         "glide": 0,
         "glide_mode": "legato",
-        "lfo1_depth": 0.15,
-        "lfo1_rate": 5.5,
-        "lfo1_target": "filter",
+        "lfo1_depth": 0.65,
+        "lfo1_rate": 0.25,
+        "lfo1_target": "table2",
         "lfo2_depth": 8,
         "lfo2_rate": 5.5,
         "lfo2_target": "pitch",
@@ -2497,7 +2497,10 @@
         "osc2_octave": 0,
         "osc2_wave": "sawtooth",
         "release": 1.2,
-        "sustain": 0.85
+        "sustain": 0.85,
+        "osc2_mode": "wavetable",
+        "osc2_bank": "glass",
+        "osc2_position": 0.44
       },
       "slot": 2
     },

@@ -101,14 +101,16 @@ function fakeAudio() {
   }
   // `clock` is the same context, to move its time.
   class Worklet {
-    constructor() {
-      const pluck = node('pluck')
+    constructor(_ctx: BaseAudioContext, name: string) {
+      const pluck = node(name === 'beatbox-wavetable' ? 'table' : 'pluck')
       Object.assign(this, pluck, {
         parameters: new Map([
           ['brightness', param('pluck.brightness')],
           ['decay', param('pluck.decay')],
           ['detune', pluck.detune],
-          ['frequency', pluck.frequency]
+          ['frequency', pluck.frequency],
+          ['gate', pluck.offset],
+          ['position', pluck.gain]
         ]),
         port: { close: vi.fn(), onmessage: null, postMessage: vi.fn() }
       })
@@ -1193,4 +1195,58 @@ test('drift can start on held unison and releases alongside pitch modulation', (
   synth.close()
   expect(targets?.outputs).toHaveLength(0)
   expect(source?.outputs).toHaveLength(0)
+})
+
+test('wavetable scan targets are independent, smoothed and share the 16-note budget', async () => {
+  const { ctx, nodes, Worklet } = fakeAudio()
+  vi.stubGlobal('AudioWorkletNode', Worklet)
+  const synth = createSynth(
+    {
+      lfo1_depth: 0.8,
+      lfo1_rate: 1,
+      lfo1_target: 'table2',
+      lfo2_depth: 0.4,
+      lfo2_rate: 1,
+      lfo2_target: 'table1',
+      osc1_mode: 'wavetable',
+      osc2_mode: 'wavetable'
+    },
+    () => ctx
+  )
+  try {
+    await synth.ready()
+    synth.noteOn(60)
+    const [a, b] = nodes.filter((n) => n.kind === 'table')
+    if (!a || !b) throw new Error('Missing table')
+    expect(modulationAt(nodes, a.gain, 0.25)).toBeCloseTo(0.2)
+    expect(modulationAt(nodes, b.gain, 0.25)).toBeCloseTo(0.4)
+    synth.setParams({ osc1_position: 0.87 })
+    expect(a.gain.setTargetAtTime).toHaveBeenCalledWith(0.87, 0, 0.012)
+    for (let i = 1; i < 20; i++) synth.noteOn(60 + i)
+    expect(synth.voiceCounts().held).toBe(16)
+    expect(a.offset.setValueAtTime).toHaveBeenCalled()
+  } finally {
+    synth.close()
+    vi.unstubAllGlobals()
+  }
+})
+
+test('a failed table module leaves the classic fallback and plucked string playable', async () => {
+  const { ctx, nodes, Worklet } = fakeAudio()
+  vi.stubGlobal('AudioWorkletNode', Worklet)
+  vi.spyOn(ctx.audioWorklet, 'addModule')
+    .mockResolvedValueOnce(undefined)
+    .mockRejectedValueOnce(new Error('unavailable'))
+  const synth = createSynth({ osc1_mode: 'wavetable' }, () => ctx)
+  try {
+    await synth.ready()
+    synth.noteOn(60)
+    expect(nodes.filter((n) => n.kind === 'osc')).toHaveLength(2)
+    synth.setParams({ sound_mode: 'pluck' })
+    synth.noteOn(62)
+    expect(nodes.some((n) => n.kind === 'pluck')).toBe(true)
+  } finally {
+    synth.close()
+    vi.unstubAllGlobals()
+  }
 })

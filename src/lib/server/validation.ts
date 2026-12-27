@@ -6,12 +6,16 @@ import { lane } from '../automation.js'
 import { INSTRUMENT_IDS } from '../drums/kits.js'
 import { LFO_NOTES } from '../synth/engine.js'
 import { VOWELS } from '../synth/formants.js'
+import { type Bank, BANKS } from '../synth/wavetable_dsp.js'
 import { MAX_LYRICS_CHARS, MAX_PHONEMES, MAX_SYLLABLES } from '../vocals/alignment.js'
 import { INTERVALS, MAX_SINGERS } from '../vocals/characters.js'
 import { CONSONANTS, VOWELS as VOWEL_PHONEMES } from '../vocals/lyrics.js'
 
+const bank = z.enum(Object.keys(BANKS) as Bank[])
+const mode = z.enum(['classic', 'wavetable'])
+const position = z.number().min(0).max(1)
 const wave = z.enum(['sawtooth', 'sine', 'square', 'triangle'])
-const lfoTarget = z.enum(['amp', 'filter', 'pitch', 'morph'])
+const lfoTarget = z.enum(['amp', 'filter', 'pitch', 'morph', 'table1', 'table2'])
 const lfoNote = z.enum(LFO_NOTES)
 const delayTime = z.enum(['1/2', '1/4', '1/4d', '1/8', '1/8d', '1/8t', '1/16'])
 
@@ -61,13 +65,19 @@ const params = z.object({
   lfo2_sync: z.boolean().exactOptional(),
   lfo2_target: lfoTarget.exactOptional(),
   noise_level: z.number().min(0).max(1).exactOptional(),
+  osc1_bank: bank.exactOptional(),
   osc1_detune: z.number().exactOptional(),
   osc1_level: z.number().exactOptional(),
+  osc1_mode: mode.exactOptional(),
   osc1_octave: z.number().exactOptional(),
+  osc1_position: position.exactOptional(),
   osc1_wave: wave.exactOptional(),
+  osc2_bank: bank.exactOptional(),
   osc2_detune: z.number().exactOptional(),
   osc2_level: z.number().exactOptional(),
+  osc2_mode: mode.exactOptional(),
   osc2_octave: z.number().exactOptional(),
+  osc2_position: position.exactOptional(),
   osc2_wave: wave.exactOptional(),
   pan,
   pitch_env_amount: z.number().min(-48).max(48).exactOptional(),

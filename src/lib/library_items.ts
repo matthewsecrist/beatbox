@@ -35,7 +35,7 @@ export interface LoopSpec {
   beatsPerBar?: BeatsPerBar
   bends?: Record<number, NoteBend>
   genre: string
-  instrument: 'Arp' | 'Bass' | 'Choir' | 'Chords' | 'Lead' | 'Strings' | 'Vocal'
+  instrument: 'Arp' | 'Bass' | 'Choir' | 'Chords' | 'Lead' | 'Pad' | 'Strings' | 'Vocal'
   lyrics?: { syllables: [text: string, pronunciation: string][]; text: string }
   name: string
   score: string
@@ -43,6 +43,20 @@ export interface LoopSpec {
 }
 
 export const LOOP_SPECS: LoopSpec[] = [
+  {
+    genre: 'Trance',
+    instrument: 'Pad',
+    name: 'Prism Tide',
+    score: 'D3+A3+E4 - - - - - - - - - - - - - - - | F3+C4+G4 - - - - - - - - - - - - - - -',
+    sound: 'Prism Pad'
+  },
+  {
+    genre: 'Dubstep',
+    instrument: 'Bass',
+    name: 'Gravel Steps',
+    score: 'D2 - - . . D2 - - F2 - . A1 - - . .',
+    sound: 'Gravel Bass'
+  },
   // Afrobeat
   {
     genre: 'Afrobeat',
