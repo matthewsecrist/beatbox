@@ -1,4 +1,5 @@
 import type { NoteBend } from '../types.js'
+import type { VoiceSettings } from './characters.js'
 import type { Syllable } from './lyrics.js'
 
 import { bendDurations } from '../synth/notes.js'
@@ -8,7 +9,11 @@ import { isVowel, planSyllable, type Segment, SPEECH_RATE, STOPS, synthesize } f
 // the length they're spoken with and the vowel holds for the rest of the note.
 
 // A syllable to sing, and the ones sung straight before and after it (no rest between).
-export type SungSyllable = Syllable & { after?: Syllable; before?: Syllable }
+export type SungSyllable = Syllable & {
+  after?: Syllable
+  before?: Syllable
+  character?: VoiceSettings
+}
 
 // Most of a note its consonants may take: they're squeezed to fit a short one.
 const CONSONANT_SHARE = 0.4
@@ -18,13 +23,13 @@ const PEAK = 0.95
 const CROSSFADE = 0.012 // s, between syllables that run together
 
 // The syllable's timeline, exactly `duration` seconds long unless it's a lone stop.
-export function planSinging(syllable: Syllable, duration: number): Segment[] {
+export function planSinging(syllable: Syllable, duration: number, consonantScale = 1): Segment[] {
   const plan = planSyllable(syllable)
   const held = heldSegments(plan)
   const total = (segments: Segment[]) => segments.reduce((sum, s) => sum + s.duration, 0)
-  const consonants = total(plan) - total(held)
+  const consonants = (total(plan) - total(held)) * consonantScale
   const most = held.length ? duration * CONSONANT_SHARE : duration
-  const squeeze = Math.min(1, most / consonants)
+  const squeeze = consonantScale * Math.min(1, most / consonants)
   const hold = duration - Math.min(consonants, most)
   // Joined syllables share the sustain across all vowel segments.
   if (syllable.phonemes.filter(isVowel).length > 1)
@@ -42,15 +47,16 @@ export function planSinging(syllable: Syllable, duration: number): Segment[] {
 // Samples at SPEECH_RATE. They ring on a little past `duration`: into the next
 // syllable when there is one, or to a close.
 export function renderSung(
-  { after, before, ...syllable }: SungSyllable,
+  { after, before, character, ...syllable }: SungSyllable,
   midi: number,
   duration: number,
   bend?: NoteBend
 ): Float32Array<ArrayBuffer> {
-  const plan = planSinging(syllable, duration)
+  const plan = planSinging(syllable, duration, character?.voice_consonants)
   const out = synthesize(plan, {
     after: after && planSyllable(after)[0],
     before: before && planSyllable(before).at(-1),
+    character,
     pitchAt: sungPitch(midi, duration, bend),
     tail: after ? CROSSFADE * 1.5 : 0.05
   })

@@ -7,6 +7,7 @@ import { INSTRUMENT_IDS } from '../drums/kits.js'
 import { LFO_NOTES } from '../synth/engine.js'
 import { VOWELS } from '../synth/formants.js'
 import { MAX_LYRICS_CHARS, MAX_PHONEMES, MAX_SYLLABLES } from '../vocals/alignment.js'
+import { INTERVALS, MAX_SINGERS } from '../vocals/characters.js'
 import { CONSONANTS, VOWELS as VOWEL_PHONEMES } from '../vocals/lyrics.js'
 
 const wave = z.enum(['sawtooth', 'sine', 'square', 'triangle'])
@@ -81,6 +82,14 @@ const params = z.object({
   unison_detune: z.number().min(0).max(50).exactOptional(),
   unison_drift: z.number().min(0).max(15).exactOptional(),
   unison_width: z.number().min(0).max(1).exactOptional(),
+  voice_breath: z.number().min(0).max(1).exactOptional(),
+  voice_clarity: z.number().min(0.5).max(1.5).exactOptional(),
+  voice_consonants: z.number().min(0.5).max(2).exactOptional(),
+  voice_formant: z.number().min(-6).max(6).exactOptional(),
+  voice_harmony: z.literal(INTERVALS).exactOptional(),
+  voice_size: z.int().min(1).max(MAX_SINGERS).exactOptional(),
+  voice_transition: z.number().min(0).max(120).exactOptional(),
+  voice_vibrato: z.number().min(0).max(60).exactOptional(),
   volume: z.number().exactOptional()
 })
 

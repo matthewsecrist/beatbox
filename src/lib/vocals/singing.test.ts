@@ -2,13 +2,14 @@ import { expect, test, vi } from 'vitest'
 
 import type { Loop } from '../types.js'
 
-import { songSchema } from '../server/validation.js'
+import { presetSchema, songSchema } from '../server/validation.js'
 import { SongStore } from '../song.svelte.js'
-import { createSynth } from '../synth/engine.js'
+import { createSynth, DEFAULT_PARAMS } from '../synth/engine.js'
 import { createPlayer, type Player } from '../synth/looper.js'
 import { loopFromNotes, newNoteId, type Note, notesFromLoop } from '../synth/notes.js'
 import { createTransport } from '../transport.js'
 import { alignLyrics, lyricSyllables, singNotes } from './alignment.js'
+import { CHARACTERS, DEFAULT_VOICE, MAX_SINGERS, ratios, voiceOf } from './characters.js'
 import { convertLyrics, type Phoneme, type Syllable } from './lyrics.js'
 import { planSinging, renderSung, sungPitch } from './singing.js'
 import { isVowel, type Segment, SPEECH_RATE } from './speech.js'
@@ -290,4 +291,68 @@ test('saving refuses words that are malformed, too long or refer to a missing sy
   expect(songSchema.safeParse({ loops: [silent], name: 'Robot' }).success).toBe(false)
   const plain = { ...silent, events: loop.events.map(({ midi, on, t }) => ({ midi, on, t })) }
   expect(songSchema.parse({ loops: [plain], name: 'Robot' }).loops).toStrictEqual([plain])
+})
+
+test('voice characters keep the clock, normalize their output and preserve the original solo sound', () => {
+  const word = syllable('S', 'IH', 'NG')
+  const plain = renderSung(word, 52, 0.4)
+  expect(renderSung({ ...word, character: voiceOf({}) }, 52, 0.4)).toEqual(plain)
+  const fingerprints = new Set<number>()
+  for (const character of Object.values(CHARACTERS)) {
+    const data = renderSung({ ...word, character }, 52, 0.4)
+    expect(data).toHaveLength(plain.length)
+    expect(data.every((x) => Number.isFinite(x) && Math.abs(x) <= 0.951)).toBe(true)
+    fingerprints.add(data.reduce((n, x) => n + Math.abs(x), 0))
+  }
+  expect(fingerprints.size).toBe(5)
+  const choir = { ...DEFAULT_VOICE, voice_harmony: 7, voice_size: 6 }
+  expect(ratios(choir)[1]).toBeCloseTo(2 ** (7 / 12))
+  const solo = renderSung(word, 52, 0.4)
+  const group = renderSung({ ...word, character: choir }, 52, 0.4)
+  const onset = (x: Float32Array) => x.findIndex((v) => Math.abs(v) > 1e-6)
+  expect(onset(group)).toBe(onset(solo))
+  expect(seconds(planSinging(word, 0.1, 2))).toBeCloseTo(0.1)
+})
+test('eight six-singer pads use eight sources and no live oscillator voices', async () => {
+  const { played, synth, transport } = setup()
+  const loop = await helloRobot()
+  const players = Array.from({ length: 8 }, (_, slot) =>
+    createPlayer(
+      synth,
+      'pad' + slot + ':',
+      { ...loop, params: { voice_harmony: 7, voice_size: MAX_SINGERS } },
+      transport
+    )
+  )
+  players.forEach((player) => player.start(0))
+  await new Promise((resolve) => setTimeout(resolve, 0))
+  expect(played).toHaveLength(8)
+  expect(played.every((p) => p.samples.length > 0 && p.samples === played[0]?.samples)).toBe(true)
+  expect(synth.voiceCounts()).toEqual({ alive: 0, extraOscillators: 0, held: 0 })
+  players.forEach((player) => player.stop())
+  synth.close()
+})
+test('a shared pad keeps its singer after preset load, undo and redo, with words only on the pad', async () => {
+  const loop = await helloRobot()
+  const store = new SongStore()
+  store.setLoop(loop)
+  const params = { ...DEFAULT_PARAMS, voice_breath: 0.35, voice_harmony: -12, voice_size: 4 }
+  const preset = presetSchema.parse({ name: 'Low', params: { ...params, lyrics: loop.lyrics } })
+  expect(preset.params).not.toHaveProperty('lyrics')
+  store.setParams({ ...DEFAULT_PARAMS, ...preset.params }, 0)
+  store.undo()
+  expect(store.loops[0]?.params).toEqual(loop.params)
+  store.redo()
+  const shared = new SongStore(songSchema.parse({ ...store.toSongDoc(), name: 'Choir' }))
+  expect(shared.loops[0]?.params).toMatchObject(voiceOf(params))
+  expect(shared.loops[0]?.lyrics).toEqual(loop.lyrics)
+  for (const bad of [
+    { voice_harmony: 1 },
+    { voice_size: 7 },
+    { voice_size: 1.5 },
+    { voice_transition: -1 },
+    { voice_breath: 2 }
+  ]) {
+    expect(presetSchema.safeParse({ name: 'Bad', params: bad }).success).toBe(false)
+  }
 })

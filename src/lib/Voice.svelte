@@ -8,13 +8,27 @@
   import { effects } from './effects.js'
   import { help } from './help.js'
   import Info from './Info.svelte'
+  import { CHARACTERS, voiceOf, type VoiceSettings } from './vocals/characters.js'
   import { createSpeaker } from './vocals/speaker.js'
   import { MAX_SPEECH_CHARS } from './vocals/speech.js'
 
   // The synth editor's Voice tab: type words and hear them in a robotic voice. The
   // words are only a preview, not part of the song; the parent keeps `text` while
   // another tab is open. `level` is the synth's volume.
-  let { level, text = $bindable() }: { level: number; text: string } = $props()
+  let {
+    apply,
+    level,
+    locked,
+    sound,
+    text = $bindable()
+  }: {
+    apply: (voice: VoiceSettings) => void
+    level: number
+    locked: boolean
+    sound: VoiceSettings
+    text: string
+  } = $props()
+  const current = $derived(voiceOf(sound))
 
   let speaking = $state(false)
   let status = $state('')
@@ -29,9 +43,9 @@
     if (!detail.play) speaker.stop()
   }
 
-  function speak() {
+  function speak(voice = current, demo = false) {
     status = ''
-    speaker.speak(text, level).then(
+    speaker.speak(demo ? 'hello robot' : text, level, undefined, voice, demo).then(
       (spoke) => {
         if (!spoke) status = 'Type a word with letters or numbers'
       },
@@ -55,6 +69,24 @@
   <h3 class="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-amber-400">
     Robot voice<Info label="Robot voice" text={help('panel_voice') ?? ''} />
   </h3>
+  <div class="flex flex-wrap gap-2" id="voice-presets">
+    {#each Object.entries(CHARACTERS) as [name, voice] (name)}
+      <button
+        type="button"
+        aria-pressed={JSON.stringify(current) === JSON.stringify(voice)}
+        class="rounded-md border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm hover:border-amber-400 aria-pressed:border-amber-400 aria-pressed:text-amber-300"
+        onclick={() => {
+          if (!locked) apply(voice)
+          speak(voice, true)
+        }}>{name}</button
+      >
+    {/each}
+  </div>
+  <p class="text-xs text-zinc-400">
+    {locked
+      ? 'Select a voice to preview it.'
+      : 'Select a voice to apply it and hear “hello robot”. Open a pad before switching to Voice to change its singer.'}
+  </p>
   <form
     id="voice-form"
     class="flex flex-wrap items-center gap-2"

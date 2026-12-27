@@ -15,6 +15,7 @@ import {
 } from '../audio.js'
 import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
+import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { createSinger } from '../vocals/singer.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
@@ -23,6 +24,7 @@ import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
+  ...DEFAULT_VOICE,
   ...DEFAULT_FORMANTS,
   attack: 0.01,
   decay: 0.3,

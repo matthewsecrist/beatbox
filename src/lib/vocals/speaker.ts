@@ -1,3 +1,5 @@
+import type { VoiceSettings } from './characters.js'
+
 import { convertLyrics } from './lyrics.js'
 import { createRenderer } from './render.js'
 import { SPEECH_RATE } from './speech.js'
@@ -10,7 +12,13 @@ export interface Speaker {
   // from a click or key press: browsers only let audio start from one. Resolves once
   // the speech is scheduled, to false when there was nothing to say; `onstate` follows
   // the voice itself.
-  speak(text: string, level?: number, pronunciation?: string): Promise<boolean>
+  speak(
+    text: string,
+    level?: number,
+    pronunciation?: string,
+    character?: VoiceSettings,
+    demo?: boolean
+  ): Promise<boolean>
   stop(): void
 }
 
@@ -45,7 +53,7 @@ export function createSpeaker(
   }
 
   return {
-    async speak(text, level = 1, pronunciation) {
+    async speak(text, level = 1, pronunciation, character, demo = false) {
       stop()
       const request = latest
       const ctx = getContext()
@@ -56,7 +64,7 @@ export function createSpeaker(
           pronunciation ? new Map([[0, pronunciation]]) : undefined
         )
         if (request !== latest) return true
-        const samples = await renderer.run({ words })
+        const samples = await renderer.run({ character, demo, words })
         if (request !== latest) return true
         if (!samples) throw new Error('Speech rendering failed')
         renderer.cancel()
