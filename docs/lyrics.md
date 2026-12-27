@@ -98,3 +98,20 @@ Lookup uses the first pronunciation without inferring meaning from context.
 Unlisted words use approximate English spelling rules and first-vowel stress.
 Names and non-English words can need overrides. The fallback strips diacritics,
 handles Latin letters, and supplies AH1 when it cannot find a vowel.
+
+## Vocoder
+
+Open **Voice**, raise **Vocoder mix**, type a phrase and press **Speak**.
+Hold keyboard notes to choose the chord. With no keys down, Speak supplies
+a demo chord. The preview text stays local. Use the piano roll's **Sing**
+action to save words with a pad. Place additional long notes under the
+syllables to carry the same words on a chord. Try **Circuit Check** in the
+loop browser or apply **Circuit Singer** to a pad with lyrics.
+
+The carrier is the sound from the synth's oscillators, envelope and filter.
+Bright saws and harmonically rich wavetables work well. A sine may have too
+few overtones for clear vowels. The original voice is the dry signal.
+Attack and release control the 17 speech envelopes in milliseconds.
+Unvoiced consonants blend high frequencies from speech back into the result.
+Each pad sums its carrier notes before analysis and sends the result to its
+own effects. Instrumental pads and ordinary keyboard play remain unchanged.

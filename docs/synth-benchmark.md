@@ -165,3 +165,26 @@ Peak alive counts fell from 164–184 to 52 after the change. All six
 runs in the table reached 16 held voices and drained to silence. The VM
 still reports underruns, so confirm playback on physical devices before
 drawing conclusions about mobile polyphony.
+
+## Lyric vocoder (#140)
+
+Select Circuit Singer to pre-render “sat” and use it to articulate each
+pad's octave pair. The eight pads use independent vocoders with a classic
+saw and a String wavetable. The four live notes remain instrumental.
+Speech preparation finishes before the timed bursts. The vocoding field
+in the report confirms the test mode.
+
+Debian 13 VM, two CPU quota, headless Chromium 156, virtual 44.1 kHz
+output, alternating patches in fresh pages.
+
+| Patch           | Median / worst scheduling (ms) | Late | Underruns | Max alive | Cleanup |
+| --------------- | ------------------------------ | ---- | --------- | --------- | ------- |
+| Classic default | 9.80 / 24.4                    | 0    | 53        | 52        | True    |
+| Circuit Singer  | 18.00 / 33.9                   | 1    | 236       | 52        | True    |
+| Classic default | 12.60 / 54.8                   | 0    | 24        | 52        | True    |
+| Circuit Singer  | 12.30 / 45.3                   | 0    | 170       | 52        | True    |
+| Classic default | 15.35 / 117.4                  | 0    | 39        | 52        | True    |
+| Circuit Singer  | 31.85 / 98.1                   | 1    | 610       | 84        | True    |
+
+These runs measure scheduling and output on the virtual device.
+Check pronunciation and real-time playback on physical speakers or headphones.

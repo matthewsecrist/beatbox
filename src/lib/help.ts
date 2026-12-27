@@ -288,6 +288,12 @@ export const HELP = {
   unison_drift:
     'Let each copy wander slowly in pitch, like different players holding one note. Measured in cents. Use at least two unison voices. Zero keeps the tuning steady.',
   unison_width: 'Spread the copies from left to right. At zero they all play in the centre.',
+  vocoder_attack:
+    'How fast each frequency band opens. Short times make the starts of words clearer.',
+  vocoder_mix:
+    'Blend the original singer with the instrument shaped by the words. Try a bright saw or wavetable on the Osc tab. Zero keeps the original voice. With a lyric pad, other notes in the chord follow the same words.',
+  vocoder_release: 'How long each band rings after a sound. Shorten this if words blur together.',
+  vocoder_unvoiced: 'Bring back the hiss in S, SH and F that pitched oscillators miss.',
   voice_breath: 'Blend air into the buzz. At the top only breath and consonants remain.',
   voice_clarity: 'Make hiss and crisp consonants stand out over the pitched sound.',
   voice_consonants:
