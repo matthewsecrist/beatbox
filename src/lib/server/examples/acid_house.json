@@ -2819,6 +2819,7 @@
         "filter_sustain": 0,
         "glide": 0,
         "glide_mode": "legato",
+        "level": 0.85,
         "lfo1_depth": 0.9,
         "lfo1_rate": 0.1,
         "lfo1_target": "filter",

@@ -408,6 +408,20 @@ test("each pad's pan is its own, saves with the song, and a drag undoes as one s
   expect(store.soundOf(2).pan).toBe(undefined)
 })
 
+test("each pad's volume is its own, saves with the song, and a drag undoes as one step", () => {
+  const store = new SongStore(song)
+  const notes = store.loops[2]?.events
+  store.setParam('level', 0.8, 2)
+  store.setParam('level', 0.5, 2)
+
+  expect(store.soundOf(2).level).toBe(0.5)
+  expect(store.loops[2]?.events).toBe(notes) // the same notes, so it plays on
+  expect(store.synth.level).toBe(undefined) // the keyboard stays as loud as it was
+  expect(new SongStore(store.toSongDoc()).soundOf(2).level).toBe(0.5)
+  store.undo()
+  expect(store.soundOf(2).level).toBe(undefined)
+})
+
 test('chord and arp settings load with defaults filled in, save, and undo one at a time', () => {
   const store = new SongStore({ ...song, performance: { chord: 'min' } })
   expect(store.performance).toStrictEqual({ arp: 'off', arp_rate: '1/16', chord: 'min' })

@@ -363,6 +363,8 @@ export interface SynthParams extends TableSettings, VocoderSettings, VoiceSettin
   // Seconds to slide from the last note's pitch; 0 = off.
   glide: number
   glide_mode: GlideMode
+  // The sound's own volume (its own effects included), 0-1.5; 1 leaves it as it is.
+  level: number
   // Two LFOs, each with its own rate and target. Depth units follow the
   // target: octaves (filter), cents (pitch), 0-1 (amp). With `sync` on, one cycle
   // lasts `note` at the tempo playing instead of running at `rate` Hz.

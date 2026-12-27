@@ -64,6 +64,8 @@ export const DEFAULT_PARAMS: SynthParams = {
   // 'legato' only slides into a note played while the last one is still held.
   glide: 0,
   glide_mode: 'legato',
+  // The sound's own volume, 0 (silent) to LEVEL_MAX; 1 leaves it as it is.
+  level: 1,
   lfo1_depth: 0, // units follow the target (LFO_DEPTH_MAX)
   lfo1_note: '1/4', // one cycle per beat when synced
   lfo1_rate: 4,
@@ -98,6 +100,9 @@ export const DEFAULT_PARAMS: SynthParams = {
   sustain: 0.6,
   volume: 0.7
 }
+
+// How far a sound's level turns it up: half as loud again.
+export const LEVEL_MAX = 1.5
 
 // Deepest LFO per target: octaves of cutoff, cents of pitch, share of level or vowel range.
 export const LFO_DEPTH_MAX: Record<LfoTarget, number> = {
@@ -174,7 +179,8 @@ const CHORD = 0.005 // s: notes starting this close together are one chord
 
 // A sound's own effects (the `fx_*` params), shared by the voices playing it:
 // in -> crusher -> out, and from the crusher into a chorus, an echo and a reverb
-// at their mixes, which join it at `out`; the sound's pan then places them all together.
+// at their mixes, which join it at `out`, whose gain is the sound's level;
+// the sound's pan then places them all together.
 // Each echo comes back a little darker, as the song's delay does.
 // Build sends and the pan on first use. Keep sends when muted so existing tails can finish.
 interface SoundFx {
@@ -183,7 +189,7 @@ interface SoundFx {
   crush: Crusher
   echo: null | { delay: DelayNode; feedback: GainNode; send: GainNode; time: number }
   input: GainNode
-  // Everything the sound plays, on its way to the master (through `pan`, if any).
+  // Everything the sound plays, at its level, on its way to the master (through `pan`, if any).
   out: GainNode
   // The params it was last set to (for the delay time when the tempo changes).
   p: SynthParams
@@ -611,6 +617,7 @@ export function createSynth(
         fx.room.reverb.buffer = impulse(ctx, fx.room.size)
       }
     }
+    if (now || previous.level !== p.level) to(fx.out.gain, p.level)
     if (p.pan !== 0 && !fx.pan) {
       // Starts where the sound is, so moving it while it plays doesn't jump.
       fx.pan = createPanner(ctx, now ? p.pan : 0)

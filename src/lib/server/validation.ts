@@ -54,6 +54,7 @@ const params = z.object({
   fx_reverb_size: z.number().min(0.3).max(6).exactOptional(),
   glide: z.number().min(0).max(1).exactOptional(),
   glide_mode: z.enum(['always', 'legato']).exactOptional(),
+  level: z.number().min(0).max(1.5).exactOptional(),
   lfo1_depth: z.number().exactOptional(),
   lfo1_note: lfoNote.exactOptional(),
   lfo1_rate: z.number().exactOptional(),

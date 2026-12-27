@@ -129,6 +129,8 @@ export const HELP = {
   humanize:
     'Makes the drums sound played by a person instead of a machine: every hit lands a tiny bit early or late, and a little softer or harder, different each time round. A little loosens the beat up; a lot sounds like a sloppy drummer. Off keeps every hit exactly on the grid.',
   kit: "Which set of drums plays: each kit has its own kick, snare and hi-hats. 808 is deep and booming, like hip-hop and trap; 909 is punchy, like house and techno; Lo-fi is dusty and soft. Picking a kit gives every track that kit's sound again, and resets the Tune, Decay and Pan knobs on each drum. Made your own mix? Name it and press Save kit, and it shows under Saved, ready for any song.",
+  level:
+    "How loud this sound is next to the others. 100% leaves it as it is, 0% silences it, and it goes up to 150%. Each loop pad keeps its own, so you can tuck chords under a lead: use the slider under a pad, or open its piano roll (the pencil) and use the Mix tab. With no pad open, the Mix tab's Volume is the keyboard's. It's part of the sound, so presets bring it along. Double-click to go back to 100%.",
   lfo_depth:
     'How big the wobble is. Off means nothing moves; turn it up for a bigger wave. What the number means depends on what it moves.',
   lfo_note:
@@ -203,7 +205,7 @@ export const HELP = {
   panel_sound_delay:
     "This sound's own echo, on top of the song's shared one. It's part of the sound, so presets and loop pads keep their own echo.",
   panel_sound_mix:
-    "Where the sound you're editing sits: the keyboard's, or one loop pad's while its piano roll is open. Whole synth, below, then moves and shapes the whole synth together, on top of this.",
+    "How loud the sound you're editing is, and where it sits: the keyboard's, or one loop pad's while its piano roll is open. Whole synth, below, then moves and shapes the whole synth together, on top of this.",
   panel_sound_reverb:
     "This sound's own room sound, on top of the song's shared reverb. It's part of the sound, so presets and loop pads keep their own room.",
   panel_sub_noise:
@@ -305,7 +307,8 @@ export const HELP = {
   voice_size: 'One solo singer or up to six layered voices. The singers share each word’s timing.',
   voice_transition: 'How long the mouth takes to blend neighbouring sounds. Zero makes hard edges.',
   voice_vibrato: 'A gentle pitch wave that grows on longer notes. 100 cents is a semitone.',
-  volume: 'How loud the synth is overall, loops included.'
+  volume:
+    'How loud the synth is overall, loops included. Each sound also has its own Volume, in the Mix tab and under each loop pad.'
 } as const
 
 // The help for a setting or panel: `osc1_level` and `osc2_level` share `osc_level`.
