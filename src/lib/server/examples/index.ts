@@ -4,6 +4,7 @@ import { songSchema } from '../validation.js'
 import acidHouse from './acid_house.json' with { type: 'json' }
 import lofi from './lofi.json' with { type: 'json' }
 import midnightArcade from './midnight_arcade.json' with { type: 'json' }
+import neonRelay from './neon_relay.json' with { type: 'json' }
 import trance from './trance.json' with { type: 'json' }
 import trap from './trap.json' with { type: 'json' }
 import waltz from './waltz.json' with { type: 'json' }
@@ -14,6 +15,7 @@ import waltz from './waltz.json' with { type: 'json' }
 // makes the user's own copy. Listed in this order.
 const SOURCES: [slug: string, song: unknown][] = [
   ['midnight-arcade', midnightArcade],
+  ['neon-relay', neonRelay],
   ['acid-house', acidHouse],
   ['trap', trap],
   ['lofi', lofi],

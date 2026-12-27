@@ -58,3 +58,18 @@ test.each([
   })
   expect(loop?.events.filter((event) => !event.on).every((event) => !event.bend)).toBe(true)
 })
+
+test('Neon Relay keeps its four vocal parts aligned when opened', () => {
+  const example = getExample('neon-relay')
+  if (!example) throw new Error('Missing Neon Relay')
+  const store = new SongStore(example)
+  const vocals = store.loops.filter((loop) => loop?.lyrics)
+  expect(vocals).toHaveLength(4)
+  for (const loop of vocals) {
+    if (!loop?.lyrics) throw new Error('Missing vocal part')
+    expect(loop.events.filter((event) => event.on).map((event) => event.syllable)).toEqual(
+      loop.lyrics.syllables.map((_, index) => index)
+    )
+    expect(example.arrangement.some((section) => section.pads.includes(loop.slot))).toBe(true)
+  }
+})
