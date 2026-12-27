@@ -10,7 +10,7 @@ export interface Speaker {
   // from a click or key press: browsers only let audio start from one. Resolves once
   // the speech is scheduled, to false when there was nothing to say; `onstate` follows
   // the voice itself.
-  speak(text: string, level?: number): Promise<boolean>
+  speak(text: string, level?: number, pronunciation?: string): Promise<boolean>
   stop(): void
 }
 
@@ -45,13 +45,16 @@ export function createSpeaker(
   }
 
   return {
-    async speak(text, level = 1) {
+    async speak(text, level = 1, pronunciation) {
       stop()
       const request = latest
       const ctx = getContext()
       onstate(true)
       try {
-        const words = await convertLyrics(text)
+        const words = await convertLyrics(
+          text,
+          pronunciation ? new Map([[0, pronunciation]]) : undefined
+        )
         if (request !== latest) return true
         const samples = await renderer.run({ words })
         if (request !== latest) return true

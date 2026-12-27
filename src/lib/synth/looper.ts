@@ -60,7 +60,8 @@ export function createPlayer(
 ): Player {
   let loop = initial
   let lengthBeats = 0
-  let events: (LoopEvent & { beat: number; end: number; sung?: SungSyllable })[] = []
+  let events: (LoopEvent & { beat: number; end: number; rest?: boolean; sung?: SungSyllable })[] =
+    []
   let playing = false
   let startBeat = 0
   let launchBeat = 0
@@ -97,6 +98,12 @@ export function createPlayer(
     for (const event of events) {
       const syllable = event.on && loop.lyrics?.syllables[event.syllable ?? -1]
       if (!syllable) continue
+      if (syllable.pause === 'rest') {
+        if (last) last.end = Math.min(last.end, event.beat)
+        last = undefined
+        event.rest = true
+        continue
+      }
       event.sung = { ...syllable }
       if (last?.sung && last.beat < event.beat) {
         last.end = Math.min(last.end, event.beat)
@@ -330,7 +337,7 @@ export function createPlayer(
       const at = transport.timeAt(beat)
       if (at >= now + LOOKAHEAD) break
       const key = prefix + e.midi
-      if (e.on) {
+      if (e.on && !e.rest) {
         const { bend, duration } = timingFor(e, cycleStart, endBeat)
         synth.noteOn(e.midi, at, key, loop.params, e.velocity, bend, duration, e.sung)
         sounding.add(key)

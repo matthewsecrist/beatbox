@@ -7,6 +7,7 @@
 
   import { HELP } from './help.js'
   import Info from './Info.svelte'
+  import LyricEditor from './LyricEditor.svelte'
   import {
     bendDurations,
     clampNote,
@@ -102,22 +103,24 @@
   const chosen = $derived(view.notes.filter((n) => picked.has(n.id)))
   const targets = $derived(chosen.length ? chosen : view.notes)
   const alignment = $derived(alignLyrics(syllables, targets))
-  // Whether the loop already sings exactly this.
-  const applied = $derived(
-    lyrics === loop.lyrics?.text &&
-      alignment.pairs.every(({ note }, i) => note?.syllable === i) &&
-      view.notes.filter((n) => n.syllable !== undefined).length === syllables.length
-  )
-  // A line-up that can't be sung yet, after a note was deleted say, shows where the
-  // words still are; otherwise, where Sing puts them.
+  let activePart = $state(-1)
+  let repick = $state(false)
+  const applied = $derived(!repick && lyrics === loop.lyrics?.text && !converting)
   const pairs = $derived(
-    alignment.problem && lyrics === loop.lyrics?.text
+    applied
       ? syllables.map((syllable, i) => ({
           note: view.notes.find((n) => n.syllable === i) ?? null,
           syllable
         }))
       : alignment.pairs
   )
+  function editParts(notes: Note[], parts: LyricSyllable[], index: number) {
+    view.notes = notes
+    syllables = parts
+    activePart = index
+    pickSung()
+    commit({ syllables: parts, text: lyrics })
+  }
   // The words on the notes now, which stay in place while a new line-up isn't ready.
   const singing = $derived(
     new Map(
@@ -131,6 +134,10 @@
     if (lyricsStatus || !lyrics.trim()) return lyricsStatus
     if (converting) return 'Working out the syllables…'
     if (!syllables.length) return 'Type a word with letters or numbers'
+    if (applied)
+      return pairs.some((p) => !p.note)
+        ? 'Select a syllable marked “no note” to place it.'
+        : 'Select a syllable to move it or edit its sounds.'
     if (alignment.problem) return alignment.problem
     const fits = `${syllables.length} ${syllables.length === 1 ? 'syllable' : 'syllables'}, each on its own note`
     const n = alignment.extra.length
@@ -174,6 +181,8 @@
 
   // Finds the typed words' syllables; only the latest edit counts.
   async function convert() {
+    activePart = -1
+    repick = true
     const request = ++latestLyrics
     lyricsStatus = ''
     converting = true
@@ -247,9 +256,10 @@
 
   // Puts the words on the notes and plays the pad.
   async function sing() {
-    if (converting || !syllables.length || alignment.problem) return
+    if (converting || !syllables.length || (!applied && alignment.problem)) return
     if (!applied) {
       view.notes = singNotes(view.notes, alignment)
+      repick = false
       commit({ syllables, text: lyrics })
       await tick() // the pad's player takes on the words first
     }
@@ -257,6 +267,7 @@
   }
 
   function togglePicked(id: number) {
+    repick = true
     if (!picked.delete(id)) picked.add(id)
   }
 
@@ -274,13 +285,15 @@
   $effect(() => {
     const json = JSON.stringify(loop)
     if (json === sent) return
-    const sungText = (JSON.parse(sent) as Loop).lyrics?.text
+    const previous = (JSON.parse(sent) as Loop).lyrics
     sent = json
     untrack(() => {
       tempo = loop.bpm ?? bpm
       view = notesFromLoop(loop, tempo, beatsPerBar)
       // Undoing a note edit leaves words still being typed alone.
-      if (loop.lyrics?.text !== sungText) {
+      if (JSON.stringify(loop.lyrics) !== JSON.stringify(previous)) {
+        repick = false
+        activePart = -1
         latestLyrics++
         converting = false
         lyricsStatus = ''
@@ -341,6 +354,32 @@
       ArrowLeft: { start: note.start - grid },
       ArrowRight: { start: note.start + grid },
       ArrowUp: { midi: note.midi + (e.shiftKey ? 12 : 1) }
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
+      e.preventDefault()
+      const [copy] = silenceNotes([note])
+      if (copy && copy.start + copy.length < view.beats) {
+        const duplicate = clampNote(
+          {
+            ...copy,
+            id: newNoteId(),
+            length: Math.min(copy.length, view.beats - copy.start - copy.length),
+            start: copy.start + copy.length
+          },
+          view.beats,
+          RANGE
+        )
+        if (
+          !view.notes.some(
+            (n) =>
+              n.midi === duplicate.midi &&
+              n.start < duplicate.start + duplicate.length &&
+              n.start + n.length > duplicate.start
+          )
+        )
+          setNotes([...view.notes, duplicate])
+      }
+      return
     }
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault()
@@ -600,7 +639,10 @@
       <button
         id="roll-sing"
         type="submit"
-        disabled={converting || !syllables.length || !!alignment.problem || (applied && playing)}
+        disabled={converting ||
+          !syllables.length ||
+          (!applied && !!alignment.problem) ||
+          (applied && playing)}
         class="flex items-center gap-1.5 rounded-md bg-amber-400 px-3 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
       >
         <MicVocal class="size-3.5" /> Sing
@@ -616,7 +658,15 @@
         {chosen.length ? `${chosen.length} of ${view.notes.length} notes` : 'Pick notes'}
       </button>
       {#if chosen.length}
-        <button id="roll-pick-all" type="button" class={btn} onclick={() => picked.clear()}>
+        <button
+          id="roll-pick-all"
+          type="button"
+          class={btn}
+          onclick={() => {
+            repick = true
+            picked.clear()
+          }}
+        >
           Use every note
         </button>
       {/if}
@@ -642,20 +692,37 @@
                 : 'border-red-500/60 bg-red-500/10 text-red-300'
             ]}
           >
-            {syllable.text}
-            <span class="font-mono text-[10px] opacity-70"
-              >{note ? noteName(note.midi) : 'no note'}</span
+            <button
+              type="button"
+              class="min-h-7 px-1 aria-pressed:text-amber-300"
+              aria-pressed={activePart === i}
+              disabled={!applied}
+              onclick={() => (activePart = i)}
             >
+              {syllable.text}
+              <span class="font-mono text-[10px] opacity-70"
+                >{note ? noteName(note.midi) : 'no note'}</span
+              >
+            </button>
           </li>
         {/each}
       </ol>
+      {#if applied && loop.lyrics && activePart >= 0}
+        {#key activePart}<LyricEditor
+            lyrics={loop.lyrics}
+            notes={view.notes}
+            index={activePart}
+            label={noteName}
+            change={editParts}
+          />{/key}
+      {/if}
     {/if}
     <p
       id="roll-lyrics-status"
       aria-live="polite"
       class={[
         'text-xs',
-        lyricsStatus || (!converting && syllables.length && alignment.problem)
+        lyricsStatus || (!applied && !converting && syllables.length && alignment.problem)
           ? 'text-red-300'
           : 'text-zinc-400'
       ]}

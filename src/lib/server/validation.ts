@@ -235,12 +235,18 @@ const lyrics = z.strictObject({
   syllables: z
     .array(
       z.strictObject({
+        pause: z.enum(['breath', 'rest']).exactOptional(),
         phonemes: z
           .array(z.enum([...VOWEL_PHONEMES, ...CONSONANTS]))
           .min(1)
           .max(MAX_PHONEMES),
         stress: z.union([z.literal(0), z.literal(1), z.literal(2)]),
-        text: z.string().min(1).max(MAX_LYRICS_CHARS)
+        text: z.string().min(1).max(MAX_LYRICS_CHARS),
+        word: z
+          .int()
+          .min(0)
+          .max(MAX_LYRICS_CHARS - 1)
+          .exactOptional()
       })
     )
     .min(1)
