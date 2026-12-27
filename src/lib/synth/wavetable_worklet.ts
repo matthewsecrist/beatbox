@@ -34,6 +34,21 @@ class TableProcessor extends AudioWorkletProcessor {
     const out = outputs[0]?.[0]
     if (!out) return true
     const { detune, frequency, gate, position } = params
+    // Web Audio supplies one value for a constant parameter over the block.
+    if (
+      currentTime >= this.start &&
+      gate?.length === 1 &&
+      gate[0] === 1 &&
+      frequency?.length === 1 &&
+      detune?.length === 1 &&
+      position
+    ) {
+      const hz = frequency[0] ?? 440
+      const cents = detune[0] ?? 0
+      const fixed = position[0] ?? 0
+      for (let i = 0; i < out.length; i++) out[i] = this.osc.sample(hz, cents, position[i] ?? fixed)
+      return true
+    }
     for (let i = 0; i < out.length; i++) {
       const t = currentTime + i / sampleRate
       if ((gate?.[i] ?? gate?.[0]) === 0) {

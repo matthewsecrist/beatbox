@@ -1,5 +1,7 @@
 import { createSynth } from './lib/synth/engine.js'
 import { FACTORY_PRESETS } from './lib/synth/factory_presets.js'
+import { tablesReady } from './lib/synth/wavetable.js'
+import { TABLE_BYTES } from './lib/synth/wavetable_dsp.js'
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 const heap = () =>
@@ -47,7 +49,10 @@ async function run(name: string) {
   const stats = (ctx as AudioContext & { playbackStats?: { underrunEvents: number } }).playbackStats
   try {
     await ctx.resume()
+    const startWorklets = performance.now()
     await synth.ready()
+    const workletStartupMs = performance.now() - startWorklets
+    if (!tablesReady(ctx)) throw new Error('Wavetable module failed to load')
     synth.setTempo(120)
     const before = heap()
     let late = 0,
@@ -112,6 +117,8 @@ async function run(name: string) {
       remaining,
       tail,
       underruns: stats?.underrunEvents ?? null,
+      wavetableBytes: TABLE_BYTES,
+      workletStartupMs,
       worstScheduleMs: costs.at(-1)
     }
   } finally {

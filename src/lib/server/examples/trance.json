@@ -2499,7 +2499,7 @@
         "release": 1.2,
         "sustain": 0.85,
         "osc2_mode": "wavetable",
-        "osc2_bank": "glass",
+        "osc2_bank": "string",
         "osc2_position": 0.44
       },
       "slot": 2

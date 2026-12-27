@@ -3365,6 +3365,29 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     }
   },
   {
+    name: 'Ripple Chimes',
+    params: {
+      ...strings,
+      attack: 0.008,
+      decay: 0.65,
+      filter_cutoff: 7200,
+      lfo1_depth: 0.56,
+      lfo1_rate: 0.42,
+      lfo1_target: 'table2',
+      lfo2_depth: 0,
+      osc1_bank: 'bell',
+      osc1_level: 0.77,
+      osc1_mode: 'wavetable',
+      osc1_position: 0.65,
+      osc2_bank: 'liquid',
+      osc2_level: 0.35,
+      osc2_mode: 'wavetable',
+      osc2_octave: 0,
+      release: 0.85,
+      sustain: 0.16
+    }
+  },
+  {
     name: 'Prism Pad',
     params: {
       ...strings,
