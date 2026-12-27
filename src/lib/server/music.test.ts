@@ -112,6 +112,23 @@ test('a sound keeps its pan in presets, the keyboard and pads; one past either s
   )
 })
 
+test('a sound keeps its volume in presets, the keyboard and pads; one out of range is rejected', async () => {
+  const preset = await music.savePreset(me, { name: 'Quiet', params: { level: 0 } })
+  expect((await music.getPreset(me, preset.id))?.params).toStrictEqual({ level: 0 })
+  const created = await music.createSong(me, {
+    loops: [{ ...loop, params: { level: 1.5 } }],
+    name: 'Balanced',
+    synth: { level: 0.4 }
+  })
+  const saved = await savedSong(created.id)
+  expect(saved.synth).toStrictEqual({ level: 0.4 })
+  expect(saved.loops[0]?.params).toStrictEqual({ level: 1.5 })
+  for (const level of [-0.1, 1.6])
+    await expect(music.savePreset(me, { name: 'Off', params: { level } })).rejects.toThrow(
+      InvalidError
+    )
+})
+
 test('invalid string source settings are rejected for presets, keyboard and pads', async () => {
   const created = await music.createSong(me, { name: 'Strings' })
   for (const params of [

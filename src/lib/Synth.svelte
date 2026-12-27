@@ -36,7 +36,13 @@
   import PresetBrowser from './PresetBrowser.svelte'
   import { PAD_COUNT } from './song.svelte.js'
   import { chordNotes, createArp } from './synth/arp.js'
-  import { createSynth, DEFAULT_PARAMS, LFO_DEPTH_MAX, LFO_NOTES } from './synth/engine.js'
+  import {
+    createSynth,
+    DEFAULT_PARAMS,
+    LEVEL_MAX,
+    LFO_DEPTH_MAX,
+    LFO_NOTES
+  } from './synth/engine.js'
   import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
   import { vocoderReady } from './synth/vocoder.js'
@@ -124,6 +130,7 @@
     store.loops.map((loop, slot) => ({
       filled: !!loop,
       label: loop ? barsLabel(loop) : '',
+      level: loop?.params.level ?? DEFAULT_PARAMS.level,
       once: !!loop?.once,
       playing: playback[slot]?.playing ?? false,
       pos: playback[slot]?.pos ?? 0
@@ -1121,6 +1128,7 @@
 {/snippet}
 
 {#snippet soundMix()}
+  {@render slider('level', 'Volume', 0, LEVEL_MAX, 0.01, fmtPct, 1)}
   {@render slider('pan', 'Pan', -1, 1, 0.05, panLabel, 0)}
 {/snippet}
 
@@ -1220,101 +1228,121 @@
           <p class="flex items-center gap-1 text-xs text-zinc-500">
             {store.readOnly
               ? 'Tap a pad to play or stop its loop'
-              : 'Tap an empty pad to record, tap again to loop it · the pencil edits its notes · the corner arrow makes it play once'}
+              : 'Tap an empty pad to record, tap again to loop it · the pencil edits its notes · the corner arrow makes it play once · the slider sets its volume'}
             <Info label="Play once" text={help('pad_once') ?? ''} />
+            <Info label="Pad volume" text={help('level') ?? ''} />
           </p>
           <div class="grid grid-cols-4 gap-2 sm:grid-cols-8">
             {#each pads as pad, slot (slot)}
-              <div class="group relative">
-                <button
-                  id={'loop-pad-' + slot}
-                  type="button"
-                  aria-label={`Loop pad ${slot + 1}`}
-                  aria-pressed={pad.playing || recording === slot}
-                  disabled={!synth || (store.readOnly && !pad.filled)}
-                  onclick={() => tapPad(slot)}
-                  class={[
-                    'relative flex aspect-square max-h-24 w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border text-sm font-semibold transition active:scale-95 disabled:pointer-events-none',
-                    recording === slot
-                      ? 'animate-pulse border-red-500 bg-red-500/15 text-red-300'
-                      : pad.playing
-                        ? 'border-amber-400 bg-amber-400/15 text-amber-200 shadow shadow-amber-400/20'
+              <div>
+                <div class="group relative">
+                  <button
+                    id={'loop-pad-' + slot}
+                    type="button"
+                    aria-label={`Loop pad ${slot + 1}`}
+                    aria-pressed={pad.playing || recording === slot}
+                    disabled={!synth || (store.readOnly && !pad.filled)}
+                    onclick={() => tapPad(slot)}
+                    class={[
+                      'relative flex aspect-square max-h-24 w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-lg border text-sm font-semibold transition active:scale-95 disabled:pointer-events-none',
+                      recording === slot
+                        ? 'animate-pulse border-red-500 bg-red-500/15 text-red-300'
+                        : pad.playing
+                          ? 'border-amber-400 bg-amber-400/15 text-amber-200 shadow shadow-amber-400/20'
+                          : pad.filled
+                            ? 'border-zinc-600 bg-zinc-800 text-zinc-200 hover:border-amber-400/60 hover:bg-zinc-700'
+                            : 'border-dashed border-zinc-700 text-zinc-500 hover:border-red-500/60 hover:text-red-300'
+                    ]}
+                  >
+                    <span class="font-mono text-lg">{slot + 1}</span>
+                    <span class="text-[10px] uppercase tracking-wider opacity-80">
+                      {recording === slot
+                        ? countingIn
+                          ? 'Count-in'
+                          : 'Done'
                         : pad.filled
-                          ? 'border-zinc-600 bg-zinc-800 text-zinc-200 hover:border-amber-400/60 hover:bg-zinc-700'
-                          : 'border-dashed border-zinc-700 text-zinc-500 hover:border-red-500/60 hover:text-red-300'
-                  ]}
-                >
-                  <span class="font-mono text-lg">{slot + 1}</span>
-                  <span class="text-[10px] uppercase tracking-wider opacity-80">
-                    {recording === slot
-                      ? countingIn
-                        ? 'Count-in'
-                        : 'Done'
-                      : pad.filled
-                        ? pad.label
-                        : store.readOnly
-                          ? 'Empty'
-                          : 'Rec'}
-                  </span>
-                  {#if pad.playing}
-                    <span
-                      class="absolute inset-x-0 bottom-0 h-1 bg-amber-400"
-                      style="width: {pad.pos * 100}%"
-                    ></span>
+                          ? pad.label
+                          : store.readOnly
+                            ? 'Empty'
+                            : 'Rec'}
+                    </span>
+                    {#if pad.playing}
+                      <span
+                        class="absolute inset-x-0 bottom-0 h-1 bg-amber-400"
+                        style="width: {pad.pos * 100}%"
+                      ></span>
+                    {/if}
+                  </button>
+                  {#if !store.readOnly && (pad.filled || recording === slot)}
+                    <button
+                      id={'loop-clear-' + slot}
+                      type="button"
+                      aria-label={`Clear loop pad ${slot + 1}`}
+                      onclick={() => clearPad(slot)}
+                      class="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-zinc-600 bg-zinc-900 text-xs text-zinc-400 opacity-0 transition group-hover:opacity-100 hover:border-red-500 hover:text-red-400 focus:opacity-100 pointer-coarse:opacity-100"
+                    >
+                      ×
+                    </button>
                   {/if}
-                </button>
-                {#if !store.readOnly && (pad.filled || recording === slot)}
-                  <button
-                    id={'loop-clear-' + slot}
-                    type="button"
-                    aria-label={`Clear loop pad ${slot + 1}`}
-                    onclick={() => clearPad(slot)}
-                    class="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full border border-zinc-600 bg-zinc-900 text-xs text-zinc-400 opacity-0 transition group-hover:opacity-100 hover:border-red-500 hover:text-red-400 focus:opacity-100 pointer-coarse:opacity-100"
-                  >
-                    ×
-                  </button>
-                {/if}
-                {#if !store.readOnly && recording !== slot}
-                  <button
-                    id={'loop-edit-' + slot}
-                    type="button"
-                    aria-label={pad.filled
-                      ? `Edit loop pad ${slot + 1} in the piano roll`
-                      : `Draw a loop on pad ${slot + 1} in the piano roll`}
-                    aria-pressed={rollSlot === slot}
-                    disabled={!synth}
-                    title={pad.filled ? 'Edit notes' : 'Draw notes'}
-                    onclick={() => editPad(slot)}
-                    class={[
-                      'absolute -bottom-1.5 -left-1.5 flex size-5 items-center justify-center rounded-full border bg-zinc-900 transition group-hover:opacity-100 hover:border-amber-400 hover:text-amber-300 focus:opacity-100 pointer-coarse:opacity-100',
-                      rollSlot === slot
-                        ? 'border-amber-400 text-amber-300 opacity-100'
-                        : 'border-zinc-600 text-zinc-400 opacity-0'
-                    ]}
-                  >
-                    <Pencil class="size-2.5" />
-                  </button>
-                {/if}
-                {#if pad.filled && (!store.readOnly || pad.once)}
-                  <button
-                    id={'loop-once-' + slot}
-                    type="button"
-                    aria-label={`Loop pad ${slot + 1}: play once`}
-                    aria-pressed={pad.once}
+                  {#if !store.readOnly && recording !== slot}
+                    <button
+                      id={'loop-edit-' + slot}
+                      type="button"
+                      aria-label={pad.filled
+                        ? `Edit loop pad ${slot + 1} in the piano roll`
+                        : `Draw a loop on pad ${slot + 1} in the piano roll`}
+                      aria-pressed={rollSlot === slot}
+                      disabled={!synth}
+                      title={pad.filled ? 'Edit notes' : 'Draw notes'}
+                      onclick={() => editPad(slot)}
+                      class={[
+                        'absolute -bottom-1.5 -left-1.5 flex size-5 items-center justify-center rounded-full border bg-zinc-900 transition group-hover:opacity-100 hover:border-amber-400 hover:text-amber-300 focus:opacity-100 pointer-coarse:opacity-100',
+                        rollSlot === slot
+                          ? 'border-amber-400 text-amber-300 opacity-100'
+                          : 'border-zinc-600 text-zinc-400 opacity-0'
+                      ]}
+                    >
+                      <Pencil class="size-2.5" />
+                    </button>
+                  {/if}
+                  {#if pad.filled && (!store.readOnly || pad.once)}
+                    <button
+                      id={'loop-once-' + slot}
+                      type="button"
+                      aria-label={`Loop pad ${slot + 1}: play once`}
+                      aria-pressed={pad.once}
+                      disabled={store.readOnly}
+                      title={pad.once ? 'Plays once (click to loop)' : 'Loops (click to play once)'}
+                      onclick={() => store.setLoopOnce(slot, !pad.once)}
+                      class={[
+                        'absolute -bottom-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border bg-zinc-900 transition group-hover:opacity-100 hover:border-amber-400 hover:text-amber-300 focus:opacity-100 disabled:pointer-events-none pointer-coarse:opacity-100',
+                        pad.once
+                          ? 'border-amber-400 text-amber-300 opacity-100'
+                          : 'border-zinc-600 text-zinc-400 opacity-0'
+                      ]}
+                    >
+                      {#if pad.once}<Repeat1 class="size-2.5" />{:else}<Repeat
+                          class="size-2.5"
+                        />{/if}
+                    </button>
+                  {/if}
+                </div>
+                {#if pad.filled}
+                  <input
+                    id={'loop-level-' + slot}
+                    type="range"
+                    min="0"
+                    max={LEVEL_MAX}
+                    step="0.01"
+                    value={pad.level}
                     disabled={store.readOnly}
-                    title={pad.once ? 'Plays once (click to loop)' : 'Loops (click to play once)'}
-                    onclick={() => store.setLoopOnce(slot, !pad.once)}
-                    class={[
-                      'absolute -bottom-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border bg-zinc-900 transition group-hover:opacity-100 hover:border-amber-400 hover:text-amber-300 focus:opacity-100 disabled:pointer-events-none pointer-coarse:opacity-100',
-                      pad.once
-                        ? 'border-amber-400 text-amber-300 opacity-100'
-                        : 'border-zinc-600 text-zinc-400 opacity-0'
-                    ]}
-                  >
-                    {#if pad.once}<Repeat1 class="size-2.5" />{:else}<Repeat
-                        class="size-2.5"
-                      />{/if}
-                  </button>
+                    oninput={(e) => store.setParam('level', Number(e.currentTarget.value), slot)}
+                    ondblclick={() => store.setParam('level', 1, slot)}
+                    aria-label={`Loop pad ${slot + 1} volume`}
+                    aria-valuetext={fmtPct(pad.level)}
+                    title={`Volume ${fmtPct(pad.level)} (double-click for 100%)`}
+                    class="mt-2.5 block w-full cursor-pointer accent-amber-400 disabled:cursor-default"
+                  />
                 {/if}
               </div>
             {/each}

@@ -843,6 +843,34 @@ test("a sound's pan moves everything it plays, each sound on its own, and is onl
   expect(centred).toStrictEqual([1, 1])
 })
 
+test("a sound's level scales everything it plays, each sound on its own", () => {
+  const { ctx, nodes } = fakeAudio()
+  const effects = { fx_chorus_mix: 0.5, fx_delay_mix: 0.4, fx_reverb_mix: 0.3 }
+  const synth = createSynth(null, () => ctx)
+  synth.noteOn(60)
+  // Where each sound's notes and effects meet: the only gains playing into the master.
+  const [master] = nodes
+  const outs = () => nodes.filter((n) => master && n !== master && n.outputs.includes(master))
+  const levels = () => outs().map((n) => ('gain' in n ? n.gain.value : null))
+
+  // A pad saved with a level starts there; one without plays as it always did.
+  synth.noteOn(64, 0, 'pad0:64', { ...effects, level: 0.4 })
+  synth.noteOn(67, 0, 'pad1:67', {})
+  expect(levels()).toStrictEqual([1, 0.4, 1])
+
+  // Its dry sound, chorus, echo and reverb all go through it.
+  const [keyboard, pad, other] = outs()
+  const feeds = nodes.filter((n) => pad && n.outputs.includes(pad)).map((n) => n.kind)
+  expect(feeds.toSorted()).toStrictEqual(['convolver', 'filter', 'gain', 'shaper'])
+
+  // Turning a sounding pad down glides there, and leaves the others be.
+  synth.setOwnParams('pad0:', { ...effects, level: 0 })
+  const glides = [keyboard, pad, other].map((n) =>
+    n && 'gain' in n ? n.gain.setTargetAtTime.mock.calls.map(([value]) => value) : null
+  )
+  expect(glides).toStrictEqual([[], [0], []])
+})
+
 test.each([false, true])(
   'unchanged %s own notes leave shared FX alone; edits and tempo still change the sound',
   (own) => {

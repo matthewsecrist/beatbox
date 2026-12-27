@@ -29,7 +29,7 @@ deployed) and [Better Auth](https://better-auth.com) for magic-link sign-in.
 - **Arrangement**: sections with their own drum pattern, pads, fills, tempo and
   automation lanes.
 - **Effects**: shared delay, reverb and chorus/flanger with per-instrument sends,
-  per-instrument pan and EQ, a pan for each loop pad, sidechain, and a master compressor, DJ filter,
+  per-instrument pan and EQ, a volume and pan for each loop pad, sidechain, and a master compressor, DJ filter,
   bitcrusher and limiter.
 - **Loop Browser**: about 155 premade loops and 75 beats across 25 genres.
 - **Learn**: thirteen interactive music lessons for beginners, from beats and chords to
@@ -269,7 +269,8 @@ keyboard (**Chord** and **Arp**) to play along:
 
 Every example also spreads its hats, toms and hand percussion across the speakers
 (each drum's **Pan**), with the kick, snare and clap in the middle, sets its arps, keys
-and guitars to either side of the bass and lead (each pad's **Pan**), and shapes its
+and guitars to either side of the bass and lead (each pad's **Pan**), tucks its arps,
+pads and chords a little under them (each pad's **Volume**), and shapes its
 instruments with the **Mix** tab's EQ: a deeper kick in the house, trance, synthwave
 and trap songs, dulled drums and warmer keys in the lo-fi one.
 
