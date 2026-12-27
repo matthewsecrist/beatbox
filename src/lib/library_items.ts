@@ -226,6 +226,13 @@ export const LOOP_SPECS: LoopSpec[] = [
   {
     genre: 'Ambient',
     instrument: 'Arp',
+    name: 'Rain Rings',
+    score: 'D4 - . . . A4 - . E5 - - . . C5 - .',
+    sound: 'Ripple Chimes'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Arp',
     name: 'Glass Bell Arp',
     score: 'A4 . . . E5 . . . C#5 . . . B4 . . . | F#4 . . . E5 . . . C#5 . . . A4 . . .',
     sound: 'Bell'

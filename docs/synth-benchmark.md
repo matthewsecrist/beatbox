@@ -137,3 +137,31 @@ silence with no voices left. Strings, Choir Ahh and Warm Strings reported
 792, 1181 and 743 underruns respectively. Choir Ahh had three late bursts,
 Warm Strings one and Strings zero. Test on physical hardware before judging
 how many choir parts will play comfortably together.
+
+## Twelve wavetable banks (#125)
+
+Debian 13 VM, AMD EPYC 9V74, two CPU quota, headless Chromium 156,
+virtual output at 44.1 kHz. Fresh page per run, alternating patches.
+Prism Pad scans Glass and Basic Shapes with independent LFOs.
+Startup measures synth.ready() including module loading and preparation of
+both pluck and wavetable worklets. Both patches pay this cost once per context.
+
+| Patch           | Startup (ms) | Median / worst scheduling (ms) | Late | Underruns | Max alive | Cleanup |
+| --------------- | ------------ | ------------------------------ | ---- | --------- | --------- | ------- |
+| Classic default | 107.6        | 15.35 / 21.6                   | 0    | 0         | 52        | True    |
+| Prism Pad       | 92.3         | 12.75 / 44.3                   | 0    | 85        | 52        | True    |
+| Classic default | 107.1        | 9.95 / 23.9                    | 0    | 7         | 52        | True    |
+| Prism Pad       | 65.3         | 20.85 / 62.4                   | 0    | 87        | 52        | True    |
+| Classic default | 123.9        | 7.15 / 24.2                    | 0    | 8         | 52        | True    |
+| Prism Pad       | 90.0         | 11.20 / 25.1                   | 0    | 14        | 52        | True    |
+
+The shared Float32 tables take 1,968,000 bytes per worklet scope
+(12 banks × 8 harmonic levels × 5 frames × 1,025 samples × 4 bytes).
+The sine lookup adds 8 KiB. Editor previews cache another 164,000 bytes per
+viewed bank on the main thread. These figures exclude JS object overhead.
+Before caching pitch calculations and skipping per-sample gate checks on
+steady blocks, Prism Pad recorded 1,042, 1,152 and 1,048 underruns.
+Peak alive counts fell from 164–184 to 52 after the change. All six
+runs in the table reached 16 held voices and drained to silence. The VM
+still reports underruns, so confirm playback on physical devices before
+drawing conclusions about mobile polyphony.

@@ -1,11 +1,26 @@
 // Periodic, phase-aligned frames. A bank is built once per worklet scope and
 // shared by every oscillator, independent of the context's sample rate.
-export const BANKS = { basic: 'Basic Shapes', glass: 'Glass', growl: 'Growl' }
+export const BANKS = {
+  'analog-drift': 'Analog Drift',
+  basic: 'Basic Shapes',
+  bell: 'Bell',
+  glass: 'Glass',
+  growl: 'Growl',
+  hollow: 'Hollow',
+  liquid: 'Liquid',
+  metallic: 'Metallic',
+  monster: 'Monster',
+  spectral: 'Spectral',
+  string: 'String',
+  vocal: 'Vocal'
+}
 export type Bank = keyof typeof BANKS
 const SIZE = 1024
 const FRAMES = 5
 const LEVELS = 8
 const STRIDE = SIZE + 1
+export const TABLE_BYTES =
+  Object.keys(BANKS).length * LEVELS * FRAMES * STRIDE * Float32Array.BYTES_PER_ELEMENT
 const sine = Float64Array.from({ length: SIZE }, (_, i) => Math.sin((2 * Math.PI * i) / SIZE))
 const cache = new Map<Bank, Float32Array>()
 const peak = (n: number, center: number, width: number) => Math.exp(-(((n - center) / width) ** 2))
@@ -23,16 +38,30 @@ export interface TableSettings {
 
 export class TableOscillator {
   private readonly data: Float32Array
+  private detune = 0
+  private frequency = -1
+  private level = 0
+  private mix = 0
   private phase = 0
   private readonly rate: number
+  private step = 0
   constructor(bank: Bank, rate: number) {
     this.rate = rate
     this.data = tables(bank)
   }
   sample(frequency: number, detune: number, position: number): number {
-    const step = (frequency * 2 ** (detune / 1200)) / this.rate
-    const value = lookup(this.data, this.phase, position, step)
-    this.phase = (this.phase + step) % 1
+    // Position can scan at audio rate while the pitch stays fixed.
+    if (frequency !== this.frequency || detune !== this.detune) {
+      this.frequency = frequency
+      this.detune = detune
+      this.step = (frequency * 2 ** (detune / 1200)) / this.rate
+      const available = 0.5 / this.step
+      this.level = harmonicLevel(available)
+      this.mix = harmonicMix(available, this.level)
+    }
+    const value = interpolate(this.data, this.phase, position, this.level, this.mix)
+    this.phase += this.step
+    if (this.phase >= 1) this.phase -= Math.floor(this.phase)
     return value
   }
 }
@@ -41,14 +70,8 @@ export class TableOscillator {
 // Nyquist. The same rule fades out the fundamental at extreme detunes.
 export function lookup(data: Float32Array, phase: number, position: number, step: number): number {
   const available = 0.5 / step
-  if (available <= 1) return 0
-  const frame = Math.max(0, Math.min(1, position)) * (FRAMES - 1)
-  const level = Math.min(LEVELS - 1, Math.floor(Math.log2(available)))
-  const high = read(data, level, frame, phase * SIZE)
-  const mix = Math.min(1, available / (1 << level) - 1)
-  if (mix === 1) return high
-  const low = level ? read(data, level - 1, frame, phase * SIZE) : 0
-  return low + (high - low) * mix
+  const level = harmonicLevel(available)
+  return interpolate(data, phase, position, level, harmonicMix(available, level))
 }
 
 export function tables(bank: Bank): Float32Array {
@@ -81,10 +104,34 @@ export function tables(bank: Bank): Float32Array {
   cache.set(bank, data)
   return data
 }
+function harmonicLevel(available: number) {
+  return Math.max(0, Math.min(LEVELS - 1, Math.floor(Math.log2(available))))
+}
+
+function harmonicMix(available: number, level: number) {
+  return Math.max(0, Math.min(1, available / (1 << level) - 1))
+}
+
+function interpolate(
+  data: Float32Array,
+  phase: number,
+  position: number,
+  level: number,
+  mix: number
+) {
+  const frame = Math.max(0, Math.min(1, position)) * (FRAMES - 1)
+  const high = read(data, level, frame, phase * SIZE)
+  if (mix === 1) return high
+  const low = level ? read(data, level - 1, frame, phase * SIZE) : 0
+  return low + (high - low) * mix
+}
 
 function partial(bank: Bank, n: number, x: number): number {
   if (n === 1) return 1
   switch (bank) {
+    case 'analog-drift':
+      // Move the pulse width and open the high end over the scan.
+      return (Math.sin(n * Math.PI * (0.48 - 0.27 * x)) * Math.exp((-n * (1 - x)) / 8)) / n
     case 'basic': {
       // Sine, triangle, square, saw and a narrow pulse.
       const square = n % 2 ? 1 / n : 0
@@ -93,12 +140,28 @@ function partial(bank: Bank, n: number, x: number): number {
       if (x === 0.5) return square
       return x === 0.75 ? 1 / n : Math.sin(n * Math.PI * 0.18) / n
     }
+    case 'bell':
+      return n === 2 ? 0.55 : n === 5 ? 0.22 + x * 0.5 : n === 11 ? -0.42 * x : 0
     case 'glass':
       return (peak(n, 3 + 6 * x, 0.8) + 0.52 * peak(n, 7 + 10 * x, 0.65)) * 0.74
     case 'growl':
       return (
         (n % 2 ? 0.45 : 0.8) / n + 0.72 * peak(n, 3 + 9 * x, 1.7) + 0.32 * peak(n, 9 + 13 * x, 2)
       )
+    case 'hollow':
+      return n % 2 ? (1 + 2 * x) / n ** 1.35 : 0
+    case 'liquid':
+      return (0.6 * Math.cos(n * 0.7 + x * Math.PI) + 0.3) * Math.exp(-n / 5)
+    case 'metallic':
+      return (n % 5 === 2 ? 1 : -0.4) * peak(n, 7 + 16 * x, 5) * 0.65
+    case 'monster':
+      return (n % 3 ? -0.36 : 0.83) * (peak(n, 6 + 12 * x, 3) + 0.52 * peak(n, 21 - 12 * x, 2))
+    case 'spectral':
+      return (n & (n - 1)) === 0 ? 0.66 * peak(Math.log2(n), 1 + x * 5, 1.1) : 0
+    case 'string':
+      return (1 - 0.72 * Math.cos(n * (0.42 + 1.1 * x))) / n ** (1.4 - 0.4 * x)
+    case 'vocal':
+      return 0.74 * peak(n, 2 + 4 * x, 1) - 0.48 * peak(n, 13 - 5 * x, 1.6)
   }
 }
 function read(data: Float32Array, level: number, frame: number, phase: number): number {

@@ -147,7 +147,7 @@ export const HELP = {
   noise_level:
     'Mixes in white noise: the "shhh" of a radio between stations. A little adds breath to a flute or air to a pad; a lot makes wind, sweeps and risers. With the oscillators turned down and a short envelope, it plays hi-hats on the keys.',
   osc_bank:
-    'Choose a set of shapes for the next note. Try Glass for clear overtones or Growl for a rough bass.',
+    'Choose a set of shapes for the next note. Try Bell for chimes, Hollow for a soft reed, Vocal for vowel sounds or Monster for a rough bass.',
   osc_detune:
     'Pushes this oscillator a tiny bit out of tune. When the two oscillators are slightly apart, they rub against each other and sound thick and shimmery, like a choir instead of one singer.',
   osc_level: 'How loud this oscillator is. Turn one all the way down to hear the other on its own.',
