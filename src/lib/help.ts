@@ -190,6 +190,8 @@ export const HELP = {
     'Route one source to several controls. Negative amounts reverse direction. Routes sharing a destination share its range. LFO rate and sync follow the LFO cards, independently of their depth. Pitch covers a semitone and filter covers four octaves. Balance moves toward oscillator 2. Enable wavetable, vowel mix, drive mix or unison to hear their respective targets.',
   panel_mix:
     "The instrument's place in the mix. Pan sets where it sits between the left and right speakers, so instruments spread out instead of crowding the middle. The EQ is a tone control with three knobs, like on a stereo: Low for the deep bass, Mid for the middle and High for the bright top. Double-click a knob to put it back. On the synth, this moves the keyboard and every loop pad together.",
+  panel_mod_env:
+    'Choose this envelope as a source in the matrix. Each key rises to full depth during attack, falls to sustain during decay and returns to zero on release. Timing changes apply to new notes. Lengthen the Amp release to hear a longer tail.',
   panel_osc:
     'An oscillator is the part that actually makes the sound: it vibrates really fast, like a guitar string. The synth has two, and you hear them mixed together.',
   panel_pitch_env:

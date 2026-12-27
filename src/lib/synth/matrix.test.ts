@@ -5,7 +5,7 @@ import { SongStore } from '../song.svelte.js'
 import { FACTORY_PRESETS } from './factory_presets.js'
 import { presetPreviewLoop } from './presets.js'
 
-test.each(['Orbit Keys'])(
+test.each(['Orbit Keys', 'Glass Bloom'])(
   '%s keeps modulation through preset, pad, undo and shared reload',
   (name) => {
     const patch = FACTORY_PRESETS.find((x) => x.name === name)

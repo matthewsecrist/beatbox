@@ -1,4 +1,10 @@
-export const SOURCES = { lfo1: 'LFO 1', lfo2: 'LFO 2', velocity: 'Velocity' }
+export const SOURCES = {
+  env1: 'Envelope 1',
+  env2: 'Envelope 2',
+  lfo1: 'LFO 1',
+  lfo2: 'LFO 2',
+  velocity: 'Velocity'
+}
 export const TARGETS = {
   drive: 'Drive',
   filter: 'Filter cutoff',
