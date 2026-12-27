@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 
 import { SongStore } from '../../song.svelte.js'
+import { CHARACTERS } from '../../vocals/characters.js'
 import { EXAMPLES, getExample, listExamples } from './index.js'
 
 test('Midnight Arcade is an example with loops and an arrangement', () => {
@@ -65,6 +66,12 @@ test('Neon Relay keeps its four vocal parts aligned when opened', () => {
   const store = new SongStore(example)
   const vocals = store.loops.filter((loop) => loop?.lyrics)
   expect(vocals).toHaveLength(4)
+  const names = ['Digital Choir', 'Retro Computer', 'Pocket Robot', 'Whisper']
+  expect(vocals.map((loop) => loop?.params)).toMatchObject(names.map((name) => CHARACTERS[name]))
+  const parts = vocals.flatMap((loop) => loop?.lyrics?.syllables ?? [])
+  expect(parts.some((s) => s.pause === 'breath')).toBe(true)
+  expect(parts.some((s) => s.pause === 'rest')).toBe(true)
+  expect(parts.some((s) => s.text === '—' && s.phonemes.join(' ') === 'UW Z')).toBe(true)
   for (const loop of vocals) {
     if (!loop?.lyrics) throw new Error('Missing vocal part')
     expect(loop.events.filter((event) => event.on).map((event) => event.syllable)).toEqual(

@@ -2394,21 +2394,35 @@
           "midi": 59,
           "on": true,
           "velocity": 0.9,
+          "syllable": 6,
           "bend": {
             "in": {
               "duration": 0.16,
               "semitones": -2
-            },
+            }
+          }
+        },
+        {
+          "t": 3,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 3,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.77,
+          "syllable": 7,
+          "bend": {
             "out": {
               "duration": 0.22,
               "semitones": -1
             }
-          },
-          "syllable": 6
+          }
         },
         {
           "t": 3.225,
-          "midi": 59,
+          "midi": 55,
           "on": false
         },
         {
@@ -2416,7 +2430,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.96,
-          "syllable": 7
+          "syllable": 8
         },
         {
           "t": 4.24,
@@ -2428,7 +2442,7 @@
           "midi": 60,
           "on": true,
           "velocity": 0.79,
-          "syllable": 8
+          "syllable": 9
         },
         {
           "t": 4.49,
@@ -2440,7 +2454,7 @@
           "midi": 59,
           "on": true,
           "velocity": 0.79,
-          "syllable": 9
+          "syllable": 10
         },
         {
           "t": 4.74,
@@ -2452,7 +2466,7 @@
           "midi": 55,
           "on": true,
           "velocity": 0.79,
-          "syllable": 10
+          "syllable": 11
         },
         {
           "t": 5.115,
@@ -2474,7 +2488,7 @@
               "semitones": -1
             }
           },
-          "syllable": 11
+          "syllable": 12
         },
         {
           "t": 5.35625,
@@ -2486,7 +2500,7 @@
           "midi": 54,
           "on": true,
           "velocity": 0.96,
-          "syllable": 12
+          "syllable": 13
         },
         {
           "t": 6.365,
@@ -2498,7 +2512,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.79,
-          "syllable": 13
+          "syllable": 14
         },
         {
           "t": 6.615,
@@ -2510,7 +2524,7 @@
           "midi": 54,
           "on": true,
           "velocity": 0.79,
-          "syllable": 14
+          "syllable": 15
         },
         {
           "t": 6.865,
@@ -2532,7 +2546,7 @@
               "semitones": -1
             }
           },
-          "syllable": 15
+          "syllable": 16
         },
         {
           "t": 7.1125,
@@ -2541,9 +2555,17 @@
         }
       ],
       "params": {
-        "fx_chorus_mix": 0.16,
+        "fx_chorus_mix": 0.04,
         "fx_delay_mix": 0.09,
-        "fx_delay_feedback": 0.24
+        "fx_delay_feedback": 0.24,
+        "voice_breath": 0.12,
+        "voice_clarity": 1,
+        "voice_consonants": 1,
+        "voice_formant": 0,
+        "voice_harmony": 7,
+        "voice_size": 4,
+        "voice_transition": 92,
+        "voice_vibrato": 24
       },
       "lyrics": {
         "text": "Neon relay Pass the glow Over the rooftops Down to the road",
@@ -2551,82 +2573,104 @@
           {
             "phonemes": ["N", "IY"],
             "stress": 1,
-            "text": "Ne"
+            "text": "Ne",
+            "word": 0
           },
           {
             "phonemes": ["AA", "N"],
             "stress": 0,
-            "text": "on"
+            "text": "on",
+            "word": 0
           },
           {
             "phonemes": ["R", "IY"],
             "stress": 1,
-            "text": "re"
+            "text": "re",
+            "word": 1
           },
           {
             "phonemes": ["L", "EY"],
             "stress": 2,
-            "text": "lay"
+            "text": "lay",
+            "word": 1
           },
           {
             "phonemes": ["P", "AE", "S"],
             "stress": 1,
-            "text": "Pass"
+            "text": "Pass",
+            "word": 2
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 3
           },
           {
             "phonemes": ["G", "L", "OW"],
             "stress": 1,
-            "text": "glow"
+            "text": "glow",
+            "word": 4
           },
           {
             "phonemes": ["OW"],
             "stress": 1,
-            "text": "O"
+            "text": "—",
+            "word": 4
+          },
+          {
+            "phonemes": ["OW"],
+            "stress": 1,
+            "text": "O",
+            "word": 5
           },
           {
             "phonemes": ["V", "ER"],
             "stress": 0,
-            "text": "ver"
+            "text": "ver",
+            "word": 5
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 6
           },
           {
             "phonemes": ["R", "UW", "F"],
             "stress": 1,
-            "text": "roof"
+            "text": "roof",
+            "word": 7
           },
           {
             "phonemes": ["T", "AA", "P", "S"],
             "stress": 2,
-            "text": "tops"
+            "text": "tops",
+            "word": 7
           },
           {
             "phonemes": ["D", "AW", "N"],
             "stress": 1,
-            "text": "Down"
+            "text": "Down",
+            "word": 8
           },
           {
             "phonemes": ["T", "UW"],
             "stress": 1,
-            "text": "to"
+            "text": "to",
+            "word": 9
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 10
           },
           {
             "phonemes": ["R", "OW", "D"],
             "stress": 1,
-            "text": "road"
+            "text": "road",
+            "word": 11
           }
         ]
       }
@@ -2709,11 +2753,23 @@
           "on": false
         },
         {
+          "midi": 50,
+          "t": 6,
+          "on": true,
+          "velocity": 0.32,
+          "syllable": 6
+        },
+        {
+          "t": 7,
+          "midi": 50,
+          "on": false
+        },
+        {
           "t": 7.125,
           "midi": 50,
           "on": true,
           "velocity": 0.96,
-          "syllable": 6
+          "syllable": 7
         },
         {
           "t": 7.365,
@@ -2725,7 +2781,7 @@
           "midi": 47,
           "on": true,
           "velocity": 0.79,
-          "syllable": 7
+          "syllable": 8
         },
         {
           "t": 7.615,
@@ -2737,7 +2793,7 @@
           "midi": 52,
           "on": true,
           "velocity": 0.9,
-          "syllable": 8
+          "syllable": 9
         },
         {
           "t": 7.89375,
@@ -2749,7 +2805,15 @@
         "pan": 0.24,
         "fx_crush": 0.09,
         "fx_delay_mix": 0.14,
-        "fx_delay_time": "1/8"
+        "fx_delay_time": "1/8",
+        "voice_breath": 0,
+        "voice_clarity": 1.45,
+        "voice_consonants": 1.24,
+        "voice_formant": -3,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 8,
+        "voice_vibrato": 0
       },
       "lyrics": {
         "text": "Your turn My turn Catch it Let it go",
@@ -2757,47 +2821,62 @@
           {
             "phonemes": ["Y", "AO", "R"],
             "stress": 1,
-            "text": "Your"
+            "text": "Your",
+            "word": 0
           },
           {
             "phonemes": ["T", "ER", "N"],
             "stress": 1,
-            "text": "turn"
+            "text": "turn",
+            "word": 1
           },
           {
             "phonemes": ["M", "AY"],
             "stress": 1,
-            "text": "My"
+            "text": "My",
+            "word": 2
           },
           {
             "phonemes": ["T", "ER", "N"],
             "stress": 1,
-            "text": "turn"
+            "text": "turn",
+            "word": 3
           },
           {
             "phonemes": ["K", "AE", "CH"],
             "stress": 1,
-            "text": "Catch"
+            "text": "Catch",
+            "word": 4
           },
           {
             "phonemes": ["IH", "T"],
             "stress": 1,
-            "text": "it"
+            "text": "it",
+            "word": 5
+          },
+          {
+            "text": "rest",
+            "pause": "rest",
+            "phonemes": ["HH"],
+            "stress": 0
           },
           {
             "phonemes": ["L", "EH", "T"],
             "stress": 1,
-            "text": "Let"
+            "text": "Let",
+            "word": 6
           },
           {
             "phonemes": ["IH", "T"],
             "stress": 1,
-            "text": "it"
+            "text": "it",
+            "word": 7
           },
           {
             "phonemes": ["G", "OW"],
             "stress": 1,
-            "text": "go"
+            "text": "go",
+            "word": 8
           }
         ]
       }
@@ -2940,21 +3019,47 @@
           "midi": 60,
           "on": true,
           "velocity": 0.9,
+          "syllable": 9,
           "bend": {
             "in": {
               "duration": 0.16,
               "semitones": -2
-            },
+            }
+          }
+        },
+        {
+          "t": 5.5,
+          "midi": 60,
+          "on": false
+        },
+        {
+          "t": 5.5,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.77,
+          "syllable": 10,
+          "bend": {
             "out": {
               "duration": 0.22,
               "semitones": -1
             }
-          },
-          "syllable": 9
+          }
         },
         {
           "t": 5.89375,
-          "midi": 60,
+          "midi": 57,
+          "on": false
+        },
+        {
+          "midi": 57,
+          "t": 6,
+          "on": true,
+          "velocity": 0.32,
+          "syllable": 11
+        },
+        {
+          "t": 6.17,
+          "midi": 57,
           "on": false
         },
         {
@@ -2962,7 +3067,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.96,
-          "syllable": 10
+          "syllable": 12
         },
         {
           "t": 6.49,
@@ -2974,7 +3079,7 @@
           "midi": 54,
           "on": true,
           "velocity": 0.79,
-          "syllable": 11
+          "syllable": 13
         },
         {
           "t": 6.865,
@@ -2996,7 +3101,7 @@
               "semitones": -1
             }
           },
-          "syllable": 12
+          "syllable": 14
         },
         {
           "t": 7.89375,
@@ -3008,7 +3113,7 @@
           "midi": 47,
           "on": true,
           "velocity": 0.96,
-          "syllable": 13
+          "syllable": 15
         },
         {
           "t": 8.365,
@@ -3020,7 +3125,7 @@
           "midi": 55,
           "on": true,
           "velocity": 0.79,
-          "syllable": 14
+          "syllable": 16
         },
         {
           "t": 8.74,
@@ -3042,7 +3147,7 @@
               "semitones": -1
             }
           },
-          "syllable": 15
+          "syllable": 17
         },
         {
           "t": 9.89375,
@@ -3054,7 +3159,7 @@
           "midi": 52,
           "on": true,
           "velocity": 0.96,
-          "syllable": 16
+          "syllable": 18
         },
         {
           "t": 10.49,
@@ -3066,7 +3171,7 @@
           "midi": 55,
           "on": true,
           "velocity": 0.79,
-          "syllable": 17
+          "syllable": 19
         },
         {
           "t": 10.865,
@@ -3078,21 +3183,35 @@
           "midi": 59,
           "on": true,
           "velocity": 0.9,
+          "syllable": 20,
           "bend": {
             "in": {
               "duration": 0.16,
               "semitones": -2
-            },
+            }
+          }
+        },
+        {
+          "t": 11.5,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 11.5,
+          "midi": 55,
+          "on": true,
+          "velocity": 0.77,
+          "syllable": 21,
+          "bend": {
             "out": {
               "duration": 0.22,
               "semitones": -1
             }
-          },
-          "syllable": 18
+          }
         },
         {
           "t": 11.89375,
-          "midi": 59,
+          "midi": 55,
           "on": false
         },
         {
@@ -3100,7 +3219,7 @@
           "midi": 52,
           "on": true,
           "velocity": 0.96,
-          "syllable": 19
+          "syllable": 22
         },
         {
           "t": 12.24,
@@ -3112,7 +3231,7 @@
           "midi": 55,
           "on": true,
           "velocity": 0.79,
-          "syllable": 20
+          "syllable": 23
         },
         {
           "t": 12.615,
@@ -3124,7 +3243,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.79,
-          "syllable": 21
+          "syllable": 24
         },
         {
           "t": 13.115,
@@ -3146,7 +3265,7 @@
               "semitones": -1
             }
           },
-          "syllable": 22
+          "syllable": 25
         },
         {
           "t": 13.89375,
@@ -3158,7 +3277,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.96,
-          "syllable": 23
+          "syllable": 26
         },
         {
           "t": 14.24,
@@ -3170,7 +3289,7 @@
           "midi": 54,
           "on": true,
           "velocity": 0.79,
-          "syllable": 24
+          "syllable": 27
         },
         {
           "t": 14.74,
@@ -3192,7 +3311,7 @@
               "semitones": -1
             }
           },
-          "syllable": 25
+          "syllable": 28
         },
         {
           "t": 15.89375,
@@ -3202,7 +3321,15 @@
       ],
       "params": {
         "pan": -0.07,
-        "fx_chorus_mix": 0.08
+        "fx_chorus_mix": 0.08,
+        "voice_breath": 0,
+        "voice_clarity": 1,
+        "voice_consonants": 0.78,
+        "voice_formant": 4,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 36,
+        "voice_vibrato": 18
       },
       "lyrics": {
         "text": "One blue light In a window Two red shoes On the stairs I tap twice On the glass And the whole block Flashes back",
@@ -3210,132 +3337,176 @@
           {
             "phonemes": ["W", "AH", "N"],
             "stress": 1,
-            "text": "One"
+            "text": "One",
+            "word": 0
           },
           {
             "phonemes": ["B", "L", "UW"],
             "stress": 1,
-            "text": "blue"
+            "text": "blue",
+            "word": 1
           },
           {
             "phonemes": ["L", "AY", "T"],
             "stress": 1,
-            "text": "light"
+            "text": "light",
+            "word": 2
           },
           {
             "phonemes": ["IH", "N"],
             "stress": 0,
-            "text": "In"
+            "text": "In",
+            "word": 3
           },
           {
             "phonemes": ["AH"],
             "stress": 0,
-            "text": "a"
+            "text": "a",
+            "word": 4
           },
           {
             "phonemes": ["W", "IH", "N"],
             "stress": 1,
-            "text": "win"
+            "text": "win",
+            "word": 5
           },
           {
             "phonemes": ["D", "OW"],
             "stress": 0,
-            "text": "dow"
+            "text": "dow",
+            "word": 5
           },
           {
             "phonemes": ["T", "UW"],
             "stress": 1,
-            "text": "Two"
+            "text": "Two",
+            "word": 6
           },
           {
             "phonemes": ["R", "EH", "D"],
             "stress": 1,
-            "text": "red"
+            "text": "red",
+            "word": 7
           },
           {
-            "phonemes": ["SH", "UW", "Z"],
+            "phonemes": ["SH", "UW"],
             "stress": 1,
-            "text": "shoes"
+            "text": "shoes",
+            "word": 8
+          },
+          {
+            "phonemes": ["UW", "Z"],
+            "stress": 1,
+            "text": "—",
+            "word": 8
+          },
+          {
+            "text": "breath",
+            "pause": "breath",
+            "phonemes": ["HH"],
+            "stress": 0
           },
           {
             "phonemes": ["AA", "N"],
             "stress": 1,
-            "text": "On"
+            "text": "On",
+            "word": 9
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 10
           },
           {
             "phonemes": ["S", "T", "EH", "R", "Z"],
             "stress": 1,
-            "text": "stairs"
+            "text": "stairs",
+            "word": 11
           },
           {
             "phonemes": ["AY"],
             "stress": 1,
-            "text": "I"
+            "text": "I",
+            "word": 12
           },
           {
             "phonemes": ["T", "AE", "P"],
             "stress": 1,
-            "text": "tap"
+            "text": "tap",
+            "word": 13
           },
           {
             "phonemes": ["T", "W", "AY", "S"],
             "stress": 1,
-            "text": "twice"
+            "text": "twice",
+            "word": 14
           },
           {
             "phonemes": ["AA", "N"],
             "stress": 1,
-            "text": "On"
+            "text": "On",
+            "word": 15
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 16
           },
           {
-            "phonemes": ["G", "L", "AE", "S"],
+            "phonemes": ["G", "L", "AE"],
             "stress": 1,
-            "text": "glass"
+            "text": "glass",
+            "word": 17
+          },
+          {
+            "phonemes": ["AE", "S"],
+            "stress": 1,
+            "text": "—",
+            "word": 17
           },
           {
             "phonemes": ["AH", "N", "D"],
             "stress": 0,
-            "text": "And"
+            "text": "And",
+            "word": 18
           },
           {
             "phonemes": ["DH", "AH"],
             "stress": 0,
-            "text": "the"
+            "text": "the",
+            "word": 19
           },
           {
             "phonemes": ["HH", "OW", "L"],
             "stress": 1,
-            "text": "whole"
+            "text": "whole",
+            "word": 20
           },
           {
             "phonemes": ["B", "L", "AA", "K"],
             "stress": 1,
-            "text": "block"
+            "text": "block",
+            "word": 21
           },
           {
             "phonemes": ["F", "L", "AE"],
             "stress": 1,
-            "text": "Fla"
+            "text": "Fla",
+            "word": 22
           },
           {
             "phonemes": ["SH", "IH", "Z"],
             "stress": 0,
-            "text": "shes"
+            "text": "shes",
+            "word": 22
           },
           {
             "phonemes": ["B", "AE", "K"],
             "stress": 1,
-            "text": "back"
+            "text": "back",
+            "word": 23
           }
         ]
       }
@@ -3428,6 +3599,18 @@
           "on": false
         },
         {
+          "midi": 48,
+          "t": 1.92,
+          "on": true,
+          "velocity": 0.32,
+          "syllable": 6
+        },
+        {
+          "t": 2.09,
+          "midi": 48,
+          "on": false
+        },
+        {
           "t": 2.125,
           "midi": 48,
           "on": true,
@@ -3442,7 +3625,7 @@
               "semitones": -1
             }
           },
-          "syllable": 6
+          "syllable": 7
         },
         {
           "t": 2.74,
@@ -3464,7 +3647,7 @@
               "semitones": -1
             }
           },
-          "syllable": 7
+          "syllable": 8
         },
         {
           "t": 3.89375,
@@ -3476,7 +3659,7 @@
           "midi": 52,
           "on": true,
           "velocity": 0.96,
-          "syllable": 8
+          "syllable": 9
         },
         {
           "t": 4.365,
@@ -3488,7 +3671,7 @@
           "midi": 55,
           "on": true,
           "velocity": 0.79,
-          "syllable": 9
+          "syllable": 10
         },
         {
           "t": 4.74,
@@ -3500,7 +3683,7 @@
           "midi": 60,
           "on": true,
           "velocity": 0.79,
-          "syllable": 10
+          "syllable": 11
         },
         {
           "t": 5.24,
@@ -3522,7 +3705,7 @@
               "semitones": -1
             }
           },
-          "syllable": 11
+          "syllable": 12
         },
         {
           "t": 5.89375,
@@ -3530,11 +3713,23 @@
           "on": false
         },
         {
+          "midi": 54,
+          "t": 5.92,
+          "on": true,
+          "velocity": 0.32,
+          "syllable": 13
+        },
+        {
+          "t": 6.09,
+          "midi": 54,
+          "on": false
+        },
+        {
           "t": 6.125,
           "midi": 54,
           "on": true,
           "velocity": 0.96,
-          "syllable": 12
+          "syllable": 14
         },
         {
           "t": 6.49,
@@ -3546,7 +3741,7 @@
           "midi": 57,
           "on": true,
           "velocity": 0.79,
-          "syllable": 13
+          "syllable": 15
         },
         {
           "t": 6.74,
@@ -3558,28 +3753,50 @@
           "midi": 59,
           "on": true,
           "velocity": 0.9,
+          "syllable": 16,
           "bend": {
             "in": {
               "duration": 0.16,
               "semitones": -2
-            },
+            }
+          }
+        },
+        {
+          "t": 7.5,
+          "midi": 59,
+          "on": false
+        },
+        {
+          "t": 7.5,
+          "midi": 57,
+          "on": true,
+          "velocity": 0.77,
+          "syllable": 17,
+          "bend": {
             "out": {
               "duration": 0.22,
               "semitones": -1
             }
-          },
-          "syllable": 14
+          }
         },
         {
           "t": 7.89375,
-          "midi": 59,
+          "midi": 57,
           "on": false
         }
       ],
       "params": {
-        "fx_delay_mix": 0.22,
+        "fx_delay_mix": 0.16,
         "fx_delay_feedback": 0.32,
-        "fx_reverb_mix": 0.15
+        "fx_reverb_mix": 0.15,
+        "voice_breath": 0.96,
+        "voice_clarity": 1.25,
+        "voice_consonants": 1,
+        "voice_formant": 0,
+        "voice_harmony": 0,
+        "voice_size": 1,
+        "voice_transition": 90,
+        "voice_vibrato": 0
       },
       "lyrics": {
         "text": "Is there anybody Out there I can see you Clear as day",
@@ -3587,77 +3804,110 @@
           {
             "phonemes": ["IH", "Z"],
             "stress": 1,
-            "text": "Is"
+            "text": "Is",
+            "word": 0
           },
           {
             "phonemes": ["DH", "EH", "R"],
             "stress": 1,
-            "text": "there"
+            "text": "there",
+            "word": 1
           },
           {
             "phonemes": ["EH"],
             "stress": 1,
-            "text": "a"
+            "text": "a",
+            "word": 2
           },
           {
             "phonemes": ["N", "IY"],
             "stress": 0,
-            "text": "ny"
+            "text": "ny",
+            "word": 2
           },
           {
             "phonemes": ["B", "AH"],
             "stress": 0,
-            "text": "bo"
+            "text": "bo",
+            "word": 2
           },
           {
             "phonemes": ["D", "IY"],
             "stress": 0,
-            "text": "dy"
+            "text": "dy",
+            "word": 2
+          },
+          {
+            "text": "breath",
+            "pause": "breath",
+            "phonemes": ["HH"],
+            "stress": 0
           },
           {
             "phonemes": ["AW", "T"],
             "stress": 1,
-            "text": "Out"
+            "text": "Out",
+            "word": 3
           },
           {
             "phonemes": ["DH", "EH", "R"],
             "stress": 1,
-            "text": "there"
+            "text": "there",
+            "word": 4
           },
           {
             "phonemes": ["AY"],
             "stress": 1,
-            "text": "I"
+            "text": "I",
+            "word": 5
           },
           {
             "phonemes": ["K", "AE", "N"],
             "stress": 1,
-            "text": "can"
+            "text": "can",
+            "word": 6
           },
           {
             "phonemes": ["S", "IY"],
             "stress": 1,
-            "text": "see"
+            "text": "see",
+            "word": 7
           },
           {
             "phonemes": ["Y", "UW"],
             "stress": 1,
-            "text": "you"
+            "text": "you",
+            "word": 8
+          },
+          {
+            "text": "breath",
+            "pause": "breath",
+            "phonemes": ["HH"],
+            "stress": 0
           },
           {
             "phonemes": ["K", "L", "IH", "R"],
             "stress": 1,
-            "text": "Clear"
+            "text": "Clear",
+            "word": 9
           },
           {
             "phonemes": ["AE", "Z"],
             "stress": 1,
-            "text": "as"
+            "text": "as",
+            "word": 10
           },
           {
             "phonemes": ["D", "EY"],
             "stress": 1,
-            "text": "day"
+            "text": "day",
+            "word": 11
+          },
+          {
+            "phonemes": ["EY"],
+            "stress": 1,
+            "text": "—",
+            "word": 11
           }
         ]
       }
