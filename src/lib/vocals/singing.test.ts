@@ -336,7 +336,16 @@ test('a shared pad keeps its singer after preset load, undo and redo, with words
   const loop = await helloRobot()
   const store = new SongStore()
   store.setLoop(loop)
-  const params = { ...DEFAULT_PARAMS, voice_breath: 0.35, voice_harmony: -12, voice_size: 4 }
+  const params = {
+    ...DEFAULT_PARAMS,
+    vocoder_attack: 9,
+    vocoder_mix: 0.8,
+    vocoder_release: 84,
+    vocoder_unvoiced: 0.6,
+    voice_breath: 0.35,
+    voice_harmony: -12,
+    voice_size: 4
+  }
   const preset = presetSchema.parse({ name: 'Low', params: { ...params, lyrics: loop.lyrics } })
   expect(preset.params).not.toHaveProperty('lyrics')
   store.setParams({ ...DEFAULT_PARAMS, ...preset.params }, 0)
@@ -345,8 +354,19 @@ test('a shared pad keeps its singer after preset load, undo and redo, with words
   store.redo()
   const shared = new SongStore(songSchema.parse({ ...store.toSongDoc(), name: 'Choir' }))
   expect(shared.loops[0]?.params).toMatchObject(voiceOf(params))
+  expect(shared.loops[0]?.params).toMatchObject({
+    vocoder_attack: 9,
+    vocoder_mix: 0.8,
+    vocoder_release: 84,
+    vocoder_unvoiced: 0.6
+  })
+  expect(DEFAULT_PARAMS.vocoder_mix).toBe(0)
   expect(shared.loops[0]?.lyrics).toEqual(loop.lyrics)
   for (const bad of [
+    { vocoder_mix: 1.1 },
+    { vocoder_attack: 0 },
+    { vocoder_release: 501 },
+    { vocoder_unvoiced: -1 },
     { voice_harmony: 1 },
     { voice_size: 7 },
     { voice_size: 1.5 },

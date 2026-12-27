@@ -3508,6 +3508,10 @@
         }
       ],
       "params": {
+        "vocoder_mix": 0.2,
+        "attack": 0.005,
+        "filter_cutoff": 8000,
+        "osc1_wave": "sawtooth",
         "voice_breath": 0,
         "voice_clarity": 1.16,
         "voice_consonants": 1.1,

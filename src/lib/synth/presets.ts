@@ -73,6 +73,30 @@ export function presetPreviewLoop(
   selected: Loop | null,
   midi: number
 ): Loop {
+  // Vocoder previews need words to demonstrate the carrier. Keep any
+  // existing lyric assignments, or supply a two-syllable audition.
+  if (params.vocoder_mix) {
+    if (selected?.lyrics) return { ...selected, params }
+    const loop: Loop = loopFromNotes(
+      { bpm, events: [], length: 0, params, slot: 0 },
+      {
+        beats: 4,
+        notes: [
+          { id: 0, length: 1, midi, start: 0, syllable: 0, velocity: 1 },
+          { id: 1, length: 2, midi, start: 1, syllable: 1, velocity: 1 }
+        ]
+      },
+      bpm
+    )
+    loop.lyrics = {
+      syllables: [
+        { phonemes: ['HH', 'AH'], stress: 0, text: 'Hel' },
+        { phonemes: ['L', 'OW'], stress: 1, text: 'lo' }
+      ],
+      text: 'Hello'
+    }
+    return loop
+  }
   if (selected) {
     const loop: Loop = { ...selected, params }
     delete loop.lyrics

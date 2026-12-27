@@ -2,7 +2,8 @@
   import { Square, Volume2 } from '@lucide/svelte'
   import { onMount } from 'svelte'
 
-  import type { TransportDetail } from './types.js'
+  import type { Synth } from './synth/engine.js'
+  import type { SynthParams, TransportDetail } from './types.js'
 
   import { getContext } from './audio.js'
   import { effects } from './effects.js'
@@ -17,15 +18,19 @@
   // another tab is open. `level` is the synth's volume.
   let {
     apply,
+    enabled,
     level,
     locked,
     sound,
+    synth,
     text = $bindable()
   }: {
     apply: (voice: VoiceSettings) => void
+    enabled: boolean
     level: number
     locked: boolean
-    sound: VoiceSettings
+    sound: SynthParams
+    synth: null | Synth
     text: string
   } = $props()
   const current = $derived(voiceOf(sound))
@@ -34,8 +39,11 @@
   let status = $state('')
   const speaker = createSpeaker(
     getContext,
-    () => effects.channel('synth'),
-    (on) => (speaking = on)
+    () => synth?.speakThrough?.($state.snapshot(sound)) ?? effects.channel('synth'),
+    (on) => {
+      speaking = on
+      if (!on) synth?.stopSpeech?.()
+    }
   )
 
   // The song bar's Stop stops everything, this included.
@@ -45,12 +53,20 @@
 
   function speak(voice = current, demo = false) {
     status = ''
-    speaker.speak(demo ? 'hello robot' : text, level, undefined, voice, demo).then(
-      (spoke) => {
-        if (!spoke) status = 'Type a word with letters or numbers'
-      },
-      () => (status = 'Could not generate speech')
-    )
+    speaker
+      .speak(
+        demo ? 'hello robot' : text,
+        enabled && sound.vocoder_mix ? 1 : level,
+        undefined,
+        voice,
+        demo
+      )
+      .then(
+        (spoke) => {
+          if (!spoke) status = 'Type a word with letters or numbers'
+        },
+        () => (status = 'Could not generate speech')
+      )
   }
 
   onMount(() => {
@@ -87,6 +103,13 @@
       ? 'Select a voice to preview it.'
       : 'Select a voice to apply it and hear “hello robot”. Open a pad before switching to Voice to change its singer.'}
   </p>
+  {#if sound.vocoder_mix}
+    <p class="text-sm text-amber-200" role="status">
+      {enabled
+        ? 'Hold a chord and press Speak, or let Beatbox play a demo chord. On lyric pads, add overlapping notes to harmonize the words.'
+        : 'Vocoder unavailable. Playing the original voice.'}
+    </p>
+  {/if}
   <form
     id="voice-form"
     class="flex flex-wrap items-center gap-2"

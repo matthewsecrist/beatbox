@@ -356,7 +356,8 @@ export function createPlayer(
           e.velocity,
           bend,
           duration,
-          e.sung && withVoice(e.sung)
+          e.sung && withVoice(e.sung),
+          ...(loop.lyrics && loop.params.vocoder_mix ? [true] : [])
         )
         sounding.add(key)
       } else {

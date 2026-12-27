@@ -45,3 +45,12 @@ test('preset previews keep the selected score and timing without inheriting or c
     slot: 0
   })
 })
+
+test('vocoder previews supply speech and preserve existing lyric pads', () => {
+  const params = { vocoder_mix: 0.8 }
+  const loop = presetPreviewLoop(params, 120, null, 48)
+  expect(loop.lyrics?.text).toBe('Hello')
+  expect(loop.events.filter((e) => e.on).map((e) => e.syllable)).toEqual([0, 1])
+  expect(presetPreviewLoop(params, 120, loop, 60)).toEqual(loop)
+  expect(presetPreviewLoop({}, 120, loop, 60).lyrics).toBeUndefined()
+})

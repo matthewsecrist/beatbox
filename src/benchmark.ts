@@ -1,5 +1,8 @@
+import type { SungSyllable } from './lib/vocals/singing.js'
+
 import { createSynth } from './lib/synth/engine.js'
 import { FACTORY_PRESETS } from './lib/synth/factory_presets.js'
+import { vocoderReady } from './lib/synth/vocoder.js'
 import { tablesReady } from './lib/synth/wavetable.js'
 import { TABLE_BYTES } from './lib/synth/wavetable_dsp.js'
 
@@ -53,6 +56,13 @@ async function run(name: string) {
     await synth.ready()
     const workletStartupMs = performance.now() - startWorklets
     if (!tablesReady(ctx)) throw new Error('Wavetable module failed to load')
+    const roots = [36, 40, 43, 47, 48, 52, 55, 59]
+    const syllable: SungSyllable = { phonemes: ['S', 'AE', 'T'], stress: 1 }
+    const vocoding = !!patch.vocoder_mix
+    if (vocoding) {
+      if (!vocoderReady(ctx)) throw new Error('Vocoder module failed to load')
+      for (const root of roots) await synth.prepareSung?.(syllable, root, 0.25)
+    }
     synth.setTempo(120)
     const before = heap()
     let late = 0,
@@ -69,9 +79,19 @@ async function run(name: string) {
         throw new Error('Interrupted. Keep the page visible and retry.')
       const t = performance.now()
       if (t - target > 20) late++
-      for (const [pad, root] of [36, 40, 43, 47, 48, 52, 55, 59].entries()) {
+      for (const [pad, root] of roots.entries()) {
         for (const midi of [root, root + 12])
-          synth.noteOn(midi, ctx.currentTime, `pad${pad}:${midi}`, patch)
+          synth.noteOn(
+            midi,
+            ctx.currentTime,
+            `pad${pad}:${midi}`,
+            patch,
+            1,
+            undefined,
+            0.25,
+            vocoding && midi === root ? syllable : undefined,
+            vocoding
+          )
       }
       for (const midi of [60, 64, 67, 71]) synth.noteOn(midi)
       const counts = synth.voiceCounts()
@@ -117,6 +137,7 @@ async function run(name: string) {
       remaining,
       tail,
       underruns: stats?.underrunEvents ?? null,
+      vocoding,
       wavetableBytes: TABLE_BYTES,
       workletStartupMs,
       worstScheduleMs: costs.at(-1)

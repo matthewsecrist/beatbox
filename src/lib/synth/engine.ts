@@ -21,6 +21,8 @@ import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
 import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js'
+import { createVocoder, prepareVocoder, vocoderReady } from './vocoder.js'
+import { DEFAULT_VOCODER } from './vocoder_dsp.js'
 import { createTable, prepareTables, type TableSource } from './wavetable.js'
 import { DEFAULT_TABLES } from './wavetable_dsp.js'
 
@@ -28,6 +30,7 @@ export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
+  ...DEFAULT_VOCODER,
   ...DEFAULT_FORMANTS,
   attack: 0.01,
   decay: 0.3,
@@ -187,6 +190,7 @@ interface SoundFx {
   // Made once the sound is moved off the centre.
   pan: null | Panner
   room: null | { reverb: ConvolverNode; send: GainNode; size: number }
+  vocoder?: { unit: ReturnType<typeof createVocoder>; users: number }
 }
 
 // Drive: the oscillators are scaled so their loudest possible peak sits at 1, pushed
@@ -391,8 +395,8 @@ export interface Synth {
   noteOff(key: VoiceKey, at?: number): void
   // `velocity` (0-1) scales the note's level, and its filter envelope by `filter_velocity`.
   // Optional per-note bend; here its durations and the note's length are SECONDS.
-  // With `sung`, the robot voice sings that syllable for `duration` in place of the
-  // oscillators, through the sound's own effects and pan.
+  // With `sung`, the robot sings for `duration`. A vocoder uses the
+  // oscillators of every note in the lyric chord as its carrier.
   noteOn(
     midi: number,
     at?: number,
@@ -401,7 +405,8 @@ export interface Synth {
     velocity?: number,
     bend?: NoteBend,
     duration?: number,
-    sung?: SungSyllable
+    sung?: SungSyllable,
+    lyricChord?: boolean
   ): void
   now(): number
   // Warm the vocal cache before the note enters the playback window.
@@ -418,8 +423,10 @@ export interface Synth {
   setParams(p: Partial<SynthParams>): void
   // The tempo playing, for synced LFOs (sounding notes follow it).
   setTempo(bpm: number): void
+  speakThrough?(p: SynthParams): AudioNode | null
   // The song stopped: any cutoff shift glides back to none now.
   stopAutomation(): void
+  stopSpeech?(): void
 }
 
 export type VoiceKey = number | string
@@ -541,6 +548,13 @@ export function createSynth(
       else param.setTargetAtTime(value, t, 0.02)
     }
     const previous = fx.p
+    if (
+      fx.vocoder &&
+      (Object.keys(DEFAULT_VOCODER) as (keyof typeof DEFAULT_VOCODER)[]).some(
+        (k) => previous[k] !== p[k]
+      )
+    )
+      fx.vocoder.unit.set(p)
     if (now || previous.fx_crush !== p.fx_crush) fx.crush.set(p.fx_crush)
     if (p.fx_chorus_mix > 0 && !fx.chorus) {
       const unit = createChorus(ctx, chorusOf(p))
@@ -781,17 +795,30 @@ export function createSynth(
     velocity = 1,
     bend?: NoteBend,
     duration?: number,
-    sung?: SungSyllable
+    sung?: SungSyllable,
+    lyricChord?: boolean
   ): void {
     const { ctx } = ensureContext()
     const p = own ? { ...DEFAULT_PARAMS, ...own } : params
     const t = Math.max(at ?? 0, ctx.currentTime)
+    const fx = soundFx(fxName(key, own), p)
+    applyFx(fx, p)
+    // Unlabelled notes on the same lyric pad are additional carrier pitches.
+    const bus =
+      (sung || lyricChord) && p.vocoder_mix > 0 && vocoderReady(ctx)
+        ? (fx.vocoder ??= { unit: createVocoder(ctx, fx.input, p), users: 0 })
+        : null
     if (sung) {
-      const fx = soundFx(fxName(key, own), p)
-      applyFx(fx, p)
-      singer.sing(ctx, fx.input, key, sung, { at: t, bend, duration, midi, velocity })
-      return
+      singer.sing(ctx, bus?.unit.speech ?? fx.input, key, sung, {
+        at: t,
+        bend,
+        duration,
+        midi,
+        velocity
+      })
+      if (!bus) return
     }
+    if (bus) bus.users++
     const pluck = p.sound_mode === 'pluck' ? createPluck(ctx, t) : null
     if (voices.has(key)) release(key, undefined, t)
     const oldest = voices.keys().next()
@@ -859,9 +886,11 @@ export function createSynth(
       hiss.loop = true
       hiss.connect(noise).connect(drive.level)
     }
-    const fx = soundFx(fxName(key, own), p)
-    applyFx(fx, p)
-    filter.connect(amp).connect(trem).connect(fx.input)
+    const preview = !own || source(key) === 'speech' ? speech : null
+    filter
+      .connect(amp)
+      .connect(trem)
+      .connect(bus?.unit.carrier ?? preview?.carrier ?? fx.input)
     trem.gain.value = tremLevel(p)
 
     // Velocity scales the envelope's peak, so a softer note is quieter all through.
@@ -955,6 +984,10 @@ export function createSynth(
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      if (bus && --bus.users === 0) {
+        bus.unit.close()
+        delete fx.vocoder
+      }
       v.drift?.depth.disconnect()
       v.drift?.split.disconnect()
       v.formants?.close()
@@ -1012,7 +1045,42 @@ export function createSynth(
     singer.stop(t, (sung) => sung === key)
   }
 
+  // Speak uses held keys, or a short-lived demonstration chord if none
+  // are held. Never send another pad or an effect return into the carrier.
+  let speech: null | ReturnType<typeof createVocoder> = null
+  const demoKeys = ['speech:48', 'speech:55', 'speech:63']
+  function stopSpeech() {
+    if (!speech) return
+    for (const key of demoKeys) if (voices.has(key)) release(key, 0.01, ctx?.currentTime ?? 0)
+    speech.close()
+    speech = null
+    const live = fxs.get('live')
+    if (live)
+      for (const v of alive)
+        if (!v.own) {
+          v.trem.disconnect()
+          v.trem.connect(live.input)
+        }
+  }
+  function speakThrough(p: SynthParams) {
+    stopSpeech()
+    const { ctx } = ensureContext()
+    if (!p.vocoder_mix || !vocoderReady(ctx)) return null
+    const fx = soundFx('live', params)
+    speech = createVocoder(ctx, fx.input, p)
+    let held = false
+    for (const v of voices.values())
+      if (!v.own) {
+        v.trem.disconnect()
+        v.trem.connect(speech.carrier)
+        held = true
+      }
+    if (!held) demoKeys.forEach((key, i) => noteOn([48, 55, 63][i] ?? 48, undefined, key, p))
+    return speech.speech
+  }
+
   function allNotesOff(): void {
+    stopSpeech()
     if (ctx) singer.stop(ctx.currentTime)
     for (const key of [...voices.keys()]) noteOff(key)
   }
@@ -1156,6 +1224,7 @@ export function createSynth(
 
   // Detach from the shared AudioContext (it outlives this component).
   function close(): void {
+    stopSpeech()
     for (const v of alive) v.cleanup()
     singer.close()
     master?.disconnect()
@@ -1211,12 +1280,18 @@ export function createSynth(
       singer.prepare(ensureContext().ctx, sung, midi, duration, bend),
     ready: async () => {
       const context = ensureContext().ctx
-      await Promise.all([preparePluck(context), prepareTables(context).catch(() => undefined)])
+      await Promise.all([
+        preparePluck(context),
+        prepareTables(context).catch(() => undefined),
+        prepareVocoder(context)
+      ])
     },
     setOwnParams,
     setParams,
     setTempo,
+    speakThrough,
     stopAutomation,
+    stopSpeech,
     voiceCounts: () => ({ alive: alive.size, extraOscillators: extras, held: voices.size })
   }
 }

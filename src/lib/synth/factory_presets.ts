@@ -3,12 +3,14 @@ import type { SynthParams } from '../types.js'
 import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { DEFAULT_FORMANTS } from './formants.js'
 import { DEFAULT_UNISON } from './unison.js'
+import { DEFAULT_VOCODER } from './vocoder_dsp.js'
 import { DEFAULT_TABLES } from './wavetable_dsp.js'
 
 // Keep the original Strings patch as the common starting point.
 const strings: Omit<SynthParams, 'volume'> = {
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
+  ...DEFAULT_VOCODER,
   ...DEFAULT_FORMANTS,
   ...DEFAULT_UNISON,
   attack: 0.4,
@@ -96,6 +98,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -159,6 +162,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -225,6 +229,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.8,
@@ -290,6 +295,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -353,6 +359,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -416,6 +423,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.06,
@@ -481,6 +489,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.06,
@@ -546,6 +555,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.004,
@@ -610,6 +620,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -700,6 +711,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -763,6 +775,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -829,6 +842,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -892,6 +906,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -956,6 +971,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1019,6 +1035,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1082,6 +1099,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1146,6 +1164,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.08,
@@ -1210,6 +1229,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1274,6 +1294,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1339,6 +1360,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1403,6 +1425,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1468,6 +1491,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -1531,6 +1555,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       attack: 0.02,
       decay: 0.4,
@@ -1600,6 +1625,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -1664,6 +1690,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1728,6 +1755,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -1792,6 +1820,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.003,
@@ -1855,6 +1884,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1920,6 +1950,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -1984,6 +2015,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 1.2,
@@ -2047,6 +2079,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2111,6 +2144,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2175,6 +2209,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.6,
@@ -2238,6 +2273,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2302,6 +2338,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.3,
@@ -2366,6 +2403,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -2429,6 +2467,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.01,
@@ -2495,6 +2534,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.5,
@@ -2558,6 +2598,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.005,
@@ -2626,6 +2667,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -2689,6 +2731,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       attack: 0.01,
       decay: 0.2,
@@ -2758,6 +2801,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2822,6 +2866,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -2886,6 +2931,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       ...DEFAULT_UNISON,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       attack: 0.008,
       decay: 0.3,
       drive: 0,
@@ -2968,6 +3014,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.02,
@@ -3033,6 +3080,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.002,
@@ -3098,6 +3146,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -3161,6 +3210,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.8,
@@ -3242,6 +3292,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 1.5,
@@ -3306,6 +3357,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     params: {
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
+      ...DEFAULT_VOCODER,
       ...DEFAULT_FORMANTS,
       ...DEFAULT_UNISON,
       attack: 0.001,
@@ -3362,6 +3414,27 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       sound_mode: 'synth',
       sub_level: 0,
       sustain: 0
+    }
+  },
+  {
+    name: 'Circuit Singer',
+    params: {
+      ...strings,
+      attack: 0.005,
+      filter_cutoff: 9500,
+      fx_chorus_mix: 0.1,
+      lfo1_depth: 0,
+      lfo2_depth: 0,
+      osc1_level: 0.86,
+      osc1_wave: 'sawtooth',
+      osc2_bank: 'string',
+      osc2_level: 0.55,
+      osc2_mode: 'wavetable',
+      osc2_octave: 0,
+      osc2_position: 0.87,
+      release: 0.12,
+      sustain: 0.92,
+      vocoder_mix: 0.78
     }
   },
   {

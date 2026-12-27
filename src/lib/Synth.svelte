@@ -39,6 +39,7 @@
   import { createSynth, DEFAULT_PARAMS, LFO_DEPTH_MAX, LFO_NOTES } from './synth/engine.js'
   import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
+  import { vocoderReady } from './synth/vocoder.js'
   import { tablesReady } from './synth/wavetable.js'
   import { type Bank, BANKS, waveform } from './synth/wavetable_dsp.js'
   import Tabs from './Tabs.svelte'
@@ -106,6 +107,7 @@
   const held = new SvelteMap<number, number>()
   const heldKeys = new SvelteMap<string, number>()
   let synth: null | Synth = $state.raw(null)
+  let vocoderEnabled = $state(false)
   let tablesEnabled = $state(false)
   let audioStatus = $state('Loading sound…')
   // With the arpeggiator on (`arpOn`), held notes go to it instead of the synth.
@@ -506,6 +508,7 @@
         created.setTempo(bpm)
         synth = created
         arp = createdArp
+        vocoderEnabled = vocoderReady(getContext())
         tablesEnabled = tablesReady(getContext())
         audioStatus = ''
         // The store may change while audio loads.
@@ -1391,6 +1394,8 @@
         </div>
       {:else if tab === 'voice'}
         <Voice
+          {synth}
+          enabled={vocoderEnabled}
           level={params.volume}
           bind:text={voiceText}
           sound={edited}
@@ -1401,6 +1406,10 @@
           id="voice-controls"
           class="grid gap-4 rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:grid-cols-2 lg:grid-cols-4"
         >
+          {@render slider('vocoder_mix', 'Vocoder mix', 0, 1, 0.01, fmtPct, 0)}
+          {@render slider('vocoder_attack', 'Vocoder attack', 1, 100, 1, (v) => v + ' ms', 5)}
+          {@render slider('vocoder_release', 'Vocoder release', 5, 500, 1, (v) => v + ' ms', 55)}
+          {@render slider('vocoder_unvoiced', 'Unvoiced consonants', 0, 1, 0.01, fmtPct, 0.65)}
           {@render slider('voice_clarity', 'Clarity', 0.5, 1.5, 0.01, fmtPct, 1)}
           {@render slider('voice_breath', 'Breath', 0, 1, 0.01, fmtPct, 0)}
           {@render slider('voice_vibrato', 'Vibrato', 0, 60, 1, fmtVibrato, 0)}

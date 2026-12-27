@@ -654,6 +654,22 @@ export const LOOP_SPECS: LoopSpec[] = [
     sound: 'Square Lead'
   },
 
+  {
+    genre: 'Electro',
+    instrument: 'Vocal',
+    lyrics: {
+      syllables: [
+        ['Can', 'K AE1 N'],
+        ['you', 'Y UW1'],
+        ['hear', 'HH IH1 R'],
+        ['me', 'M IY1']
+      ],
+      text: 'Can you hear me?'
+    },
+    name: 'Circuit Check',
+    score: 'C3 - - . D3 - - . G3 - - - E3 - - -',
+    sound: 'Circuit Singer'
+  },
   // Funk
   {
     genre: 'Funk',

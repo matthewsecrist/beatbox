@@ -3,7 +3,7 @@ import { expect, type Mock, test, vi } from 'vitest'
 import type { SynthParams } from '../types.js'
 
 import { setLowCpu } from '../playback_quality.js'
-import { createSynth } from './engine.js'
+import { createSynth, DEFAULT_PARAMS } from './engine.js'
 import { driftPattern } from './unison.js'
 
 interface FakeNode {
@@ -102,7 +102,9 @@ function fakeAudio() {
   // `clock` is the same context, to move its time.
   class Worklet {
     constructor(_ctx: BaseAudioContext, name: string) {
-      const pluck = node(name === 'beatbox-wavetable' ? 'table' : 'pluck')
+      const pluck = node(
+        name === 'beatbox-vocoder' ? 'vocoder' : name === 'beatbox-wavetable' ? 'table' : 'pluck'
+      )
       Object.assign(this, pluck, {
         parameters: new Map([
           ['brightness', param('pluck.brightness')],
@@ -1245,6 +1247,42 @@ test('a failed table module leaves the classic fallback and plucked string playa
     synth.setParams({ sound_mode: 'pluck' })
     synth.noteOn(62)
     expect(nodes.some((n) => n.kind === 'pluck')).toBe(true)
+  } finally {
+    synth.close()
+    vi.unstubAllGlobals()
+  }
+})
+
+test('one vocoder per chord, isolated by pad, with live keys restored after Speak', async () => {
+  const { ctx, nodes, Worklet } = fakeAudio()
+  vi.stubGlobal('AudioWorkletNode', Worklet)
+  const patch = { ...DEFAULT_PARAMS, vocoder_mix: 1 }
+  const synth = createSynth(patch, () => ctx)
+  try {
+    await synth.ready()
+    for (const key of ['a:48', 'a:55', 'b:55'])
+      synth.noteOn(55, 0, key, patch, 1, undefined, 1, undefined, true)
+    const units = () => nodes.filter((n) => n.kind === 'vocoder')
+    expect(units()).toHaveLength(2)
+    synth.noteOn(60)
+    synth.noteOn(64)
+    const last = voiceFilters(nodes).at(-1)
+    const next = (node: FakeNode | undefined) => {
+      const result = node?.outputs[0]
+      if (!result || !('outputs' in result)) throw new Error('Disconnected voice')
+      return result
+    }
+    const trem = next(next(last))
+    const dry = next(trem)
+    const speech = synth.speakThrough?.(patch)
+    expect(next(next(trem))).toBe(speech)
+    expect(synth.voiceCounts().held).toBe(5)
+    synth.stopSpeech?.()
+    expect(next(trem)).toBe(dry)
+    synth.close()
+    expect(units()).toHaveLength(3)
+    for (const unit of units()) expect(unit.outputs).toHaveLength(0)
+    expect(synth.voiceCounts().alive).toBe(0)
   } finally {
     synth.close()
     vi.unstubAllGlobals()
