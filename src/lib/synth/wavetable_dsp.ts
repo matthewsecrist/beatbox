@@ -27,17 +27,23 @@ const peak = (n: number, center: number, width: number) => Math.exp(-(((n - cent
 
 export type OscMode = 'classic' | 'wavetable'
 
+export const WARPS = { asymmetric: 'Asymmetric', bend: 'Bend', off: 'Off' }
 export interface TableSettings {
+  osc1_amount: number
   osc1_bank: Bank
   osc1_mode: OscMode
   osc1_position: number
+  osc1_warp: Warp
+  osc2_amount: number
   osc2_bank: Bank
   osc2_mode: OscMode
   osc2_position: number
+  osc2_warp: Warp
 }
-
+export type Warp = keyof typeof WARPS
 export class TableOscillator {
   private readonly data: Float32Array
+  private depth = 0
   private detune = 0
   private frequency = -1
   private level = 0
@@ -45,25 +51,44 @@ export class TableOscillator {
   private phase = 0
   private readonly rate: number
   private step = 0
+  private warp = 0
   constructor(bank: Bank, rate: number) {
     this.rate = rate
     this.data = tables(bank)
   }
-  sample(frequency: number, detune: number, position: number): number {
+  sample(frequency: number, detune: number, position: number, warp = 0): number {
     // Position can scan at audio rate while the pitch stays fixed.
-    if (frequency !== this.frequency || detune !== this.detune) {
+    const retune = frequency !== this.frequency || detune !== this.detune
+    if (retune) {
       this.frequency = frequency
       this.detune = detune
       this.step = (frequency * 2 ** (detune / 1200)) / this.rate
-      const available = 0.5 / this.step
+    }
+    if (retune || warp !== this.warp) {
+      this.warp = warp
+      const limit = 0.5 / this.step
+      // Leave room for phase-modulation sidebands. Fade to the clean
+      // waveform where even the fundamental lacks four harmonics of room.
+      this.depth = warp * Math.max(0, Math.min(1, (limit - 4) / 4))
+      const available = limit / (1 + 2 * Math.abs(this.depth))
       this.level = harmonicLevel(available)
       this.mix = harmonicMix(available, this.level)
     }
-    const value = interpolate(this.data, this.phase, position, this.level, this.mix)
+    const value = interpolate(
+      this.data,
+      warpPhase(this.phase, this.depth),
+      position,
+      this.level,
+      this.mix
+    )
     this.phase += this.step
     if (this.phase >= 1) this.phase -= Math.floor(this.phase)
     return value
   }
+}
+
+export function direction(warp: Warp): number {
+  return warp === 'off' ? 0 : warp === 'bend' ? 1 : -1
 }
 
 // Fade in each octave of harmonics only once its highest partial fits below
@@ -103,6 +128,18 @@ export function tables(bank: Bank): Float32Array {
   }
   cache.set(bank, data)
   return data
+}
+
+// Both mappings have equal slopes at the cycle seam. Their minimum
+// derivative is 0.06, so even full warp cannot reverse phase.
+export function warpPhase(phase: number, amount: number): number {
+  if (!amount) return phase
+  const radians = 2 * Math.PI * phase
+  return (
+    phase +
+    (0.94 * Math.abs(amount) * (amount > 0 ? Math.sin(radians) : 1 - Math.cos(radians))) /
+      (2 * Math.PI)
+  )
 }
 function harmonicLevel(available: number) {
   return Math.max(0, Math.min(LEVELS - 1, Math.floor(Math.log2(available))))
@@ -174,18 +211,28 @@ function read(data: Float32Array, level: number, frame: number, phase: number): 
   return a + (b - a) * (frame - j)
 }
 export const DEFAULT_TABLES: TableSettings = {
+  osc1_amount: 0,
   osc1_bank: 'basic',
   osc1_mode: 'classic',
   osc1_position: 0.5,
+  osc1_warp: 'off',
+  osc2_amount: 0,
   osc2_bank: 'basic',
   osc2_mode: 'classic',
-  osc2_position: 0.5
+  osc2_position: 0.5,
+  osc2_warp: 'off'
 }
 
-export function waveform(bank: Bank, position: number): string {
+export function waveform(bank: Bank, position: number, mode: Warp = 'off', amount = 0): string {
   const data = tables(bank)
   return Array.from(
     { length: 513 },
-    (_, i) => i + ',' + (50 - 48 * lookup(data, i / 512, position, 1 / 1024)).toFixed(2)
+    (_, i) =>
+      i +
+      ',' +
+      (
+        50 -
+        48 * lookup(data, warpPhase(i / 512, amount * direction(mode)), position, 1 / 1024)
+      ).toFixed(2)
   ).join(' ')
 }

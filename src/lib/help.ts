@@ -152,6 +152,8 @@ export const HELP = {
     "A DJ filter on the whole song. Slide left and the sound gets darker and more muffled, as if it's coming through a wall, until only the bass is left; slide right and the bass drains away, leaving it thin and tinny. Sweep it slowly for build-ups and breakdowns, and drag it back to the middle (off) for the drop.",
   noise_level:
     'Mixes in white noise: the "shhh" of a radio between stations. A little adds breath to a flute or air to a pad; a lot makes wind, sweeps and risers. With the oscillators turned down and a short envelope, it plays hi-hats on the keys.',
+  osc_amount:
+    'Zero plays the original wave. Use Warp 1 or Warp 2 in the Mod matrix to vary the distortion independently of position.',
   osc_bank:
     'Choose a set of shapes for the next note. Try Bell for chimes, Hollow for a soft reed, Vocal for vowel sounds or Monster for a rough bass.',
   osc_detune:
@@ -163,6 +165,8 @@ export const HELP = {
     'Moves this oscillator up or down by whole octaves. An octave up is the same note but higher, like a kid singing along with a grown-up.',
   osc_position:
     'Slide through the waves as a note plays. The picture shows the starting shape. On the Mod tab, Scan 1 or Scan 2 moves the matching oscillator around this position.',
+  osc_warp:
+    'Bend pushes the waveform toward the middle of its cycle. Asymmetric shifts one half more than the other. High notes ease back toward the original shape to reduce aliasing.',
   osc_wave:
     'The shape of the vibration, which changes the character of the sound. Sine is soft and pure, like a whistle. Tri (triangle) is a bit brighter, like a flute. Saw is buzzy and bold, like a trumpet or a big synth. Square is hollow and beepy, like an old video game.',
   pad_once:

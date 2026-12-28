@@ -5,11 +5,13 @@ import url from './wavetable_worklet.ts?worker&url'
 const preparations = new WeakMap<BaseAudioContext, Promise<void>>()
 const ready = new WeakSet<BaseAudioContext>()
 export interface TableSource extends AudioWorkletNode {
+  amount: AudioParam
   detune: AudioParam
   frequency: AudioParam
   onended: (() => void) | null
   position: AudioParam
   stop(at: number): void
+  warp: AudioParam
 }
 
 export function createTable(ctx: BaseAudioContext, bank: Bank, start: number): null | TableSource {
@@ -26,13 +28,15 @@ export function createTable(ctx: BaseAudioContext, bank: Bank, start: number): n
     return value
   }
   const source: TableSource = Object.assign(node, {
+    amount: param('amount'),
     detune: param('detune'),
     frequency: param('frequency'),
     onended: null,
     position: param('position'),
     stop(at: number) {
       param('gate').setValueAtTime(0, at)
-    }
+    },
+    warp: param('warp')
   })
   const finish = () => {
     node.onprocessorerror = null

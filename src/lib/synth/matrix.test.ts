@@ -5,7 +5,7 @@ import { SongStore } from '../song.svelte.js'
 import { FACTORY_PRESETS } from './factory_presets.js'
 import { presetPreviewLoop } from './presets.js'
 
-test.each(['Orbit Keys', 'Glass Bloom'])(
+test.each(['Orbit Keys', 'Glass Bloom', 'Phase Current'])(
   '%s keeps modulation through preset, pad, undo and shared reload',
   (name) => {
     const patch = FACTORY_PRESETS.find((x) => x.name === name)
@@ -28,4 +28,15 @@ test('rejects invalid routes', () => {
     Array(13).fill(route)
   ])
     expect(presetSchema.safeParse({ name: 'Test', params: { routes } }).success).toBe(false)
+})
+
+test('warp validation bounds both oscillators independently', () => {
+  for (const params of [
+    { osc1_amount: -0.1 },
+    { osc2_amount: 1.1 },
+    { osc1_warp: 'unknown' },
+    { osc2_warp: 'unknown' }
+  ]) {
+    expect(presetSchema.safeParse({ name: 'Bad', params }).success).toBe(false)
+  }
 })

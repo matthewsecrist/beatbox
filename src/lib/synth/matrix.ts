@@ -15,7 +15,9 @@ export const TARGETS = {
   pitch: 'Pitch',
   spread: 'Unison width',
   table1: 'Position 1',
-  table2: 'Position 2'
+  table2: 'Position 2',
+  warp1: 'Warp 1',
+  warp2: 'Warp 2'
 }
 export const MAX_ROUTES = 12
 export interface Route {

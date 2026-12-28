@@ -55,7 +55,7 @@
   } from './synth/matrix.js'
   import { vocoderReady } from './synth/vocoder.js'
   import { tablesReady } from './synth/wavetable.js'
-  import { type Bank, BANKS, waveform } from './synth/wavetable_dsp.js'
+  import { type Bank, BANKS, type Warp, WARPS, waveform } from './synth/wavetable_dsp.js'
   import Tabs from './Tabs.svelte'
   import { transport } from './transport.js'
   import { INTERVALS, MAX_SINGERS, type VoiceSettings } from './vocals/characters.js'
@@ -817,13 +817,34 @@
     >
       <path d="M0 50H512" stroke="#3f3f46" />
       <polyline
-        points={waveform(bank, edited[`osc${n}_position`])}
+        points={waveform(
+          bank,
+          edited[`osc${n}_position`],
+          edited[`osc${n}_warp`],
+          edited[`osc${n}_amount`]
+        )}
         fill="none"
         stroke="#fbbf24"
         stroke-width="2"
       />
     </svg>
     {@render slider(`osc${n}_position`, 'Position', 0, 1, 0.01, fmtPct, 0.5)}
+    <label class="flex flex-wrap items-center justify-between gap-2">
+      {@render caption(`osc${n}_warp`, 'Warp')}
+      <select
+        id={`synth-osc${n}_warp`}
+        class={select}
+        value={edited[`osc${n}_warp`]}
+        disabled={store.readOnly}
+        onchange={(e) => store.setParam(`osc${n}_warp`, e.currentTarget.value as Warp, soundPad)}
+      >
+        {#each Object.entries(WARPS) as [key, label] (key)}<option value={key}>{label}</option
+          >{/each}
+      </select>
+    </label>
+    {#if edited[`osc${n}_warp`] !== 'off'}
+      {@render slider(`osc${n}_amount`, 'Warp amount', 0, 1, 0.01, fmtPct, 0)}
+    {/if}
   {:else}
     {@render waveSelect(`osc${n}_wave`)}
   {/if}

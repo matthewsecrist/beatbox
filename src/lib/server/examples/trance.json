@@ -2501,6 +2501,8 @@
         "sustain": 0.85,
         "osc2_mode": "wavetable",
         "osc2_bank": "string",
+        "osc2_warp": "bend",
+        "osc2_amount": 0.24,
         "env2_attack": 1.5,
         "routes": [
           { "source": "env2", "target": "filter", "amount": 0.18, "bypass": false },

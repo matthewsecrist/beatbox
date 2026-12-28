@@ -30,6 +30,7 @@ async function reference() {
   return { offlineRenderMs, stringsRms }
 }
 
+const unwarped = 'Phase Current (warp off)'
 async function run(name: string) {
   const ctx = new AudioContext()
   const meter = ctx.createAnalyser()
@@ -40,7 +41,8 @@ async function run(name: string) {
     return samples.reduce((max, x) => Math.max(max, Math.abs(x)), 0)
   }
   const patch = {
-    ...FACTORY_PRESETS.find((p) => p.name === name)?.params,
+    ...FACTORY_PRESETS.find((p) => p.name === (name === unwarped ? 'Phase Current' : name))?.params,
+    ...(name === unwarped ? { osc1_warp: 'off' as const, osc2_warp: 'off' as const } : {}),
     release: 0.75,
     volume: 0.04
   }
@@ -151,6 +153,7 @@ async function run(name: string) {
 
 const selector = document.querySelector<HTMLSelectElement>('#preset')
 for (const { name } of FACTORY_PRESETS) selector?.add(new Option(name, name))
+selector?.add(new Option(unwarped, unwarped))
 const button = document.querySelector<HTMLButtonElement>('#run')
 const report = document.querySelector('#report')
 if (button && report && selector)
