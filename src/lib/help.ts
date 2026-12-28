@@ -186,6 +186,8 @@ export const HELP = {
     'An LFO is like an invisible hand that keeps turning a knob back and forth, slowly or quickly. It makes sounds wobble, wave or shimmer on their own.',
   panel_master:
     'The last stop before your speakers, for the whole song: a compressor that glues everything together, a DJ filter for sweeps, then a limiter that is always on and stops the loudest peaks from distorting when lots of sounds, echoes and drive pile up.',
+  panel_matrix:
+    'Route one source to several controls. Negative amounts reverse direction. Routes sharing a destination share its range. LFO rate and sync follow the LFO cards, independently of their depth. Pitch covers a semitone and filter covers four octaves. Balance moves toward oscillator 2. Enable wavetable, vowel mix, drive mix or unison to hear their respective targets.',
   panel_mix:
     "The instrument's place in the mix. Pan sets where it sits between the left and right speakers, so instruments spread out instead of crowding the middle. The EQ is a tone control with three knobs, like on a stereo: Low for the deep bass, Mid for the middle and High for the bright top. Double-click a knob to put it back. On the synth, this moves the keyboard and every loop pad together.",
   panel_osc:
@@ -313,6 +315,7 @@ export const HELP = {
 
 // The help for a setting or panel: `osc1_level` and `osc2_level` share `osc_level`.
 export function help(key: string): string | undefined {
+  if (key === 'routes') return HELP.panel_matrix
   const general = key.replace(/^(osc|lfo)[12]($|_)/, '$1$2')
   return general in HELP ? HELP[general as keyof typeof HELP] : undefined
 }

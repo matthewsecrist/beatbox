@@ -2501,6 +2501,7 @@
         "sustain": 0.85,
         "osc2_mode": "wavetable",
         "osc2_bank": "string",
+        "routes": [{ "source": "lfo1", "target": "spread", "amount": 0.7, "bypass": false }],
         "osc2_position": 0.44
       },
       "slot": 2

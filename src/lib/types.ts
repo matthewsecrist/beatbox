@@ -1,4 +1,5 @@
 import type { Vowel } from './synth/formants.js'
+import type { Route } from './synth/matrix.js'
 import type { VocoderSettings } from './synth/vocoder_dsp.js'
 import type { TableSettings } from './synth/wavetable_dsp.js'
 import type { VoiceSettings } from './vocals/characters.js'
@@ -398,6 +399,7 @@ export interface SynthParams extends TableSettings, VocoderSettings, VoiceSettin
   pluck_brightness: number
   pluck_decay: number
   release: number
+  routes: Route[]
   sound_mode: 'pluck' | 'synth'
   // A sine one octave below osc 1 (following its pitch and detune), 0-1; 0 = off.
   sub_level: number

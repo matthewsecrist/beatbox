@@ -1316,3 +1316,29 @@ test('one vocoder per chord, isolated by pad, with live keys restored after Spea
     vi.unstubAllGlobals()
   }
 })
+
+test('matrix shares a legacy LFO, bounds summed amounts and removes held routes', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth(
+    {
+      lfo1_depth: 1,
+      routes: [
+        { amount: 1, bypass: false, source: 'lfo1', target: 'filter' },
+        { amount: -1, bypass: false, source: 'velocity', target: 'filter' },
+        { amount: 1, bypass: true, source: 'lfo2', target: 'filter' },
+        { amount: 1, bypass: false, source: 'lfo2', target: 'table2' }
+      ]
+    },
+    () => ctx
+  )
+  synth.noteOn(60, 0, 60, null, 0.5)
+  const param = voiceFilters(nodes)[0]?.detune
+  if (!param) throw new Error('No filter')
+  const depths = () => nodes.filter((n) => n.outputs.includes(param)).map((n) => n.gain.value)
+  expect(depths()).toEqual([1200, 2400, -1200])
+  expect(modulationOscs(nodes)).toHaveLength(1)
+  synth.setParams({ routes: [] })
+  expect(depths()).toEqual([1200])
+  expect(synth.voiceCounts().held).toBe(1)
+  synth.close()
+})

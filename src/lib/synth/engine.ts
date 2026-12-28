@@ -18,6 +18,7 @@ import { lowCpu } from '../playback_quality.js'
 import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { createSinger } from '../vocals/singer.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
+import { activeRoutes, DEFAULT_MATRIX, routed } from './matrix.js'
 import { bendDurations } from './notes.js'
 import { createPluck, type PluckSource, preparePluck } from './pluck.js'
 import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js'
@@ -30,6 +31,7 @@ export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
+  ...DEFAULT_MATRIX,
   ...DEFAULT_VOCODER,
   ...DEFAULT_FORMANTS,
   attack: 0.01,
@@ -329,7 +331,7 @@ function addDriveShape(ctx: BaseAudioContext, stage: DriveStage, p: SynthParams)
 
 function createDrive(ctx: BaseAudioContext, p: SynthParams, into: AudioNode): DriveStage {
   const light = lowCpu()
-  const driven = p.drive > 0 && p.drive_mix > 0
+  const driven = (p.drive > 0 || routed(p.routes, 'drive')) && p.drive_mix > 0
   const stage: DriveStage = {
     dc: ctx.createBiquadFilter(),
     dry: ctx.createGain(),
@@ -368,7 +370,10 @@ function updateDrive(
   soundMode: SynthParams['sound_mode']
 ): void {
   const shape =
-    stage.shape ?? (p.drive > 0 && p.drive_mix > 0 ? addDriveShape(ctx, stage, p) : null)
+    stage.shape ??
+    ((p.drive > 0 || routed(p.routes, 'drive')) && p.drive_mix > 0
+      ? addDriveShape(ctx, stage, p)
+      : null)
   const g = driveGains(p, soundMode)
   stage.level.gain.setTargetAtTime(g.level, t, 0.01)
   stage.dry.gain.setTargetAtTime(shape ? g.dry : 1 / g.level, t, 0.01)
@@ -449,6 +454,10 @@ interface Voice {
   amp: GainNode
   attack: number
   cleanup(): void
+  connections: Map<
+    string,
+    { bias?: ConstantSourceNode; input: AudioNode; nodes: Map<AudioParam, GainNode> }
+  >
   decay: number
   drift: null | { depth: GainNode; split: ChannelSplitterNode }
   // Drive stage between the oscillators and the filter (see driveGains).
@@ -463,6 +472,7 @@ interface Voice {
   midi: number
   // The noise's level; null when the note started without noise.
   noise: GainNode | null
+  one?: ConstantSourceNode
   own: boolean
   // The envelope's peak level: HEADROOM scaled by the note's velocity.
   peak: number
@@ -475,6 +485,7 @@ interface Voice {
   t0: number
   // Tremolo stage after the envelope; the LFO drives its gain when targeting amp.
   trem: GainNode
+  velocity: number
 }
 
 // One of a voice's LFOs: the oscillator, the gain setting its depth, and where
@@ -769,6 +780,124 @@ export function createSynth(
     }
   }
 
+  // Matrix LFOs tap the raw oscillator before the legacy depth control.
+  // A route owns only its depth nodes. Editing it never restarts a note.
+  function updateMatrix(ctx: BaseAudioContext, v: Voice, p: SynthParams, smooth: boolean) {
+    if (!p.routes.length && !v.connections.size) return
+    const stale = new Map(v.connections)
+    const t = Math.max(ctx.currentTime, v.t0)
+    const constant = () => {
+      if (!v.one) {
+        v.one = ctx.createConstantSource()
+        v.one.offset.value = 1
+        v.srcs.push(v.one)
+        if (smooth) v.one.start(t)
+      }
+      return v.one
+    }
+    for (const [index, { amount, source, target }] of activeRoutes(p.routes).entries()) {
+      const lfo = source === 'lfo1' || source === 'lfo2'
+      function send(param: AudioParam, scale: number, positive = false) {
+        const id = index + ':' + source + ':' + target
+        let group = v.connections.get(id)
+        if (!group) {
+          let input: AudioNode
+          if (source === 'velocity') input = constant()
+          else {
+            const n = source === 'lfo1' ? 1 : 2
+            let unit = v.lfos.find((l) => l.n === n)
+            if (!unit) {
+              addLfo(ctx, v, p, n, smooth)
+              unit = v.lfos.at(-1)
+            }
+            if (!unit) return
+            input = unit.osc
+          }
+          group = { input, nodes: new Map() }
+          v.connections.set(id, group)
+        }
+        stale.delete(id)
+        let depth = group.nodes.get(param)
+        const bias = lfo && positive
+        const value = amount * scale * (source === 'velocity' ? v.velocity : bias ? 0.5 : 1)
+        if (!depth) {
+          depth = ctx.createGain()
+          group.nodes.set(param, depth)
+          depth.gain.value = smooth ? 0 : value
+          group.input.connect(depth)
+          if (bias) {
+            group.bias = constant()
+            group.bias.connect(depth)
+          }
+          depth.connect(param)
+        }
+        if (smooth) depth.gain.setTargetAtTime(value, t, 0.01)
+      }
+      switch (target) {
+        case 'drive':
+          if (v.drive.shape && p.drive_mix) {
+            const base = DRIVE_MAX ** p.drive / DRIVE_MAX
+            send(v.drive.shape.push.gain, amount > 0 ? 1 - base : base - 1 / DRIVE_MAX, true)
+          }
+          break
+        case 'filter':
+          send(v.filter.detune, 4800)
+          break
+        case 'gain':
+          send(v.trem.gain, Math.max(0, 2 * tremLevel(p) - 1))
+          break
+        case 'mix': {
+          const room =
+            amount > 0
+              ? Math.min(p.osc1_level, 1 - p.osc2_level)
+              : Math.min(p.osc2_level, 1 - p.osc1_level)
+          for (const layer of v.layers)
+            for (const { gain, id } of layer.tones)
+              send(
+                gain.gain,
+                ((id === 1 ? -1 : 1) * room * (layer.pan ? Math.SQRT2 : 1)) / v.layers.length,
+                true
+              )
+          break
+        }
+        case 'morph':
+          if (v.formants && p.formant_mix) send(v.formants.morph, 1)
+          break
+        case 'noise':
+          if (v.noise) send(v.noise.gain, amount > 0 ? 1 - p.noise_level : p.noise_level, true)
+          break
+        case 'pitch':
+          for (const layer of v.layers) for (const { osc } of layer.tones) send(osc.detune, 100)
+          if (v.sub) send(v.sub.osc.detune, 100)
+          if (v.pluck) send(v.pluck.detune, 100)
+          break
+        case 'spread':
+          for (const layer of v.layers)
+            if (layer.pan)
+              send(
+                layer.pan.pan,
+                layer.position * (amount > 0 ? 1 - p.unison_width : p.unison_width),
+                true
+              )
+          break
+        case 'table1':
+        case 'table2':
+          for (const layer of v.layers)
+            for (const { id, osc } of layer.tones)
+              if (target === 'table' + id && 'position' in osc) send(osc.position, 1)
+          break
+      }
+    }
+    for (const [id, group] of stale) {
+      for (const depth of group.nodes.values()) {
+        group.input.disconnect(depth)
+        group.bias?.disconnect(depth)
+        depth.disconnect()
+      }
+      v.connections.delete(id)
+    }
+  }
+
   // `time` defaults to the voice's own release (its params may differ from the live ones).
   function release(key: VoiceKey, time: number | undefined, at: number) {
     const v = voices.get(key)
@@ -885,7 +1014,7 @@ export function createSynth(
     }
     let noise: GainNode | null = null
     let hiss: AudioBufferSourceNode | null = null
-    if (!pluck && p.noise_level) {
+    if (!pluck && (p.noise_level || routed(p.routes, 'noise'))) {
       noise = ctx.createGain()
       noise.gain.value = p.noise_level
       hiss = ctx.createBufferSource()
@@ -964,6 +1093,7 @@ export function createSynth(
       amp,
       attack,
       cleanup,
+      connections: new Map(),
       decay,
       drift: null,
       drive,
@@ -983,14 +1113,18 @@ export function createSynth(
       sub,
       sustain,
       t0: t,
-      trem
+      trem,
+      velocity
     }
     updateFormants(ctx, v, p, t, false)
     for (const n of LFOS) if (lfoParams(p, n).depth !== 0) addLfo(ctx, v, p, n, false)
+    updateMatrix(ctx, v, p, false)
     let cleaned = false
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      for (const group of v.connections.values())
+        for (const depth of group.nodes.values()) depth.disconnect()
       if (bus && --bus.users === 0) {
         bus.unit.close()
         delete fx.vocoder
@@ -1014,7 +1148,7 @@ export function createSynth(
           ...(pan ? [pan] : [])
         ]),
         ...(sub ? [sub.gain] : []),
-        ...(noise ? [noise] : []),
+        ...(v.noise ? [v.noise] : []),
         drive.level,
         ...(drive.shape ? [drive.shape.push, drive.shape.shaper, drive.shape.wet] : []),
         drive.dc,
@@ -1188,6 +1322,17 @@ export function createSynth(
       v.pluck.decay.setTargetAtTime(p.pluck_decay, t, 0.01)
     }
     if (v.sub) applyOsc(t, v.sub.osc, v.sub.gain, 'sub', v.midi, true, p)
+    if (!v.pluck && !v.noise && routed(p.routes, 'noise')) {
+      const hiss = ctx.createBufferSource()
+      v.noise = ctx.createGain()
+      v.noise.gain.value = p.noise_level
+      hiss.buffer = noiseBuffer(ctx)
+      hiss.loop = true
+      hiss.connect(v.noise).connect(v.drive.level)
+      hiss.start(Math.max(t, v.t0))
+      v.srcs.push(hiss)
+    }
+    updateMatrix(ctx, v, p, true)
     v.noise?.gain.setTargetAtTime(p.noise_level, t, 0.01)
   }
 

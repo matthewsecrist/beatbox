@@ -57,6 +57,13 @@ export const LOOP_SPECS: LoopSpec[] = [
     score: 'D2 - - . . D2 - - F2 - . A1 - - . .',
     sound: 'Gravel Bass'
   },
+  {
+    genre: 'Ambient',
+    instrument: 'Pad',
+    name: 'Orbit Lights',
+    score: 'F3+A3 - - - - - . . C4+G4 - - - - - - .',
+    sound: 'Orbit Keys'
+  },
   // Afrobeat
   {
     genre: 'Afrobeat',
