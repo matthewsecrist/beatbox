@@ -219,3 +219,26 @@ A follow-up pair with a longer timeout allowed both patches to drain to
 silence with zero voices after 1.5 wall seconds, without needing the extension.
 The device still reported 223 underruns off and 276 on. The original timeouts
 remain in the table because the follow-up did not reproduce the same slowdown.
+
+## Clean voices and wavetable rendering
+
+Compared with 8568dd3 in headless Chromium 156 on a shared Linux VM.
+Each pair used separate tabs, alternating which version ran first. After
+one warm-up pair, the median renderer CPU time over six pairs was
+
+| Patch             |  Before |  After | Reduction |
+| ----------------- | ------: | -----: | --------: |
+| Classic (default) |  320 ms | 100 ms |       69% |
+| Prism Pad         |  895 ms | 635 ms |       29% |
+| Phase Current     | 1065 ms | 715 ms |       33% |
+
+Use normal mode with volume 0.04 and a fresh stereo OfflineAudioContext
+at 48 kHz for two seconds. Await synth.ready(), schedule 16 notes (MIDI
+36 through 66 in steps of two) at zero and release them at 1.5 seconds.
+Sum renderer cpuTime from CDP SystemInfo.getProcessInfo before and after
+rendering, including the output check and synth cleanup. Check the left
+channel for finite, non-silent samples. Exclude patch setup and scheduling.
+
+An experimental pluck worklet change measured 1155 ms before and 1195 ms
+after, so it was left out. These figures include browser overhead and vary
+with system load. They do not predict live playback underruns on a Mac.

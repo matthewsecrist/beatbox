@@ -296,9 +296,7 @@ function driveGains(
 // they stay lined up with each other.
 const DC_BLOCK = 5 // Hz
 
-// Match oversampling on both paths for the lifetime of a note to avoid phase
-// cancellation. Low CPU skips the linear shaper for notes that start clean.
-// A clean note needs no distortion branch; a held note adds it when Drive is enabled.
+// Keep the dry and wet paths phase-aligned whenever Drive is active.
 interface DriveShape {
   push: GainNode
   shaper: WaveShaperNode
@@ -307,9 +305,11 @@ interface DriveShape {
 }
 
 interface DriveStage {
+  bypass?: GainNode
   dc: BiquadFilterNode
   dry: GainNode
   level: GainNode
+  light: boolean
   shape: DriveShape | null
   straight: null | WaveShaperNode
 }
@@ -333,13 +333,14 @@ function addDriveShape(ctx: BaseAudioContext, stage: DriveStage, p: SynthParams)
 
 function createDrive(ctx: BaseAudioContext, p: SynthParams, into: AudioNode): DriveStage {
   const light = lowCpu()
-  const driven = (p.drive > 0 || routed(p.routes, 'drive')) && p.drive_mix > 0
+  const driven = wantsDrive(p)
   const stage: DriveStage = {
     dc: ctx.createBiquadFilter(),
     dry: ctx.createGain(),
     level: ctx.createGain(),
+    light,
     shape: null,
-    straight: light && !driven ? null : ctx.createWaveShaper()
+    straight: driven || (!light && needsLimiter(p)) ? ctx.createWaveShaper() : null
   }
   if (stage.straight) {
     stage.straight.curve = STRAIGHT
@@ -362,7 +363,17 @@ function createDrive(ctx: BaseAudioContext, p: SynthParams, into: AudioNode): Dr
   }
   return stage
 }
-
+// Pure oscillator signals fit the normalized linear range. Keep the original
+// oversampled limiter for sources that can exceed it, even with Drive at zero.
+function needsLimiter(p: SynthParams) {
+  return (
+    p.sound_mode === 'pluck' ||
+    p.unison_count > 1 ||
+    p.formant_mix > 0 ||
+    p.noise_level > 0 ||
+    routed(p.routes, 'noise')
+  )
+}
 // Follows changed params on a sounding voice, gliding the gains so it doesn't click.
 function updateDrive(
   ctx: BaseAudioContext,
@@ -371,11 +382,20 @@ function updateDrive(
   t: number,
   soundMode: SynthParams['sound_mode']
 ): void {
-  const shape =
-    stage.shape ??
-    ((p.drive > 0 || routed(p.routes, 'drive')) && p.drive_mix > 0
-      ? addDriveShape(ctx, stage, p)
-      : null)
+  const driven = wantsDrive(p)
+  if (!stage.straight && !stage.light && (driven || needsLimiter(p))) {
+    // Crossfade from direct audio rather than inserting oversampling latency
+    // abruptly into a held note. Both new branches start muted.
+    stage.bypass = stage.dry
+    stage.bypass.gain.setTargetAtTime(0, t, 0.01)
+    stage.straight = ctx.createWaveShaper()
+    stage.straight.curve = STRAIGHT
+    stage.straight.oversample = '4x'
+    stage.dry = ctx.createGain()
+    stage.dry.gain.value = 0
+    stage.level.connect(stage.straight).connect(stage.dry).connect(stage.dc)
+  }
+  const shape = stage.shape ?? (driven ? addDriveShape(ctx, stage, p) : null)
   const g = driveGains(p, soundMode)
   stage.level.gain.setTargetAtTime(g.level, t, 0.01)
   stage.dry.gain.setTargetAtTime(shape ? g.dry : 1 / g.level, t, 0.01)
@@ -386,6 +406,10 @@ function updateDrive(
   }
   shape.push.gain.setTargetAtTime(g.push, t, 0.01)
   shape.wet.gain.setTargetAtTime(g.wet, t, 0.01)
+}
+
+function wantsDrive(p: SynthParams) {
+  return p.drive_mix > 0 && (p.drive > 0 || routed(p.routes, 'drive'))
 }
 
 // Notes glide only from the same source's last note: the keyboard (numeric
@@ -458,7 +482,7 @@ interface Voice {
   cleanup(): void
   connections: Map<
     string,
-    { bias?: ConstantSourceNode; input: AudioNode; nodes: Map<AudioParam, GainNode> }
+    { bias?: ConstantSourceNode; input: AudioNode; nodes: Map<number, GainNode> }
   >
   decay: number
   drift: null | { depth: GainNode; split: ChannelSplitterNode }
@@ -809,7 +833,7 @@ export function createSynth(
     }
     for (const [index, { amount, source, target }] of activeRoutes(p.routes).entries()) {
       const lfo = source === 'lfo1' || source === 'lfo2'
-      function send(param: AudioParam, scale: number, positive = false) {
+      function send(param: AudioParam, scale: number, positive = false, lane = 0) {
         const id = index + ':' + source + ':' + target
         let group = v.connections.get(id)
         if (!group) {
@@ -837,20 +861,23 @@ export function createSynth(
           v.connections.set(id, group)
         }
         stale.delete(id)
-        let depth = group.nodes.get(param)
+        // One depth can feed every layer with the same scale. Balance
+        // needs two lanes and stereo spread needs one per pan position.
+        let depth = group.nodes.get(lane)
         const bias = lfo && positive
         const value = amount * scale * (source === 'velocity' ? v.velocity : bias ? 0.5 : 1)
         if (!depth) {
           depth = ctx.createGain()
-          group.nodes.set(param, depth)
+          group.nodes.set(lane, depth)
           depth.gain.value = smooth ? 0 : value
           group.input.connect(depth)
           if (bias) {
             group.bias = constant()
             group.bias.connect(depth)
           }
-          depth.connect(param)
         }
+        // Reconnecting the same pair is idempotent per Web Audio.
+        depth.connect(param)
         if (smooth) depth.gain.setTargetAtTime(value, t, 0.01)
       }
       switch (target) {
@@ -876,7 +903,8 @@ export function createSynth(
               send(
                 gain.gain,
                 ((id === 1 ? -1 : 1) * room * (layer.pan ? Math.SQRT2 : 1)) / v.layers.length,
-                true
+                true,
+                id
               )
           break
         }
@@ -897,7 +925,8 @@ export function createSynth(
               send(
                 layer.pan.pan,
                 layer.position * (amount > 0 ? 1 - p.unison_width : p.unison_width),
-                true
+                true,
+                layer.position
               )
           break
         case 'table1':
@@ -1202,6 +1231,7 @@ export function createSynth(
         drive.dc,
         ...(drive.straight ? [drive.straight] : []),
         drive.dry,
+        ...(drive.bypass ? [drive.bypass] : []),
         filter,
         amp,
         trem,

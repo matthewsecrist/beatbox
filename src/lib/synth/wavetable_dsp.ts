@@ -50,6 +50,7 @@ export class TableOscillator {
   private mix = 0
   private phase = 0
   private readonly rate: number
+  private ratio = 1
   private step = 0
   private warp = 0
   constructor(bank: Bank, rate: number) {
@@ -61,8 +62,11 @@ export class TableOscillator {
     const retune = frequency !== this.frequency || detune !== this.detune
     if (retune) {
       this.frequency = frequency
-      this.detune = detune
-      this.step = (frequency * 2 ** (detune / 1200)) / this.rate
+      if (detune !== this.detune) {
+        this.detune = detune
+        this.ratio = 2 ** (detune / 1200)
+      }
+      this.step = (frequency * this.ratio) / this.rate
     }
     if (retune || warp !== this.warp) {
       this.warp = warp
@@ -142,7 +146,10 @@ export function warpPhase(phase: number, amount: number): number {
   )
 }
 function harmonicLevel(available: number) {
-  return Math.max(0, Math.min(LEVELS - 1, Math.floor(Math.log2(available))))
+  // The index is the highest set bit of the whole harmonic count.
+  // Saturate before integer conversion, including zero-frequency holds.
+  if (available >= 1 << (LEVELS - 1)) return LEVELS - 1
+  return available < 2 ? 0 : 31 - Math.clz32(available)
 }
 
 function harmonicMix(available: number, level: number) {
