@@ -2479,9 +2479,9 @@
         "filter_sustain": 0.5,
         "glide": 0,
         "glide_mode": "legato",
-        "lfo1_depth": 0.65,
+        "lfo1_depth": 0.15,
         "lfo1_rate": 0.25,
-        "lfo1_target": "table2",
+        "lfo1_target": "filter",
         "lfo2_depth": 8,
         "lfo2_rate": 5.5,
         "lfo2_target": "pitch",
@@ -2499,16 +2499,11 @@
         "osc2_wave": "sawtooth",
         "release": 1.2,
         "sustain": 0.85,
-        "osc2_mode": "wavetable",
-        "osc2_bank": "string",
-        "osc2_warp": "bend",
-        "osc2_amount": 0.24,
         "env2_attack": 1.5,
         "routes": [
           { "source": "env2", "target": "filter", "amount": 0.18, "bypass": false },
           { "source": "lfo1", "target": "spread", "amount": 0.7, "bypass": false }
-        ],
-        "osc2_position": 0.44
+        ]
       },
       "slot": 2
     },
