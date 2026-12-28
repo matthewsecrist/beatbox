@@ -36,42 +36,41 @@ class TableProcessor extends AudioWorkletProcessor {
     const out = outputs[0]?.[0]
     if (!out) return true
     const { amount, detune, frequency, gate, position, warp } = params
-    // Web Audio supplies one value for a constant parameter over the block.
-    if (
-      currentTime >= this.start &&
-      gate?.length === 1 &&
-      gate[0] === 1 &&
-      frequency?.length === 1 &&
-      detune?.length === 1 &&
-      position &&
-      warp?.length === 1 &&
-      amount
-    ) {
-      const hz = frequency[0] ?? 440
-      const cents = detune[0] ?? 0
-      const fixed = position[0] ?? 0
-      const depth = amount[0] ?? 0,
-        mode = warp[0] ?? 0
-      for (let i = 0; i < out.length; i++)
-        out[i] = this.osc.sample(hz, cents, position[i] ?? fixed, mode * (amount[i] ?? depth))
+    // Output blocks start zeroed. Skip future blocks unless a scheduled
+    // stop must still notify the owner (including cancellation before start).
+    if (gate?.length === 1 && gate[0] === 1 && currentTime + out.length / sampleRate <= this.start)
       return true
+    if (!frequency || !detune || !position || !warp || !amount || !gate) return true
+    // Constant AudioParams have one value per block. Avoid out-of-bounds
+    // typed array reads and per-sample time conversions on the steady path.
+    const f = frequency.length === 1 ? 0 : 1
+    const d = detune.length === 1 ? 0 : 1
+    const pos = position.length === 1 ? 0 : 1
+    const w = warp.length === 1 ? 0 : 1
+    const a = amount.length === 1 ? 0 : 1
+    let first = 0
+    while (first < out.length && currentTime + first / sampleRate < this.start) first++
+    const stop = gate[0] === 0 ? 0 : gate.length === 1 ? -1 : gate.indexOf(0)
+    const end = stop < 0 ? out.length : stop
+    if (w === 0 && (!warp[0] || (a === 0 && !amount[0]))) {
+      for (let i = first; i < end; i++)
+        out[i] = this.osc.sample(
+          frequency[i * f] ?? 440,
+          detune[i * d] ?? 0,
+          position[i * pos] ?? 0
+        )
+    } else {
+      for (let i = first; i < end; i++)
+        out[i] = this.osc.sample(
+          frequency[i * f] ?? 440,
+          detune[i * d] ?? 0,
+          position[i * pos] ?? 0,
+          (warp[i * w] ?? 0) * (amount[i * a] ?? 0)
+        )
     }
-    for (let i = 0; i < out.length; i++) {
-      const t = currentTime + i / sampleRate
-      if ((gate?.[i] ?? gate?.[0]) === 0) {
-        out.fill(0, i)
-        this.port.postMessage('ended')
-        return false
-      }
-      out[i] =
-        t < this.start
-          ? 0
-          : this.osc.sample(
-              frequency?.[i] ?? frequency?.[0] ?? 440,
-              detune?.[i] ?? detune?.[0] ?? 0,
-              position?.[i] ?? position?.[0] ?? 0,
-              (warp?.[i] ?? warp?.[0] ?? 0) * (amount?.[i] ?? amount?.[0] ?? 0)
-            )
+    if (stop >= 0) {
+      this.port.postMessage('ended')
+      return false
     }
     return true
   }

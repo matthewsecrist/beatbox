@@ -433,6 +433,13 @@ function driven(nodes: FakeNode[], x: number): number {
   const straight = shapers.find((n) => n.curve?.length === 2)
   const feeding = (to: FakeNode | undefined) => nodes.find((n) => to && n.outputs.includes(to))
   const push = feeding(bent)
+  if (!straight) {
+    const dc = nodes.find((n) => n.kind === 'filter' && n.type === 'highpass')
+    const dry = feeding(dc)
+    const input = feeding(dry)
+    if (!dry || !input || bent) throw new Error('Missing direct path')
+    return x * input.gain.value * dry.gain.value
+  }
   const level = feeding(straight)
   const [wet, dry] = [bent?.outputs[0], straight?.outputs[0]]
   if (!straight?.curve || !level || !dry || !('gain' in dry)) {
@@ -1052,7 +1059,9 @@ test('Low CPU keeps all eight pads, matching dry and wet processing for each not
     expect(rates()).toStrictEqual(['none', '2x', '2x'])
     setLowCpu(false)
     synth.noteOn(72)
-    expect(rates()).toStrictEqual(['none', '2x', '2x', '4x'])
+    expect(rates()).toStrictEqual(['none', '2x', '2x'])
+    synth.setParams({ drive: 0.5, drive_mix: 0.5 })
+    expect(rates()).toStrictEqual(['none', '2x', '2x', '4x', '4x'])
     synth.close()
   } finally {
     setLowCpu(false)
@@ -1388,5 +1397,23 @@ test('envelopes are per note, shared between routes and stop on bypass, retrigge
   expect(envs()[4]?.stop).toHaveBeenCalled()
   synth.setParams({ routes: [] })
   expect(envs().at(-1)?.stop).toHaveBeenCalled()
+  synth.close()
+})
+
+test('unison shares one pitch route across all tones and keeps its oversampled limiter', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth(
+    { routes: [{ amount: 0.25, bypass: false, source: 'lfo1', target: 'pitch' }], unison_count: 3 },
+    () => ctx
+  )
+  synth.noteOn(60)
+  const tones = toneOscs(nodes)
+  expect(tones).toHaveLength(6)
+  const depths = nodes.filter(
+    (n) => n.kind === 'gain' && tones.some((o) => n.outputs.includes(o.detune))
+  )
+  expect(depths).toHaveLength(1)
+  expect(depths[0]?.outputs).toHaveLength(6)
+  expect(nodes.filter((n) => n.kind === 'shaper' && n.oversample === '4x')).toHaveLength(1)
   synth.close()
 })
