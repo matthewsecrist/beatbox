@@ -188,3 +188,34 @@ output, alternating patches in fresh pages.
 
 These runs measure scheduling and output on the virtual device.
 Check pronunciation and real-time playback on physical speakers or headphones.
+
+## Wavetable phase distortion (#126)
+
+Use Phase Current and Phase Current (warp off) in the benchmark selector.
+Both use the same two banks, levels and note pattern. Disabling warp also
+skips its modulation routes. With warp enabled, LFO 1 drives Bend and
+Envelope 1 drives Asymmetric. Three alternating runs on a Debian 13 VM,
+two CPU quota, headless Chromium 156 with virtual 44.1 kHz output.
+
+| Warp | Median / worst scheduling (ms) | Late | Underruns | Max alive | Cleanup |
+| ---- | ------------------------------ | ---- | --------- | --------- | ------- |
+| Off  | 24.45 / 120.5                  | 1    | 902       | 148       | True    |
+| On   | 42.55 / 70.6                   | 0    | 1173      | 216       | True    |
+| Off  | 54.65 / 291.7                  | 2    | 1227      | 236       | False   |
+| On   | 47.60 / 145.1                  | 1    | 1273      | 216       | False   |
+| Off  | 30.90 / 184.0                  | 1    | 995       | 148       | True    |
+| On   | 38.15 / 248.3                  | 2    | 1181      | 216       | False   |
+
+For a separate render-cost comparison, render two seconds of stereo audio
+at 48 kHz in an OfflineAudioContext. Start 16 notes at time zero (MIDI
+36 through 66 in steps of two), release at 1.5 seconds and time only
+startRendering(). Discard one warm-up pair. Median wall time over the
+next three pairs was 652 ms off and 1003 ms on.
+These virtual-device results do not establish real-time mobile capacity.
+
+Three runs missed the six-second cleanup deadline. The audio clock advanced
+only 0.38–0.45 seconds during those waits, less than the 0.75-second release.
+A follow-up pair with a longer timeout allowed both patches to drain to
+silence with zero voices after 1.5 wall seconds, without needing the extension.
+The device still reported 223 underruns off and 276 on. The original timeouts
+remain in the table because the follow-up did not reproduce the same slowdown.

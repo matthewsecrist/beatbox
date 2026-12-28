@@ -7,6 +7,7 @@ import { createSynth, DEFAULT_PARAMS } from './engine.js'
 import { driftPattern } from './unison.js'
 
 interface FakeNode {
+  amount?: FakeParam
   buffer?: unknown
   connect(next: FakeNode | FakeParam): FakeNode | FakeParam
   curve?: Float32Array
@@ -27,6 +28,7 @@ interface FakeNode {
   start?: Mock<AudioScheduledSourceNode['start']>
   stop?: Mock<AudioScheduledSourceNode['stop']>
   type?: string
+  warp?: FakeParam
 }
 
 interface FakeParam {
@@ -105,14 +107,18 @@ function fakeAudio() {
       const pluck = node(
         name === 'beatbox-vocoder' ? 'vocoder' : name === 'beatbox-wavetable' ? 'table' : 'pluck'
       )
+      pluck.warp = param('warp')
+      pluck.amount = param('amount')
       Object.assign(this, pluck, {
         parameters: new Map([
+          ['amount', pluck.amount],
           ['brightness', param('pluck.brightness')],
           ['decay', param('pluck.decay')],
           ['detune', pluck.detune],
           ['frequency', pluck.frequency],
           ['gate', pluck.offset],
-          ['position', pluck.gain]
+          ['position', pluck.gain],
+          ['warp', pluck.warp]
         ]),
         port: { close: vi.fn(), onmessage: null, postMessage: vi.fn() }
       })
@@ -1250,7 +1256,20 @@ test('wavetable scan targets are independent, smoothed and share the 16-note bud
     if (!a || !b) throw new Error('Missing table')
     expect(modulationAt(nodes, a.gain, 0.25)).toBeCloseTo(0.2)
     expect(modulationAt(nodes, b.gain, 0.25)).toBeCloseTo(0.4)
-    synth.setParams({ osc1_position: 0.87 })
+    synth.setParams({
+      osc1_amount: 0.3,
+      osc1_position: 0.87,
+      osc1_warp: 'bend',
+      osc2_amount: 0.72,
+      osc2_warp: 'asymmetric',
+      routes: [{ amount: 0.6, bypass: false, source: 'lfo1', target: 'warp2' }]
+    })
+    expect(a.warp?.setTargetAtTime).toHaveBeenCalledWith(1, 0, 0.012)
+    expect(b.warp?.setTargetAtTime).toHaveBeenCalledWith(-1, 0, 0.012)
+    expect(a.amount?.setTargetAtTime).toHaveBeenCalledWith(0.3, 0, 0.012)
+    expect(b.amount?.setTargetAtTime).toHaveBeenCalledWith(0.72, 0, 0.012)
+    expect(nodes.filter((n) => n.outputs.some((o) => o === b.amount))).toHaveLength(1)
+    expect(nodes.filter((n) => n.outputs.some((o) => o === a.amount))).toHaveLength(0)
     expect(a.gain.setTargetAtTime).toHaveBeenCalledWith(0.87, 0, 0.012)
     for (let i = 1; i < 20; i++) synth.noteOn(60 + i)
     expect(synth.voiceCounts().held).toBe(16)

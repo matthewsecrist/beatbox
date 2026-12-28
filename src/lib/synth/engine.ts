@@ -26,7 +26,7 @@ import { DEFAULT_UNISON, driftPattern, MAX_EXTRA_OSCILLATORS } from './unison.js
 import { createVocoder, prepareVocoder, vocoderReady } from './vocoder.js'
 import { DEFAULT_VOCODER } from './vocoder_dsp.js'
 import { createTable, prepareTables, type TableSource } from './wavetable.js'
-import { DEFAULT_TABLES } from './wavetable_dsp.js'
+import { DEFAULT_TABLES, direction } from './wavetable_dsp.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
@@ -662,6 +662,15 @@ export function createSynth(
     const level = spec.level * scale
     if ('position' in osc) {
       if (n !== 'sub') {
+        const mode = direction(p[`osc${n}_warp`])
+        const amount = p[`osc${n}_amount`]
+        if (smooth) {
+          osc.warp.setTargetAtTime(mode, t, 0.012)
+          osc.amount.setTargetAtTime(amount, t, 0.012)
+        } else {
+          osc.warp.value = mode
+          osc.amount.value = amount
+        }
         const value = p[`osc${n}_position`]
         if (smooth) osc.position.setTargetAtTime(value, t, 0.012)
         else osc.position.value = value
@@ -896,6 +905,13 @@ export function createSynth(
           for (const layer of v.layers)
             for (const { id, osc } of layer.tones)
               if (target === 'table' + id && 'position' in osc) send(osc.position, 1)
+          break
+        case 'warp1':
+        case 'warp2':
+          for (const layer of v.layers)
+            for (const { id, osc } of layer.tones)
+              if (target === 'warp' + id && 'amount' in osc && p[`osc${id}_warp`] !== 'off')
+                send(osc.amount, 1)
           break
       }
     }

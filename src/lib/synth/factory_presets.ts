@@ -3572,6 +3572,32 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     }
   },
   {
+    name: 'Phase Current',
+    params: {
+      ...strings,
+      attack: 0.025,
+      filter_cutoff: 4800,
+      lfo1_depth: 0,
+      lfo1_rate: 0.65,
+      lfo2_depth: 0,
+      osc1_amount: 0.45,
+      osc1_bank: 'basic',
+      osc1_mode: 'wavetable',
+      osc1_position: 0.24,
+      osc1_warp: 'bend',
+      osc2_amount: 0.6,
+      osc2_bank: 'hollow',
+      osc2_mode: 'wavetable',
+      osc2_position: 0.35,
+      osc2_warp: 'asymmetric',
+      release: 0.24,
+      routes: [
+        { amount: 0.44, bypass: false, source: 'lfo1', target: 'warp1' },
+        { amount: -0.58, bypass: false, source: 'env1', target: 'warp2' }
+      ]
+    }
+  },
+  {
     name: 'Glass Bloom',
     params: {
       ...strings,
