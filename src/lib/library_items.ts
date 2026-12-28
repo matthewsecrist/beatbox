@@ -60,6 +60,13 @@ export const LOOP_SPECS: LoopSpec[] = [
   {
     genre: 'Ambient',
     instrument: 'Pad',
+    name: 'Petal Drift',
+    score: 'C3+G3 - - - - - - - - - - - - - - . | D3+A3 - - - - - - - - - - - - - - .',
+    sound: 'Glass Bloom'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Pad',
     name: 'Orbit Lights',
     score: 'F3+A3 - - - - - . . C4+G4 - - - - - - .',
     sound: 'Orbit Keys'

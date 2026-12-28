@@ -832,6 +832,14 @@
   {@render slider(`osc${n}_level`, 'Level', 0, 1, 0.01, fmtPct)}
 {/snippet}
 
+{#snippet modEnv(n: 1 | 2)}
+  {@render slider(`env${n}_attack`, 'Attack', 0.001, 4, 0.001, fmtSec)}
+  {@render slider(`env${n}_decay`, 'Decay', 0.001, 4, 0.001, fmtSec)}
+  {@render slider(`env${n}_sustain`, 'Sustain', 0, 1, 0.01, fmtPct)}
+  {@render slider(`env${n}_release`, 'Release', 0.01, 4, 0.01, fmtSec)}
+{/snippet}
+{#snippet env1()}{@render modEnv(1)}{/snippet}
+{#snippet env2()}{@render modEnv(2)}{/snippet}
 {#snippet matrix()}
   <fieldset disabled={store.readOnly} class="space-y-3">
     {#each edited.routes as row, i (i)}
@@ -1480,6 +1488,8 @@
         <div class="grid gap-4 sm:grid-cols-2">
           {@render panel('LFO 1', lfo1, 'lfo')}
           {@render panel('LFO 2', lfo2, 'lfo')}
+          {@render panel('Envelope 1', env1, 'mod_env')}
+          {@render panel('Envelope 2', env2, 'mod_env')}
         </div>
         {@render panel('Modulation matrix', matrix, 'matrix')}
       {:else if tab === 'drive'}

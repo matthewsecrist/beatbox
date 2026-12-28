@@ -1,3 +1,4 @@
+import type { EnvelopeSettings } from './synth/envelopes.js'
 import type { Vowel } from './synth/formants.js'
 import type { Route } from './synth/matrix.js'
 import type { VocoderSettings } from './synth/vocoder_dsp.js'
@@ -323,7 +324,8 @@ export interface StateDetail {
 // A step's parameter locks.
 export type StepLocks = Pick<DrumStep, 'decay' | 'tune'>
 
-export interface SynthParams extends TableSettings, VocoderSettings, VoiceSettings {
+export interface SynthParams
+  extends EnvelopeSettings, TableSettings, VocoderSettings, VoiceSettings {
   attack: number
   decay: number
   // Distortion before the filter, 0-1; 0 = clean. `drive_mix` blends the clean

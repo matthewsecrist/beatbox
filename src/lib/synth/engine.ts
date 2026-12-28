@@ -17,6 +17,7 @@ import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
 import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { createSinger } from '../vocals/singer.js'
+import { DEFAULT_ENVELOPES, type EnvelopeId, type ModEnvelope, startEnvelope } from './envelopes.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { activeRoutes, DEFAULT_MATRIX, routed } from './matrix.js'
 import { bendDurations } from './notes.js'
@@ -32,6 +33,7 @@ export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
   ...DEFAULT_MATRIX,
+  ...DEFAULT_ENVELOPES,
   ...DEFAULT_VOCODER,
   ...DEFAULT_FORMANTS,
   attack: 0.01,
@@ -462,6 +464,7 @@ interface Voice {
   drift: null | { depth: GainNode; split: ChannelSplitterNode }
   // Drive stage between the oscillators and the filter (see driveGains).
   drive: DriveStage
+  envelopes?: Map<EnvelopeId, ModEnvelope>
   // The filter envelope this note started with; amount in cents.
   fenv: FilterEnv
   filter: BiquadFilterNode
@@ -803,7 +806,15 @@ export function createSynth(
         if (!group) {
           let input: AudioNode
           if (source === 'velocity') input = constant()
-          else {
+          else if (source === 'env1' || source === 'env2') {
+            const envs = (v.envelopes ??= new Map<EnvelopeId, ModEnvelope>())
+            let env = envs.get(source)
+            if (!env) {
+              env = startEnvelope(ctx, p, source, v.t0, t)
+              envs.set(source, env)
+            }
+            input = env.node
+          } else {
             const n = source === 'lfo1' ? 1 : 2
             let unit = v.lfos.find((l) => l.n === n)
             if (!unit) {
@@ -896,6 +907,13 @@ export function createSynth(
       }
       v.connections.delete(id)
     }
+    if (v.envelopes)
+      for (const [id, env] of v.envelopes) {
+        if ([...v.connections.values()].some((group) => group.input === env.node)) continue
+        env.node.stop()
+        env.node.disconnect()
+        v.envelopes.delete(id)
+      }
   }
 
   // `time` defaults to the voice's own release (its params may differ from the live ones).
@@ -905,6 +923,15 @@ export function createSynth(
     voices.delete(key)
     time ??= v.own ? v.release : params.release
     const t = Math.max(at, ctx.currentTime)
+    // Replace any interrupted ramp with one ending at the exact note-off level.
+    if (v.envelopes)
+      for (const env of v.envelopes.values()) {
+        const offset = env.node.offset
+        offset.cancelScheduledValues(t)
+        offset.linearRampToValueAtTime(envAt(v, t, env), t)
+        offset.linearRampToValueAtTime(0, t + env.release)
+        env.node.stop(t + Math.min(time, env.release) + 0.05)
+      }
     const g = v.amp.gain
     g.cancelScheduledValues(t)
     g.setValueAtTime(v.peak * envAt(v, t), t)
@@ -1123,6 +1150,11 @@ export function createSynth(
     function cleanup() {
       if (cleaned) return
       cleaned = true
+      if (v.envelopes)
+        for (const env of v.envelopes.values()) {
+          env.node.stop()
+          env.node.disconnect()
+        }
       for (const group of v.connections.values())
         for (const depth of group.nodes.values()) depth.disconnect()
       if (bus && --bus.users === 0) {

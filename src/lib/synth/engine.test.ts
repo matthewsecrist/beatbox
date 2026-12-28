@@ -1342,3 +1342,32 @@ test('matrix shares a legacy LFO, bounds summed amounts and removes held routes'
   expect(synth.voiceCounts().held).toBe(1)
   synth.close()
 })
+
+test('envelopes are per note, shared between routes and stop on bypass, retrigger or stealing', () => {
+  const { ctx, nodes } = fakeAudio()
+  const synth = createSynth({ env1_attack: 1, env1_release: 0.25, env2_attack: 2 }, () => ctx)
+  const envs = () => nodes.filter((n) => n.kind === 'const')
+  synth.noteOn(50)
+  expect(envs()).toHaveLength(0)
+  synth.setParams({
+    routes: [
+      { amount: 1, bypass: false, source: 'env1', target: 'filter' },
+      { amount: -1, bypass: false, source: 'env1', target: 'pitch' },
+      { amount: -0.5, bypass: false, source: 'env2', target: 'gain' }
+    ]
+  })
+  synth.noteOn(52)
+  expect(envs()).toHaveLength(4)
+  synth.noteOff(50, 0.5)
+  expect(envs()[0]?.offset.linearRampToValueAtTime).toHaveBeenCalledWith(0.5, 0.5)
+  expect(envs()[0]?.offset.linearRampToValueAtTime).toHaveBeenCalledWith(0, 0.75)
+  expect(envs()[1]?.offset.linearRampToValueAtTime).toHaveBeenCalledWith(0.25, 0.5)
+  expect(envs()[2]?.stop).not.toHaveBeenCalled()
+  synth.noteOn(52)
+  expect(envs()[2]?.stop).toHaveBeenCalled()
+  for (let n = 60; n < 76; n++) synth.noteOn(n)
+  expect(envs()[4]?.stop).toHaveBeenCalled()
+  synth.setParams({ routes: [] })
+  expect(envs().at(-1)?.stop).toHaveBeenCalled()
+  synth.close()
+})

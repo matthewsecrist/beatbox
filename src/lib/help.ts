@@ -80,6 +80,10 @@ export const HELP = {
     'How far the synth drops each time the kick hits. Off leaves it alone; a little gently makes room for the kick; a lot makes the synth nearly vanish on every kick for a big, obvious pump. Softer kicks duck it less.',
   duck_release:
     'How long the synth takes to come back after each kick, as a note length at the song tempo: 1/16 is a quick flick, 1/4 swells back just as the next four-on-the-floor kick lands, for the deepest pump.',
+  env_attack: 'Time from pressing a key until the modulation reaches its full amount.',
+  env_decay: 'Time to fall from full modulation to the sustain level.',
+  env_release: 'Time to return to zero modulation after you let go of the key.',
+  env_sustain: 'How much modulation remains while the key stays down.',
   filter_attack:
     'How quickly the filter opens at the start of each note. Short gives a snappy "blip"; long gives a slow "wooow".',
   filter_cutoff:
@@ -190,6 +194,8 @@ export const HELP = {
     'Route one source to several controls. Negative amounts reverse direction. Routes sharing a destination share its range. LFO rate and sync follow the LFO cards, independently of their depth. Pitch covers a semitone and filter covers four octaves. Balance moves toward oscillator 2. Enable wavetable, vowel mix, drive mix or unison to hear their respective targets.',
   panel_mix:
     "The instrument's place in the mix. Pan sets where it sits between the left and right speakers, so instruments spread out instead of crowding the middle. The EQ is a tone control with three knobs, like on a stereo: Low for the deep bass, Mid for the middle and High for the bright top. Double-click a knob to put it back. On the synth, this moves the keyboard and every loop pad together.",
+  panel_mod_env:
+    'Choose this envelope as a source in the matrix. Each key rises to full depth during attack, falls to sustain during decay and returns to zero on release. Timing changes apply to new notes. Lengthen the Amp release to hear a longer tail.',
   panel_osc:
     'An oscillator is the part that actually makes the sound: it vibrates really fast, like a guitar string. The synth has two, and you hear them mixed together.',
   panel_pitch_env:
@@ -316,6 +322,6 @@ export const HELP = {
 // The help for a setting or panel: `osc1_level` and `osc2_level` share `osc_level`.
 export function help(key: string): string | undefined {
   if (key === 'routes') return HELP.panel_matrix
-  const general = key.replace(/^(osc|lfo)[12]($|_)/, '$1$2')
+  const general = key.replace(/^(osc|lfo|env)[12]($|_)/, '$1$2')
   return general in HELP ? HELP[general as keyof typeof HELP] : undefined
 }
