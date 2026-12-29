@@ -1530,68 +1530,106 @@
         </span>
       {/if}
     </div>
-    {#if !store.readOnly}
-      <div id="preset-bar" class="flex flex-wrap items-center gap-2">
-        <button
-          id="preset-select"
-          aria-label={loaded ? 'Browse presets, loaded ' + loaded : 'Browse presets'}
-          type="button"
-          aria-haspopup="dialog"
-          aria-controls="preset-browser"
-          onclick={() => {
-            onBlur()
-            presetOpen = true
-          }}
-          class={btn + ' max-w-full truncate'}
-        >
-          {loaded || 'Browse presets…'}{loaded ? ' ▾' : ''}
-        </button>
-        <button
-          type="button"
-          id="prev-preset"
-          class={btn}
-          aria-label="Previous factory preset"
-          onclick={() => stepPreset(-1)}>‹</button
-        >
-        <button
-          type="button"
-          id="next-preset"
-          class={btn}
-          aria-label="Next factory preset"
-          onclick={() => stepPreset(1)}>›</button
-        >
-        {#if canSave}<input
-            id="preset-name"
-            aria-label="Preset name"
-            type="text"
-            maxlength="60"
-            placeholder="Preset name"
-            bind:value={presetName}
-            class="min-w-0 flex-1 basis-40 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-amber-400 focus:outline-none disabled:opacity-60"
-          />
-          <button
-            id="save-preset"
-            type="button"
-            disabled={presetName.trim() === ''}
-            onclick={savePreset}
-            class="rounded-md bg-amber-400 px-4 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
-          >
-            Save
-          </button>
-        {/if}<button
-          id="reset-params"
-          type="button"
-          class={btn}
-          onclick={resetSound}
-          title={original ? 'Restore ' + loaded : 'Restore default sound'}
-        >
-          {original ? 'Reset preset' : 'Reset'}
-        </button>
-        <span id="preset-status" class="text-xs text-zinc-400" aria-live="polite">{status}</span>
-      </div>
-    {/if}
-
     <Tabs id="synth-tabs" label="Synth editor" tabs={TABS} bind:value={tab}>
+      {#snippet toolbar(tabList)}
+        <div
+          class="grid grid-cols-1 items-center gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+        >
+          {#if !store.readOnly}
+            <div
+              id="preset-bar"
+              class="flex min-w-0 flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-1"
+            >
+              <button
+                id="preset-select"
+                aria-label={loaded ? 'Browse presets, loaded ' + loaded : 'Browse presets'}
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="preset-browser"
+                onclick={() => {
+                  onBlur()
+                  presetOpen = true
+                }}
+                class={btn + ' max-w-full truncate lg:max-w-40'}
+              >
+                {loaded || 'Browse presets…'}{loaded ? ' ▾' : ''}
+              </button>
+              <button
+                type="button"
+                id="prev-preset"
+                class={btn}
+                aria-label="Previous factory preset"
+                onclick={() => stepPreset(-1)}>‹</button
+              >
+              <button
+                type="button"
+                id="next-preset"
+                class={btn}
+                aria-label="Next factory preset"
+                onclick={() => stepPreset(1)}>›</button
+              >
+              {#if canSave}<input
+                  id="preset-name"
+                  aria-label="Preset name"
+                  type="text"
+                  maxlength="60"
+                  placeholder="Preset name"
+                  bind:value={presetName}
+                  class="min-w-0 flex-1 basis-28 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-amber-400 focus:outline-none disabled:opacity-60"
+                />
+                <button
+                  id="save-preset"
+                  type="button"
+                  disabled={presetName.trim() === ''}
+                  onclick={savePreset}
+                  class="rounded-md bg-amber-400 px-4 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+                >
+                  Save
+                </button>
+              {/if}<button
+                id="reset-params"
+                type="button"
+                class={btn}
+                onclick={resetSound}
+                title={original ? 'Restore ' + loaded : 'Restore default sound'}
+              >
+                {original ? 'Reset preset' : 'Reset'}
+              </button>
+              <span id="preset-status" class="text-xs text-zinc-400" aria-live="polite"
+                >{status}</span
+              >
+            </div>
+          {/if}
+
+          <div
+            class="min-w-0 justify-self-center sm:justify-self-start lg:col-start-2 lg:justify-self-center"
+          >
+            {@render tabList()}
+          </div>
+          {#if tab === 'sound'}
+            <div
+              role="group"
+              aria-label="Sound editor view"
+              class="flex w-fit justify-self-end gap-1 rounded-lg border border-zinc-700 p-1"
+            >
+              {#each [false, true] as detailed (detailed)}
+                <button
+                  type="button"
+                  id={detailed ? 'view-advanced' : 'view-simple'}
+                  aria-pressed={advanced === detailed}
+                  class={[
+                    'min-h-9 rounded-md px-4 text-sm font-semibold',
+                    advanced === detailed
+                      ? 'bg-amber-400 text-zinc-950'
+                      : 'text-zinc-300 hover:bg-zinc-800'
+                  ]}
+                  onclick={() => mode(detailed)}>{detailed ? 'Advanced' : 'Simple'}</button
+                >
+              {/each}
+            </div>
+          {/if}
+        </div>
+      {/snippet}
       {#if tab === 'pads'}
         <section
           id="loop-pads"
@@ -1739,26 +1777,6 @@
           {/key}
         {/if}
       {:else if tab === 'sound'}
-        <div
-          role="group"
-          aria-label="Sound editor view"
-          class="flex w-fit gap-1 rounded-lg border border-zinc-700 p-1"
-        >
-          {#each [false, true] as detailed (detailed)}
-            <button
-              type="button"
-              id={detailed ? 'view-advanced' : 'view-simple'}
-              aria-pressed={advanced === detailed}
-              class={[
-                'min-h-9 rounded-md px-4 text-sm font-semibold',
-                advanced === detailed
-                  ? 'bg-amber-400 text-zinc-950'
-                  : 'text-zinc-300 hover:bg-zinc-800'
-              ]}
-              onclick={() => mode(detailed)}>{detailed ? 'Advanced' : 'Simple'}</button
-            >
-          {/each}
-        </div>
         {#if !advanced}
           {@render quick()}
         {:else}
