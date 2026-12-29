@@ -3473,108 +3473,108 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Singing Cello',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'cello',
-      bow_articulation: 'legato',
-      bow_rate: 7,
-      bow_position: 0.28,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'legato',
+      bow_body: 'cello',
+      bow_position: 0.28,
+      bow_rate: 7,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.72,
-      pluck_decay: 1.28
+      pluck_decay: 1.28,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {
     name: 'Viola Shimmer',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'viola',
-      bow_articulation: 'tremolo',
-      bow_rate: 6,
-      bow_position: 0.35,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'tremolo',
+      bow_body: 'viola',
+      bow_position: 0.35,
+      bow_rate: 6,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.65,
-      pluck_decay: 1.35
+      pluck_decay: 1.35,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {
     name: 'Violin Flutter',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'violin',
-      bow_articulation: 'tremolo',
-      bow_rate: 11,
-      bow_position: 0.12,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'tremolo',
+      bow_body: 'violin',
+      bow_position: 0.12,
+      bow_rate: 11,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.88,
-      pluck_decay: 1.12
+      pluck_decay: 1.12,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {
     name: 'Short Bow',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'violin',
-      bow_articulation: 'staccato',
-      bow_rate: 7,
-      bow_position: 0.3,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'staccato',
+      bow_body: 'violin',
+      bow_position: 0.3,
+      bow_rate: 7,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.7,
-      pluck_decay: 1.3
+      pluck_decay: 1.3,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {
     name: 'Pizzicato Cello',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'cello',
-      bow_articulation: 'pizzicato',
-      bow_rate: 7,
-      bow_position: 0.4,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'pizzicato',
+      bow_body: 'cello',
+      bow_position: 0.4,
+      bow_rate: 7,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.6,
-      pluck_decay: 1.4
+      pluck_decay: 1.4,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {
     name: 'Walking Bass',
     params: {
       ...strings,
-      sound_mode: 'bow',
-      bow_body: 'bass',
-      bow_articulation: 'pizzicato',
-      bow_rate: 7,
-      bow_position: 0.6,
       attack: 0.055,
-      release: 0.19,
+      bow_articulation: 'pizzicato',
+      bow_body: 'bass',
+      bow_position: 0.6,
+      bow_rate: 7,
       filter_cutoff: 4900,
       filter_env_amount: 0,
-      sustain: 0.95,
       pluck_brightness: 0.4,
-      pluck_decay: 1.6
+      pluck_decay: 1.6,
+      release: 0.19,
+      sound_mode: 'bow',
+      sustain: 0.95
     }
   },
   {

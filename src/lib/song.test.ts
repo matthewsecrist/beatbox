@@ -855,8 +855,8 @@ test('bow articulation on a pad survives sharing, undo and redo', () => {
   store.setParam('bow_articulation', 'tremolo', 2)
   const doc = store.toSongDoc()
   expect(new SongStore(doc, vi.fn()).toSongDoc().loops[0]?.params).toMatchObject({
-    sound_mode: 'bow',
-    bow_articulation: 'tremolo'
+    bow_articulation: 'tremolo',
+    sound_mode: 'bow'
   })
   store.undo()
   expect(store.toSongDoc().loops[0]?.params?.bow_articulation).not.toBe('tremolo')

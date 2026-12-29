@@ -1449,7 +1449,7 @@ test('legato connects only overlaps on the same source, excluding chords and rel
     }
   }
   vi.stubGlobal('AudioWorkletNode', Capture)
-  const synth = createSynth({ sound_mode: 'bow', bow_articulation: 'legato' }, () => ctx)
+  const synth = createSynth({ bow_articulation: 'legato', sound_mode: 'bow' }, () => ctx)
   try {
     await synth.ready()
     synth.noteOn(60, 0, 'pad0:60')

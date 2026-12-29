@@ -12,7 +12,7 @@ declare class AudioWorkletProcessor {
 class StringProcessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {
     return [
-      { defaultValue: 1, minValue: 0, maxValue: 1, name: 'gate' },
+      { defaultValue: 1, maxValue: 1, minValue: 0, name: 'gate' },
       {
         automationRate: 'a-rate',
         defaultValue: 440,
