@@ -956,33 +956,58 @@
   {@render slider('noise_level', 'Noise', 0, 1, 0.01, fmtPctOrOff)}
 {/snippet}
 
-{#snippet bowed()}<label class="block space-y-1" for="synth-bow_body"
-    >{@render caption('bow_body', 'Body')}<select
+{#snippet bowed()}
+  <label class="block space-y-1" for="synth-bow_body">
+    {@render caption('bow_body', 'Body')}
+    <select
       id="synth-bow_body"
       class={select}
       value={edited.bow_body}
       disabled={store.readOnly}
       onchange={(e) =>
         store.setParam('bow_body', e.currentTarget.value as SynthParams['bow_body'], soundPad)}
-      ><option value="violin">Violin</option><option value="viola">Viola</option><option
-        value="cello">Cello</option
-      ><option value="bass">Double bass</option></select
-    ></label
-  >{@render slider('bow_pressure', 'Pressure', 0, 1, 0.01, fmtPct)}{@render slider(
-    'bow_speed',
-    'Speed',
-    0,
-    1,
-    0.01,
-    fmtPct
-  )}{@render slider('bow_position', 'Position', 0, 1, 0.01, fmtPct)}{@render slider(
-    'bow_noise',
-    'Noise',
-    0,
-    1,
-    0.01,
-    fmtPct
-  )}{@render slider('bow_vibrato', 'Vibrato', 0, 1, 0.01, fmtPct)}{/snippet}
+    >
+      <option value="violin">Violin</option>
+      <option value="viola">Viola</option>
+      <option value="cello">Cello</option>
+      <option value="bass">Double bass</option>
+    </select>
+  </label>
+  <label class="block space-y-1" for="synth-bow_articulation">
+    {@render caption('bow_articulation', 'Articulation')}
+    <select
+      id="synth-bow_articulation"
+      class={select}
+      value={edited.bow_articulation}
+      disabled={store.readOnly}
+      onchange={(e) =>
+        store.setParam(
+          'bow_articulation',
+          e.currentTarget.value as SynthParams['bow_articulation'],
+          soundPad
+        )}
+    >
+      <option value="sustained">Sustained</option>
+      <option value="legato">Legato</option>
+      <option value="tremolo">Tremolo</option>
+      <option value="staccato">Staccato</option>
+      <option value="pizzicato">Pizzicato</option>
+    </select>
+  </label>
+
+  {#if edited.bow_articulation === 'pizzicato'}
+    {@render pluck()}
+  {:else}
+    {#if edited.bow_articulation === 'tremolo'}
+      {@render slider('bow_rate', 'Stroke rate', 2, 14, 0.5, fmtHz)}
+    {/if}
+    {@render slider('bow_pressure', 'Pressure', 0, 1, 0.01, fmtPct)}
+    {@render slider('bow_speed', 'Speed', 0, 1, 0.01, fmtPct)}
+    {@render slider('bow_position', 'Position', 0, 1, 0.01, fmtPct)}
+    {@render slider('bow_noise', 'Noise', 0, 1, 0.01, fmtPct)}
+    {@render slider('bow_vibrato', 'Vibrato', 0, 1, 0.01, fmtPct)}
+  {/if}
+{/snippet}
 {#snippet pluck()}
   {@render slider('pluck_brightness', 'Brightness', 0, 1, 0.01, fmtPct)}
   {@render slider('pluck_decay', 'Ring time', 0.1, 10, 0.1, fmtSec)}

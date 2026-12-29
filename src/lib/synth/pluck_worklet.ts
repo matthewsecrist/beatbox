@@ -37,20 +37,32 @@ class StringProcessor extends AudioWorkletProcessor {
   private readonly start: number
   private stop: number
   private readonly string: null | PluckedString
-  constructor(options: { processorOptions: { bow?: BowSettings; start: number } }) {
+  private stroke = 0
+  constructor(options: {
+    processorOptions: { bow?: BowSettings; connected?: boolean; start: number }
+  }) {
     super()
     this.settings = options.processorOptions.bow
     if (this.settings) this.bow = new Bow(sampleRate, this.settings.bow_body)
-    this.string = this.bow
-      ? null
-      : new PluckedString(sampleRate, Math.floor(Math.random() * 2147483647) + 1)
+    if (options.processorOptions.connected) this.bow?.setContact(1)
+    this.string =
+      this.bow && this.settings?.bow_articulation !== 'pizzicato'
+        ? null
+        : new PluckedString(sampleRate, Math.floor(Math.random() * 2147483647) + 1)
 
     this.start = options.processorOptions.start
     // A held, naturally decayed note must not keep a processor and LFOs forever.
-    this.stop = this.bow ? Infinity : this.start + 20.1
+    this.stop = this.string
+      ? this.start + 20.1
+      : this.settings?.bow_articulation === 'staccato'
+        ? this.start + 0.15
+        : Infinity
     this.port.onmessage = (event: MessageEvent<unknown>) => {
       if (this.bow && typeof event.data === 'object' && event.data)
-        this.settings = event.data as BowSettings
+        this.settings = {
+          ...(event.data as BowSettings),
+          bow_articulation: this.settings?.bow_articulation ?? 'sustained'
+        }
     }
   }
 
@@ -90,17 +102,31 @@ class StringProcessor extends AudioWorkletProcessor {
       const f = frequency?.[frequency.length === 1 ? 0 : i] ?? 440
       const cents = detune?.[detune.length === 1 ? 0 : i] ?? 0
       const p = this.settings
-      if (this.bow && p) {
+      if (this.string) {
+        const x = this.string.sample(f * 2 ** (cents / 1200), brightness, decay)
+        output[i] = this.bow ? this.bow.body(x) : x
+      } else if (this.bow && p) {
+        let level = 1
+        if (p.bow_articulation === 'staccato') level = Math.min(1, (this.start + 0.15 - t) / 0.05)
+        if (p.bow_articulation === 'tremolo') {
+          this.stroke += p.bow_rate / sampleRate
+          if (this.stroke >= 1) {
+            this.stroke--
+            this.bow.setContact(0.15)
+          }
+          level = 0.25 + 0.75 * Math.min(1, this.stroke * 8, (1 - this.stroke) * 4)
+        }
         const vibrato = p.bow_vibrato * 40 * Math.sin(33 * (t - this.start))
-        output[i] = this.bow.sample(
-          f * 2 ** ((cents + vibrato) / 1200),
-          p.bow_pressure,
-          p.bow_speed,
-          p.bow_position,
-          p.bow_noise
-        )
-      } else if (this.string)
-        output[i] = this.string.sample(f * 2 ** (cents / 1200), brightness, decay)
+        output[i] =
+          level *
+          this.bow.sample(
+            f * 2 ** ((cents + vibrato) / 1200),
+            p.bow_pressure,
+            p.bow_speed,
+            p.bow_position,
+            p.bow_noise
+          )
+      }
     }
     return true
   }

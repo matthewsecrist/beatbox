@@ -15,14 +15,19 @@ export interface PluckSource {
   updateBow?(p: BowSettings): void
 }
 
-export function createPluck(ctx: BaseAudioContext, at: number, bow?: BowSettings): PluckSource {
+export function createPluck(
+  ctx: BaseAudioContext,
+  at: number,
+  bow?: BowSettings,
+  connected = false
+): PluckSource {
   if (!prepared.has(ctx))
     throw new Error('Synth is not ready: await synth.ready() before playing notes')
   const node = new AudioWorkletNode(ctx, 'beatbox-plucked-string', {
     numberOfInputs: 0,
     numberOfOutputs: 1,
     outputChannelCount: [1],
-    processorOptions: { bow: bow && bowSettings(bow), start: at }
+    processorOptions: { bow: bow && bowSettings(bow), connected, start: at }
   })
   const param = (name: string): AudioParam => {
     const value = node.parameters.get(name)
