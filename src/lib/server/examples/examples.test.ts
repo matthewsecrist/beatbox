@@ -114,3 +114,23 @@ test('Above the Ridge keeps its string sections and balanced note events when op
     expect(held.size).toBe(0)
   }
 })
+
+test('Above the Ridge cues every string part at the next written bar', () => {
+  const song = getExample('above-the-ridge')
+  if (!song) throw new Error('Missing Above the Ridge')
+  const { arrangement, loops } = new SongStore(song).toSongDoc()
+  for (const loop of loops) {
+    let bar = 1
+    for (const section of arrangement) {
+      if (!section.pads.includes(loop.slot)) continue
+      expect(section.padStarts?.[loop.slot] ?? 1).toBe(bar)
+      const start = ((bar - 1) * 240) / (loop.bpm ?? 96)
+      bar += section.bars
+      const end = ((bar - 1) * 240) / (loop.bpm ?? 96)
+      const events = loop.events.filter((e) => e.t >= start && e.t < end)
+      expect(events.length).toBeGreaterThan(0)
+      expect(events.filter((e) => e.on).length).toBe(events.length / 2)
+    }
+    expect(((bar - 1) * 240) / (loop.bpm ?? 96)).toBe(loop.length)
+  }
+})
