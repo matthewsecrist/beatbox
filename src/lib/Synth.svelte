@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Pencil, Repeat, Repeat1 } from '@lucide/svelte'
+  import { Dices, Pencil, Repeat, Repeat1 } from '@lucide/svelte'
   import { onMount, type Snippet, untrack } from 'svelte'
   import { SvelteMap } from 'svelte/reactivity'
 
@@ -35,7 +35,9 @@
   import PianoRoll from './PianoRoll.svelte'
   import PresetBrowser from './PresetBrowser.svelte'
   import { PAD_COUNT } from './song.svelte.js'
+  import SoundGraph from './SoundGraph.svelte'
   import { chordNotes, createArp } from './synth/arp.js'
+  import { preferences, remember, variation } from './synth/editor.js'
   import {
     createSynth,
     DEFAULT_PARAMS,
@@ -43,6 +45,7 @@
     LFO_DEPTH_MAX,
     LFO_NOTES
   } from './synth/engine.js'
+  import { FACTORY_PRESETS } from './synth/factory_presets.js'
   import { VOWELS } from './synth/formants.js'
   import { createPlayer, createRecorder } from './synth/looper.js'
   import {
@@ -88,19 +91,55 @@
     store: SongStore
   } = $props()
 
-  type Tab = 'amp' | 'drive' | 'filter' | 'fx' | 'mix' | 'mod' | 'osc' | 'pads' | 'voice'
+  type Group = 'fx' | 'mod' | 'osc' | 'tone'
+  type Tab = 'mix' | 'pads' | 'sound' | 'voice'
   const TABS: [Tab, string][] = [
+    ['sound', 'Sound'],
     ['pads', 'Pads'],
-    ['osc', 'Osc'],
-    ['filter', 'Filter'],
-    ['amp', 'Amp'],
-    ['mod', 'Mod'],
-    ['drive', 'Drive & Glide'],
-    ['fx', 'FX'],
     ['mix', 'Mix'],
     ['voice', 'Voice']
   ]
-  let tab: Tab = $state('pads')
+  const GROUPS: [Group, string][] = [
+    ['osc', 'Source'],
+    ['tone', 'Tone'],
+    ['mod', 'Modulation'],
+    ['fx', 'Effects']
+  ]
+  let tab: Tab = $state('sound')
+  let group: Group = $state('osc')
+  let advanced = $state(false)
+  // Keep a mix control mounted while it is being dragged down to zero.
+  let quickMix = $state<'formant_mix' | 'vocoder_mix' | null>(null)
+
+  let favorites = $state<string[]>([])
+  let original = $state.raw<null | SynthParams>(null)
+  let loaded = $state('')
+  function forgetPreset() {
+    quickMix = null
+    original = null
+    selectedId = ''
+    loaded = ''
+    presetName = ''
+  }
+  function mode(next: boolean) {
+    if (next) quickMix = null
+    advanced = next
+    remember('editor', next ? 'advanced' : 'simple')
+  }
+  function resetSound() {
+    quickMix = null
+    store.setParams({ ...(original ?? DEFAULT_PARAMS), volume: params.volume }, soundPad)
+  }
+  function star(key: string) {
+    favorites = favorites.includes(key) ? favorites.filter((k) => k !== key) : [...favorites, key]
+    remember('stars', JSON.stringify(favorites))
+  }
+  function stepPreset(delta: number) {
+    const idx = selectedId.startsWith('factory:') ? Number(selectedId.slice(8)) : delta > 0 ? -1 : 0
+    const index = (idx + delta + FACTORY_PRESETS.length) % FACTORY_PRESETS.length
+    const item = FACTORY_PRESETS[index]
+    if (item) loadPreset('factory:' + index, item.name, item.params)
+  }
   let voiceText = $state('') // what the Voice tab speaks, kept while another tab is open
 
   type NumericParam = {
@@ -333,7 +372,7 @@
   // shown as loaded no longer applies.
   function closeRoll() {
     rollSlot = null
-    selectedId = ''
+    forgetPreset()
   }
 
   // Opens a pad in the piano roll; an empty pad gets an empty one-bar loop to draw in.
@@ -352,7 +391,7 @@
       })
     }
     rollSlot = slot
-    selectedId = ''
+    forgetPreset()
     rollKey++
   }
 
@@ -508,6 +547,9 @@
   }
 
   onMount(() => {
+    const prefs = preferences()
+    advanced = prefs.advanced
+    favorites = prefs.favorites
     // Live notes and loop pads share this synth, and its effects channel.
     const created = createSynth($state.snapshot(params), undefined, () => effects.channel('synth'))
     let disposed = false
@@ -612,13 +654,21 @@
   function loadPreset(id: string, name: string, sound: Partial<SynthParams>) {
     if (store.readOnly) return
     store.setParams({ ...DEFAULT_PARAMS, volume: params.volume, ...sound }, soundPad)
+    quickMix = null
+    original = { ...DEFAULT_PARAMS, ...sound }
+    loaded = name
     selectedId = id
     presetName = name
   }
 
   function savePreset() {
-    void storePreset(presetName, $state.snapshot(edited)).then((reply) => {
+    const snapshot = $state.snapshot(edited)
+    const target = soundPad
+    void storePreset(presetName, snapshot).then((reply) => {
       if ('error' in reply) return showStatus(reply.error)
+      if (target !== soundPad) return
+      original = snapshot
+      loaded = reply.name
       selectedId = reply.id
       showStatus('Saved “' + reply.name + '”')
     })
@@ -709,10 +759,14 @@
       {step}
       value={edited[key]}
       disabled={store.readOnly}
-      oninput={(e) => store.setParam(key, Number(e.currentTarget.value), soundPad)}
+      oninput={(e) => {
+        if (!advanced && tab === 'sound' && (key === 'formant_mix' || key === 'vocoder_mix'))
+          quickMix = key
+        store.setParam(key, Number(e.currentTarget.value), soundPad)
+      }}
       ondblclick={() => home !== undefined && store.setParam(key, home, soundPad)}
       title={home === undefined ? undefined : 'Double-click to put it back'}
-      class="w-full cursor-pointer accent-amber-400 disabled:cursor-default"
+      class="min-h-8 w-full cursor-pointer accent-amber-400 disabled:cursor-default"
     />
   </label>
 {/snippet}
@@ -773,6 +827,159 @@
   </section>
 {/snippet}
 
+{#snippet cutoff(label: string)}
+  <label class="block space-y-1" for="synth-filter_cutoff">
+    <span
+      class="flex items-baseline justify-between text-xs uppercase tracking-wider text-zinc-400"
+    >
+      <span class="flex items-center gap-1">{label}{@render info('filter_cutoff', 'Cutoff')}</span>
+      <span class="font-mono text-amber-300 tabular-nums normal-case"
+        >{fmtHz(edited.filter_cutoff)}</span
+      >
+    </span>
+    <input
+      id="synth-filter_cutoff"
+      aria-valuetext={fmtHz(edited.filter_cutoff)}
+      type="range"
+      min="0"
+      max="1"
+      step="0.001"
+      value={cutoffPos}
+      disabled={store.readOnly}
+      oninput={(e) =>
+        store.setParam(
+          'filter_cutoff',
+          Math.round(20 * 900 ** Number(e.currentTarget.value)),
+          soundPad
+        )}
+      class="min-h-8 w-full cursor-pointer accent-amber-400 disabled:cursor-default"
+    />
+  </label>
+{/snippet}
+{#snippet tableGraph(n: 1 | 2)}
+  {@const bank = edited[`osc${n}_bank`]}
+  {#if selected}
+    <div class="relative rounded-lg focus-within:ring-2 focus-within:ring-amber-300">
+      <svg
+        role="img"
+        aria-label={BANKS[bank] + ' waveform'}
+        viewBox="0 0 512 100"
+        class="w-full rounded-lg bg-zinc-950"
+      >
+        <path d="M0 50H512" stroke="#3f3f46" />
+        <polyline
+          points={waveform(
+            bank,
+            edited[`osc${n}_position`],
+            edited[`osc${n}_warp`],
+            edited[`osc${n}_amount`]
+          )}
+          fill="none"
+          stroke="#fbbf24"
+          stroke-width="2"
+        />
+      </svg>
+      <input
+        type="range"
+        aria-label={'Scan ' + BANKS[bank] + ' waveform'}
+        min="0"
+        max="1"
+        step="0.01"
+        value={edited[`osc${n}_position`]}
+        disabled={store.readOnly}
+        class="absolute inset-0 size-full cursor-ew-resize opacity-0"
+        oninput={(e) => store.setParam(`osc${n}_position`, e.currentTarget.valueAsNumber, soundPad)}
+      />
+    </div>
+  {/if}
+{/snippet}
+
+{#snippet quick()}
+  {@const table =
+    edited.osc1_mode === 'wavetable' && edited.osc1_level
+      ? 1
+      : edited.osc2_mode === 'wavetable' && edited.osc2_level
+        ? 2
+        : null}
+  {@const bowedMode = edited.sound_mode === 'bow'}
+  {@const plucked = edited.sound_mode === 'pluck'}
+  {@const talking = edited.formant_mix > 0 || quickMix === 'formant_mix'}
+  {@const robot = edited.vocoder_mix > 0 || quickMix === 'vocoder_mix'}
+  <div
+    id="simple-sound"
+    class="grid items-center gap-5 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+  >
+    <div class="min-w-0 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-widest text-amber-400">
+          {bowedMode
+            ? 'Bowed string'
+            : plucked
+              ? 'Plucked string'
+              : talking
+                ? 'Vowels'
+                : table
+                  ? 'Wavetable'
+                  : robot
+                    ? 'Vocoder'
+                    : 'Classic synth'}
+        </h3>
+        <button
+          type="button"
+          id="sound-variation"
+          disabled={store.readOnly}
+          class={btn + ' flex items-center gap-2'}
+          onclick={() => store.setParams(variation($state.snapshot(edited)), soundPad)}
+          ><Dices size={16} /> Variation</button
+        >
+      </div>
+      {#if selected}
+        {#if !bowedMode && !plucked && table && !talking}
+          {@render tableGraph(table)}
+        {:else}
+          <SoundGraph
+            sound={edited}
+            kind={bowedMode || plucked ? 'string' : talking ? 'vowel' : 'envelope'}
+            active={held.size > 0}
+            locked={store.readOnly}
+            change={(key, value) => store.setParam(key, value, soundPad)}
+          />
+        {/if}
+      {/if}
+    </div>
+    <div class="grid min-w-0 gap-x-5 gap-y-1 sm:grid-cols-2 sm:gap-y-3">
+      {#if bowedMode}
+        {@render bowed(true)}
+      {:else if plucked}
+        {@render pluck()}
+        {@render slider('release', 'Fade out', 0.01, 4, 0.01, fmtSec)}
+      {:else if talking}
+        {@render vowels()}
+        {@render slider('formant_mix', 'Vowel strength', 0, 1, 0.01, fmtPct)}
+      {:else if table}
+        {@render slider(`osc${table}_position`, 'Shape', 0, 1, 0.01, fmtPct)}
+        {#if edited[`osc${table}_warp`] !== 'off'}
+          {@render slider(`osc${table}_amount`, 'Warp', 0, 1, 0.01, fmtPct)}
+        {/if}
+        {@render slider('attack', 'Fade in', 0.001, 2, 0.001, fmtSec)}
+        {@render slider('release', 'Fade out', 0.01, 4, 0.01, fmtSec)}
+      {:else}
+        {#if robot}
+          {@render slider('vocoder_mix', 'Robot effect', 0, 1, 0.01, fmtPct)}
+        {:else}
+          {@render slider('unison_count', 'Thickness', 1, 7, 1, String)}
+        {/if}
+        {@render slider('attack', 'Fade in', 0.001, 2, 0.001, fmtSec)}
+        {@render slider('sustain', 'Hold', 0, 1, 0.01, fmtPct)}
+        {@render slider('release', 'Fade out', 0.01, 4, 0.01, fmtSec)}
+      {/if}
+      {#if !plucked && !(bowedMode && edited.bow_articulation === 'pizzicato') && !(bowedMode && edited.bow_articulation === 'tremolo')}
+        {@render cutoff(edited.filter_type === 'lowpass' ? 'Brightness' : 'Filter cutoff')}
+      {/if}
+      {@render slider('fx_reverb_mix', 'Reverb', 0, 1, 0.01, fmtPctOrOff)}
+    </div>
+  </div>
+{/snippet}
 {#snippet osc(n: 1 | 2)}
   {@const mode = edited[`osc${n}_mode`]}
   {@const bank = edited[`osc${n}_bank`]}
@@ -809,25 +1016,7 @@
         {#each Object.entries(BANKS) as [id, name] (id)}<option value={id}>{name}</option>{/each}
       </select></label
     >
-    <svg
-      role="img"
-      aria-label={BANKS[bank] + ' waveform'}
-      viewBox="0 0 512 100"
-      class="w-full rounded-lg bg-zinc-950"
-    >
-      <path d="M0 50H512" stroke="#3f3f46" />
-      <polyline
-        points={waveform(
-          bank,
-          edited[`osc${n}_position`],
-          edited[`osc${n}_warp`],
-          edited[`osc${n}_amount`]
-        )}
-        fill="none"
-        stroke="#fbbf24"
-        stroke-width="2"
-      />
-    </svg>
+    {@render tableGraph(n)}
     {@render slider(`osc${n}_position`, 'Position', 0, 1, 0.01, fmtPct, 0.5)}
     <label class="flex flex-wrap items-center justify-between gap-2">
       {@render caption(`osc${n}_warp`, 'Warp')}
@@ -893,6 +1082,14 @@
           value={row.amount}
           oninput={(e) => changeRoute(i, { amount: e.currentTarget.valueAsNumber })}
         />
+        <span aria-hidden="true" class="relative h-2 w-16 rounded bg-zinc-700"
+          ><span
+            class="absolute inset-y-0 rounded bg-amber-400"
+            style:left={50 + Math.min(0, row.amount) * 50 + '%'}
+            style:width={Math.abs(row.amount) * 50 + '%'}
+            style:opacity={row.bypass ? 0.2 : 1}
+          ></span></span
+        >
         <span class="w-14 text-right font-mono text-sm text-amber-300"
           >{row.amount > 0 ? '+' : ''}{Math.round(row.amount * 100)}%</span
         >
@@ -924,7 +1121,7 @@
   {@render slider('pitch_env_decay', 'Decay', 0.001, 2, 0.001, fmtSec)}
 {/snippet}
 
-{#snippet formants()}
+{#snippet vowels()}
   {#each ['formant_a', 'formant_b'] as const as key (key)}
     <label class="block space-y-1" for={'synth-' + key}>
       {@render caption(key, key === 'formant_a' ? 'Vowel A' : 'Vowel B')}
@@ -940,7 +1137,10 @@
       </select>
     </label>
   {/each}
-  {@render slider('formant_morph', 'Morph', 0, 1, 0.01, fmtPct)}
+{/snippet}
+{#snippet formants()}
+  {@render vowels()}
+  {@render slider('formant_morph', edited.formant_a + ' → ' + edited.formant_b, 0, 1, 0.01, fmtPct)}
   {@render slider('formant_mix', 'Mix', 0, 1, 0.01, fmtPctOrOff)}
 {/snippet}
 
@@ -956,7 +1156,7 @@
   {@render slider('noise_level', 'Noise', 0, 1, 0.01, fmtPctOrOff)}
 {/snippet}
 
-{#snippet bowed()}
+{#snippet bowed(compact = false)}
   <label class="block space-y-1" for="synth-bow_body">
     {@render caption('bow_body', 'Body')}
     <select
@@ -1002,9 +1202,11 @@
       {@render slider('bow_rate', 'Stroke rate', 2, 14, 0.5, fmtHz)}
     {/if}
     {@render slider('bow_pressure', 'Pressure', 0, 1, 0.01, fmtPct)}
-    {@render slider('bow_speed', 'Speed', 0, 1, 0.01, fmtPct)}
-    {@render slider('bow_position', 'Position', 0, 1, 0.01, fmtPct)}
-    {@render slider('bow_noise', 'Noise', 0, 1, 0.01, fmtPct)}
+    {#if !compact}
+      {@render slider('bow_speed', 'Speed', 0, 1, 0.01, fmtPct)}
+      {@render slider('bow_position', 'Position', 0, 1, 0.01, fmtPct)}
+      {@render slider('bow_noise', 'Noise', 0, 1, 0.01, fmtPct)}
+    {/if}
     {@render slider('bow_vibrato', 'Vibrato', 0, 1, 0.01, fmtPct)}
   {/if}
 {/snippet}
@@ -1069,32 +1271,7 @@
       {/each}
     </div>
   </div>
-  <label class="block space-y-1" for="synth-filter_cutoff">
-    <span
-      class="flex items-baseline justify-between text-xs uppercase tracking-wider text-zinc-400"
-    >
-      <span class="flex items-center gap-1">Cutoff{@render info('filter_cutoff', 'Cutoff')}</span>
-      <span class="font-mono text-amber-300 tabular-nums normal-case"
-        >{fmtHz(edited.filter_cutoff)}</span
-      >
-    </span>
-    <input
-      id="synth-filter_cutoff"
-      type="range"
-      min="0"
-      max="1"
-      step="0.001"
-      value={cutoffPos}
-      disabled={store.readOnly}
-      oninput={(e) =>
-        store.setParam(
-          'filter_cutoff',
-          Math.round(20 * 900 ** Number(e.currentTarget.value)),
-          soundPad
-        )}
-      class="w-full cursor-pointer accent-amber-400 disabled:cursor-default"
-    />
-  </label>
+  {@render cutoff('Cutoff')}
   {@render slider('filter_resonance', 'Resonance', 0, 20, 0.1, fmtNum)}
   {@render slider('filter_env_amount', 'Env amount', -4, 4, 0.05, fmtEnvAmount)}
   {@render slider('filter_velocity', 'Env velocity', 0, 1, 0.01, fmtPctOrOff)}
@@ -1182,6 +1359,29 @@
     LFO_DEPTH_STEP[target],
     LFO_DEPTH_FORMAT[target]
   )}
+  {@const depth = edited[`lfo${n}_depth`]}
+  {#if selected}
+    <svg
+      class="h-12 w-full rounded-md bg-zinc-950"
+      preserveAspectRatio="none"
+      viewBox="0 0 160 48"
+      role="img"
+      aria-label={'LFO ' + n + ' depth for ' + target + ' ' + LFO_DEPTH_FORMAT[target](depth)}
+    >
+      <path d="M0 24H160" stroke="#52525b" />
+      <polyline
+        points={Array.from(
+          { length: 161 },
+          (_, i) =>
+            i + ',' + (24 - ((21 * depth) / LFO_DEPTH_MAX[target]) * Math.sin((i * Math.PI) / 40))
+        ).join(' ')}
+        fill="none"
+        stroke="#fbbf24"
+        stroke-width="2"
+        vector-effect="non-scaling-stroke"
+      />
+    </svg>
+  {/if}
 {/snippet}
 
 {#snippet lfo1()}{@render lfo(1)}{/snippet}
@@ -1293,6 +1493,8 @@
 
 {#if presetOpen}
   <PresetBrowser
+    {favorites}
+    {star}
     loadPreset={fetchPreset}
     onclose={() => (presetOpen = false)}
     onload={loadPreset}
@@ -1332,6 +1534,7 @@
       <div id="preset-bar" class="flex flex-wrap items-center gap-2">
         <button
           id="preset-select"
+          aria-label={loaded ? 'Browse presets, loaded ' + loaded : 'Browse presets'}
           type="button"
           aria-haspopup="dialog"
           aria-controls="preset-browser"
@@ -1339,35 +1542,50 @@
             onBlur()
             presetOpen = true
           }}
-          class={btn}
+          class={btn + ' max-w-full truncate'}
         >
-          Browse presets…
+          {loaded || 'Browse presets…'}{loaded ? ' ▾' : ''}
         </button>
-        <input
-          id="preset-name"
-          type="text"
-          maxlength="60"
-          placeholder={canSave ? 'Preset name' : 'Sign in to save presets'}
-          disabled={!canSave}
-          bind:value={presetName}
-          class="min-w-0 flex-1 basis-40 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-amber-400 focus:outline-none disabled:opacity-60"
-        />
         <button
-          id="save-preset"
           type="button"
-          disabled={!canSave || presetName.trim() === ''}
-          onclick={savePreset}
-          class="rounded-md bg-amber-400 px-4 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+          id="prev-preset"
+          class={btn}
+          aria-label="Previous factory preset"
+          onclick={() => stepPreset(-1)}>‹</button
         >
-          Save
-        </button>
         <button
+          type="button"
+          id="next-preset"
+          class={btn}
+          aria-label="Next factory preset"
+          onclick={() => stepPreset(1)}>›</button
+        >
+        {#if canSave}<input
+            id="preset-name"
+            aria-label="Preset name"
+            type="text"
+            maxlength="60"
+            placeholder="Preset name"
+            bind:value={presetName}
+            class="min-w-0 flex-1 basis-40 rounded-md border border-zinc-700 bg-zinc-800 px-3 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-500 transition focus:border-amber-400 focus:outline-none disabled:opacity-60"
+          />
+          <button
+            id="save-preset"
+            type="button"
+            disabled={presetName.trim() === ''}
+            onclick={savePreset}
+            class="rounded-md bg-amber-400 px-4 py-1.5 text-sm font-semibold text-zinc-900 shadow shadow-amber-400/20 transition hover:bg-amber-300 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+          >
+            Save
+          </button>
+        {/if}<button
           id="reset-params"
           type="button"
           class={btn}
-          onclick={() => store.setParams({ ...DEFAULT_PARAMS }, soundPad)}
+          onclick={resetSound}
+          title={original ? 'Restore ' + loaded : 'Restore default sound'}
         >
-          Reset
+          {original ? 'Reset preset' : 'Reset'}
         </button>
         <span id="preset-status" class="text-xs text-zinc-400" aria-live="polite">{status}</span>
       </div>
@@ -1520,67 +1738,108 @@
             />
           {/key}
         {/if}
-      {:else if tab === 'osc'}
-        <div class="space-y-4">
-          <label class="block space-y-1" for="synth-sound_mode">
-            {@render caption('sound_mode', 'Sound')}
-            <select
-              id="synth-sound_mode"
-              value={edited.sound_mode}
-              disabled={store.readOnly}
-              onchange={(e) =>
-                store.setParam(
-                  'sound_mode',
-                  e.currentTarget.value as SynthParams['sound_mode'],
-                  soundPad
-                )}
-              class={select}
+      {:else if tab === 'sound'}
+        <div
+          role="group"
+          aria-label="Sound editor view"
+          class="flex w-fit gap-1 rounded-lg border border-zinc-700 p-1"
+        >
+          {#each [false, true] as detailed (detailed)}
+            <button
+              type="button"
+              id={detailed ? 'view-advanced' : 'view-simple'}
+              aria-pressed={advanced === detailed}
+              class={[
+                'min-h-9 rounded-md px-4 text-sm font-semibold',
+                advanced === detailed
+                  ? 'bg-amber-400 text-zinc-950'
+                  : 'text-zinc-300 hover:bg-zinc-800'
+              ]}
+              onclick={() => mode(detailed)}>{detailed ? 'Advanced' : 'Simple'}</button
             >
-              <option value="synth">Synth</option>
-              <option value="bow">Bowed string</option><option value="pluck">Plucked string</option>
-            </select>
-          </label>
-          <div class="grid gap-4 sm:grid-cols-2">
-            {#if edited.sound_mode === 'bow'}{@render panel(
-                'Bowed string',
-                bowed,
-                'bow'
-              )}{:else if edited.sound_mode === 'pluck'}
-              {@render panel('Plucked string', pluck, 'pluck')}
+          {/each}
+        </div>
+        {#if !advanced}
+          {@render quick()}
+        {:else}
+          <Tabs id="sound-groups" label="Sound design" tabs={GROUPS} bind:value={group}>
+            {#if group === 'osc'}
+              <div class="space-y-4">
+                <label class="block space-y-1" for="synth-sound_mode">
+                  {@render caption('sound_mode', 'Sound')}
+                  <select
+                    id="synth-sound_mode"
+                    value={edited.sound_mode}
+                    disabled={store.readOnly}
+                    onchange={(e) =>
+                      store.setParam(
+                        'sound_mode',
+                        e.currentTarget.value as SynthParams['sound_mode'],
+                        soundPad
+                      )}
+                    class={select}
+                  >
+                    <option value="synth">Synth</option>
+                    <option value="bow">Bowed string</option><option value="pluck"
+                      >Plucked string</option
+                    >
+                  </select>
+                </label>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  {#if edited.sound_mode === 'bow'}{@render panel(
+                      'Bowed string',
+                      bowed,
+                      'bow'
+                    )}{:else if edited.sound_mode === 'pluck'}
+                    {@render panel('Plucked string', pluck, 'pluck')}
+                  {:else}
+                    {@render panel('Osc 1', osc1, 'osc')}
+                    {@render panel('Osc 2', osc2, 'osc')}
+                    {@render panel('Sub & Noise', subNoise, 'sub_noise')}
+                    {@render panel('Unison', unison, 'unison')}
+                  {/if}
+                  {@render panel('Pitch Envelope', pitchEnv, 'pitch_env')}
+                </div>
+              </div>
+            {:else if group === 'tone'}
+              {#if selected && synth}<SoundGraph
+                  kind="filter"
+                  sound={edited}
+                  locked={store.readOnly}
+                  change={(key, value) => store.setParam(key, value, soundPad)}
+                />{/if}
+              {@render panel('Filter', filter, 'filter', 'sm:grid-cols-2 lg:grid-cols-4')}
+              {@render panel('Vowels', formants, 'formants', 'sm:grid-cols-2 lg:grid-cols-4')}
+              {#if selected}<SoundGraph
+                  kind="envelope"
+                  sound={edited}
+                  locked={store.readOnly}
+                  change={(key, value) => store.setParam(key, value, soundPad)}
+                />{/if}
+              {@render panel('Envelope', envelope, 'envelope', 'sm:grid-cols-2 lg:grid-cols-4')}
+            {:else if group === 'mod'}
+              <div class="grid gap-4 sm:grid-cols-2">
+                {@render panel('LFO 1', lfo1, 'lfo')}
+                {@render panel('LFO 2', lfo2, 'lfo')}
+                {@render panel('Envelope 1', env1, 'mod_env')}
+                {@render panel('Envelope 2', env2, 'mod_env')}
+              </div>
+              {@render panel('Modulation matrix', matrix, 'matrix')}
             {:else}
-              {@render panel('Osc 1', osc1, 'osc')}
-              {@render panel('Osc 2', osc2, 'osc')}
-              {@render panel('Sub & Noise', subNoise, 'sub_noise')}
-              {@render panel('Unison', unison, 'unison')}
-            {/if}
-            {@render panel('Pitch Envelope', pitchEnv, 'pitch_env')}
-          </div>
-        </div>
-      {:else if tab === 'filter'}
-        {@render panel('Filter', filter, 'filter', 'sm:grid-cols-2 lg:grid-cols-4')}
-        {@render panel('Vowels', formants, 'formants', 'sm:grid-cols-2 lg:grid-cols-4')}
-      {:else if tab === 'amp'}
-        {@render panel('Envelope', envelope, 'envelope', 'sm:grid-cols-2 lg:grid-cols-4')}
-      {:else if tab === 'mod'}
-        <div class="grid gap-4 sm:grid-cols-2">
-          {@render panel('LFO 1', lfo1, 'lfo')}
-          {@render panel('LFO 2', lfo2, 'lfo')}
-          {@render panel('Envelope 1', env1, 'mod_env')}
-          {@render panel('Envelope 2', env2, 'mod_env')}
-        </div>
-        {@render panel('Modulation matrix', matrix, 'matrix')}
-      {:else if tab === 'drive'}
-        <div class="grid gap-4 sm:grid-cols-2">
-          {@render panel('Drive', drive, 'drive')}
-          {@render panel('Glide', glide, 'glide')}
-        </div>
-      {:else if tab === 'fx'}
-        <div id="synth-fx" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {@render panel('Chorus', chorus, 'sound_chorus')}
-          {@render panel('Bitcrusher', crush, 'sound_crush')}
-          {@render panel('Delay', echo, 'sound_delay')}
-          {@render panel('Reverb', room, 'sound_reverb')}
-        </div>
+              <div class="grid gap-4 sm:grid-cols-2">
+                {@render panel('Drive', drive, 'drive')}
+                {@render panel('Glide', glide, 'glide')}
+              </div>
+
+              <div id="synth-fx" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {@render panel('Chorus', chorus, 'sound_chorus')}
+                {@render panel('Bitcrusher', crush, 'sound_crush')}
+                {@render panel('Delay', echo, 'sound_delay')}
+                {@render panel('Reverb', room, 'sound_reverb')}
+              </div>
+            {/if}</Tabs
+          >
+        {/if}
       {:else if tab === 'voice'}
         <Voice
           {synth}

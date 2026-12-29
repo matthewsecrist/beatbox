@@ -151,7 +151,7 @@ const lfoHz = (rate: number, beats: null | number, bpm: number): number =>
 // Resonance is in dB, as low- and high-pass filters take their Q; band-pass and
 // notch take Q as a plain ratio (how narrow the band is), so it's converted and
 // the slider feels the same for every type.
-function filterQ(p: SynthParams): number {
+export function filterQ(p: SynthParams): number {
   const r = p.filter_resonance
   return p.filter_type === 'lowpass' || p.filter_type === 'highpass' ? r : 10 ** (r / 20)
 }

@@ -174,7 +174,7 @@ export const HELP = {
   osc_octave:
     'Moves this oscillator up or down by whole octaves. An octave up is the same note but higher, like a kid singing along with a grown-up.',
   osc_position:
-    'Slide through the waves as a note plays. The picture shows the starting shape. On the Mod tab, Scan 1 or Scan 2 moves the matching oscillator around this position.',
+    'Slide through the waves as a note plays. The picture shows the starting shape. In Advanced → Modulation, Scan 1 or Scan 2 moves the matching oscillator around this position.',
   osc_warp:
     'Bend pushes the waveform toward the middle of its cycle. Asymmetric shifts one half more than the other. High notes ease back toward the original shape to reduce aliasing.',
   osc_wave:
@@ -199,7 +199,7 @@ export const HELP = {
   panel_filter:
     'The filter is like a tone knob. Usually it lets the low, deep part of the sound through and blocks the high, fizzy part, so it can make a sound bright and sharp or dark and muffled. Its Type can flip that round, or keep or cut just a slice of the sound.',
   panel_formants:
-    'Give a sound a talking quality. Try a saw wave with the filter open. Turn up Mix and move Morph, or choose Morph on the Mod tab.',
+    'Give a sound a talking quality. Try a saw wave with the filter open. Turn up Mix and move Morph, or choose Morph in Advanced → Modulation.',
   panel_glide:
     'Glide makes each note slide up or down into the next one, like a trombone or a singer swooping between notes, instead of jumping straight there.',
   panel_lfo:
@@ -317,7 +317,7 @@ export const HELP = {
   vocoder_attack:
     'How fast each frequency band opens. Short times make the starts of words clearer.',
   vocoder_mix:
-    'Blend the original singer with the instrument shaped by the words. Try a bright saw or wavetable on the Osc tab. Zero keeps the original voice. With a lyric pad, other notes in the chord follow the same words.',
+    'Blend the original singer with the instrument shaped by the words. Try a bright saw or wavetable in Advanced → Source. Zero keeps the original voice. With a lyric pad, other notes in the chord follow the same words.',
   vocoder_release: 'How long each band rings after a sound. Shorten this if words blur together.',
   vocoder_unvoiced: 'Bring back the hiss in S, SH and F that pitched oscillators miss.',
   voice_breath: 'Blend air into the buzz. At the top only breath and consonants remain.',
