@@ -49,7 +49,7 @@ test('the first sign-in creates a user with a username and no songs', async () =
   expect(user.username).toMatch(/^[a-z]+-[a-z]+-\d{4}$/)
   expect(user.name).toBe(user.username)
   // The examples are served from code, not copied into each account.
-  expect(await listSongs(user.id)).toStrictEqual([])
+  expect((await listSongs(user.id)).songs).toStrictEqual([])
 })
 
 test('signing in again finds the same user', async () => {

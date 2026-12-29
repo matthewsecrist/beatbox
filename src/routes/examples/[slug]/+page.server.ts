@@ -1,5 +1,5 @@
 import { getExample, listExamples } from '$lib/server/examples/index.js'
-import { listKits, listPresets, listSongs } from '$lib/server/music.js'
+import { listKits, listPresets } from '$lib/server/music.js'
 import { redirect } from '@sveltejs/kit'
 
 import type { PageServerLoad } from './$types'
@@ -19,7 +19,6 @@ export const load = (async ({ locals, params }) => {
     presets: user ? await listPresets(user.id) : [],
     shared: null,
     signedIn: user !== null,
-    song: null,
-    songs: user ? await listSongs(user.id) : []
+    song: null
   }
 }) satisfies PageServerLoad

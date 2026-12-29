@@ -1,8 +1,8 @@
 import type { z } from 'zod'
 
-import { and, asc, eq, ne } from 'drizzle-orm'
+import { and, asc, eq, gt, ne, type SQL, sql } from 'drizzle-orm'
 
-import type { PresetSummary } from '../types.js'
+import type { PresetSummary, SongBatch } from '../types.js'
 
 import { db } from './db/index.js'
 import { type Kit, kits, type Preset, presets, type Song, songs } from './db/schema.js'
@@ -99,12 +99,33 @@ export function listPresets(userId: string): Promise<PresetSummary[]> {
     .orderBy(asc(presets.name))
 }
 
-export function listSongs(userId: string): Promise<PresetSummary[]> {
-  return db
+// One batch of the user's songs by name, whose names contain `q`, starting after the
+// name `after`. Names are unique per user, so carrying on from one never skips or
+// repeats a song, even if others were added or deleted in between.
+export async function listSongs(
+  userId: string,
+  { after, limit = 30, q = '' }: { after?: string; limit?: number; q?: string } = {}
+): Promise<SongBatch> {
+  const rows = await db
     .select({ id: songs.id, name: songs.name })
     .from(songs)
-    .where(eq(songs.userId, userId))
+    .where(
+      and(
+        eq(songs.userId, userId),
+        nameContains(q),
+        after === undefined ? undefined : gt(songs.name, after)
+      )
+    )
     .orderBy(asc(songs.name))
+    .limit(limit + 1) // one extra tells whether there are more
+  const batch = rows.slice(0, limit)
+  return { next: rows.length > limit ? (batch.at(-1)?.name ?? null) : null, songs: batch }
+}
+
+// Matches songs whose name contains `q`, ignoring case (of A-Z only, as SQLite does);
+// everything if it's blank. Not LIKE, where % and _ are wildcards and D1 caps the length.
+export function nameContains(q: string): SQL | undefined {
+  return q === '' ? undefined : sql`instr(lower(${songs.name}), lower(${q})) > 0`
 }
 
 // Saving under a name the user already has overwrites that kit.

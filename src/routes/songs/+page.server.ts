@@ -2,14 +2,19 @@ import { requireUser } from '$lib/server/auth.js'
 import { deleteSong } from '$lib/server/music.js'
 import { captureServerEvent } from '$lib/server/posthog.js'
 import { listSongStats, shareSong, unshareSong } from '$lib/server/sharing.js'
+import { songPageSchema } from '$lib/server/validation.js'
 import { fail } from '@sveltejs/kit'
 
 import type { Actions, PageServerLoad } from './$types'
 
-// The signed-in user's songs, with which are shared and their views and likes.
-export const load = (async ({ locals }) => {
+// A page of the signed-in user's songs, with which are shared and their views and
+// likes. The address says which: ?q= searches the names, ?shared=1 keeps only the
+// shared ones, and ?page= is the page.
+export const load = (async ({ locals, url }) => {
   const user = requireUser(locals)
-  return { songs: await listSongStats(user.id) }
+  const { page, q, shared } = songPageSchema.parse(Object.fromEntries(url.searchParams))
+  const onlyShared = shared !== undefined
+  return { list: await listSongStats(user.id, { onlyShared, page, q }), onlyShared, q }
 }) satisfies PageServerLoad
 
 async function songId(request: Request): Promise<string> {

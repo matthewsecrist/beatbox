@@ -2,7 +2,7 @@ import type { Cookies } from '@sveltejs/kit'
 
 import { resolve } from '$app/paths'
 import { listExamples } from '$lib/server/examples/index.js'
-import { listKits, listPresets, listSongs } from '$lib/server/music.js'
+import { listKits, listPresets } from '$lib/server/music.js'
 import { captureServerEvent } from '$lib/server/posthog.js'
 import { getSharedSong, hasLiked, recordView, setLiked } from '$lib/server/sharing.js'
 import { fail, redirect } from '@sveltejs/kit'
@@ -56,8 +56,7 @@ export const load = (async ({ cookies, locals, params, url }) => {
     },
     shared: { name: shared.name, song: shared.song },
     signedIn: user !== null,
-    song: null,
-    songs: user ? await listSongs(user.id) : []
+    song: null
   }
 }) satisfies PageServerLoad
 

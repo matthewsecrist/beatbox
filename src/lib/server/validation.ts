@@ -467,4 +467,21 @@ export function describe(error: ZodError): string {
   return issue.path.length ? `${issue.path.map(String).join('.')}: ${issue.message}` : issue.message
 }
 
+// A search of the user's songs by name. Names are at most 60 characters, so nothing
+// longer can match.
+const songQuery = z.string().trim().max(60)
+
+// What the Open menu asks for: a search, and the name to carry on after.
+export const songSearchSchema = z.object({
+  after: z.string().max(60).exactOptional(),
+  q: songQuery.default('')
+})
+
+// The My songs page's address. Anything it can't use falls back to the plain list.
+export const songPageSchema = z.object({
+  page: z.coerce.number().int().min(1).catch(1),
+  q: songQuery.catch(''),
+  shared: z.literal('1').optional().catch(undefined)
+})
+
 export const signInSchema = z.object({ email: z.email('enter a valid email address').max(254) })
