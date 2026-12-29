@@ -1,9 +1,10 @@
-import { and, desc, eq, isNotNull, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, isNotNull, sql } from 'drizzle-orm'
 
 import type { SongDoc } from '../types.js'
 
 import { db } from './db/index.js'
 import { songLikes, songs, songViews, users } from './db/schema.js'
+import { nameContains } from './music.js'
 
 // Public share links, and the likes and views a shared song collects. Sharing is
 // the owner's choice per song: the link carries an unguessable id, and turning
@@ -20,6 +21,17 @@ export interface SharedSong {
   shareId: string
   song: SongDoc
   views: number
+}
+
+// One page of the dashboard's list.
+export interface SongPage {
+  // The page shown: the last one, if a later one was asked for.
+  page: number
+  pages: number
+  // How many songs match the search: the shared ones, and all of them.
+  shared: number
+  songs: SongStats[]
+  total: number
 }
 
 // One of the user's songs as the dashboard lists it.
@@ -73,9 +85,29 @@ export async function hasLiked(userId: string, songId: string): Promise<boolean>
   return rows.length > 0
 }
 
-// Every song of the user's, most recently changed first, with its share state.
-export function listSongStats(userId: string): Promise<SongStats[]> {
-  return db
+// One page of the user's songs, most recently changed first, with their share state:
+// those whose names contain `q`, and only the shared ones with `onlyShared`.
+export async function listSongStats(
+  userId: string,
+  {
+    onlyShared = false,
+    page = 1,
+    perPage = 20,
+    q = ''
+  }: { onlyShared?: boolean; page?: number; perPage?: number; q?: string } = {}
+): Promise<SongPage> {
+  const matching = and(eq(songs.userId, userId), nameContains(q))
+  const [counts] = await db
+    .select({
+      shared: sql<number>`count(${songs.shareId})`,
+      total: sql<number>`count(*)`
+    })
+    .from(songs)
+    .where(matching)
+  const { shared, total } = counts ?? { shared: 0, total: 0 }
+  const pages = Math.max(1, Math.ceil((onlyShared ? shared : total) / perPage))
+  const shown = Math.min(page, pages)
+  const rows = await db
     .select({
       id: songs.id,
       likes,
@@ -85,8 +117,12 @@ export function listSongStats(userId: string): Promise<SongStats[]> {
       views
     })
     .from(songs)
-    .where(eq(songs.userId, userId))
-    .orderBy(desc(songs.updatedAt))
+    .where(and(matching, onlyShared ? isNotNull(songs.shareId) : undefined))
+    // By id too, so songs changed at the same moment keep their order between pages.
+    .orderBy(desc(songs.updatedAt), asc(songs.id))
+    .limit(perPage)
+    .offset((shown - 1) * perPage)
+  return { page: shown, pages, shared, songs: rows, total }
 }
 
 // Counts a visit to a shared song, once per viewer per UTC day. Returns whether it

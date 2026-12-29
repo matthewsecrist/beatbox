@@ -41,8 +41,12 @@ on the sequencer in `src/lib/learn/sound.ts`.
 
 ## My songs and sharing
 
+**Open ▾** lists your songs by name, loading more as you scroll, with the examples in
+its own **Examples** tab; the search box at the top searches both.
+
 **My songs** in the header (or **All my songs and sharing…** in **Open ▾**) lists
-every song you've saved, newest change first, with its views and likes.
+the songs you've saved, newest change first and 20 to a page, with their views and likes.
+**Search your songs** finds them by any part of the name.
 **Share** gives a song a link (`/s/<id>`, with an unguessable id) that anyone can open,
 signed in or not; **Copy link** copies it, and **Shared** narrows the list to the songs
 with a live link. **Stop sharing** makes the link stop working; sharing again makes a

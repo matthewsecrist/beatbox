@@ -6,7 +6,6 @@
     ChevronDown,
     CircleAlert,
     FilePlus,
-    FolderOpen,
     Info,
     Library,
     Play,
@@ -45,6 +44,7 @@
   import LoopBrowser from './LoopBrowser.svelte'
   import { loadLowCpu, setLowCpu } from './playback_quality.js'
   import { SongStore } from './song.svelte.js'
+  import SongMenu from './SongMenu.svelte'
   import Synth from './Synth.svelte'
   import { createTapTempo } from './tap_tempo.js'
   import { transport } from './transport.js'
@@ -68,14 +68,12 @@
   let lightPlayback = $state(false)
   let dirty = $state(false)
   let saving = $state(false)
-  let songs = $state(start.songs)
   let presets = $state(start.presets)
   let kits = $state(start.kits)
   // `restored`: the message is about a restored draft, so it offers to drop it.
   let flash: null | { kind: 'error' | 'info'; message: string; restored?: boolean } = $state(
     start.notice ? { kind: 'error', message: start.notice } : null
   )
-  let menuOpen = $state(false)
   let libraryOpen = $state(false)
   // Signed out, everything plays but nothing is saved: Save becomes a link to sign
   // in, and Open lists only the examples. Signing in reloads the page, so this never
@@ -225,7 +223,6 @@
       return false
     }
     song = reply.song
-    songs = reply.songs
     dropChanges(key)
     if (changes === savedChanges) name = reply.song.name
     else {
@@ -251,11 +248,8 @@
   const loadKit = (id: string): Promise<LoadKitReply> =>
     request<LoadKitReply>('GET', `/api/kits/${encodeURIComponent(id)}`)
 
-  const menuHeading =
-    'px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-zinc-500 uppercase select-none'
   // A row of the song bar: its own line on a phone, nothing (`contents`) from sm up.
   const songBarRow = 'flex w-full min-w-0 items-center gap-1.5 sm:contents'
-  const menuItem = 'block truncate rounded-md px-3 py-2 text-sm transition hover:bg-zinc-800'
 
   // What the "You have unsaved changes" dialog is asking about, while it's open.
   let prompt: null | UnsavedPrompt = $state.raw(null)
@@ -624,65 +618,12 @@
       <span class="max-sm:sr-only">New</span>
     </a>
 
-    <details
-      id="song-menu"
-      class="group relative shrink-0 max-sm:static sm:order-1"
-      bind:open={menuOpen}
-    >
-      <summary
-        title="Open a song"
-        class="flex cursor-pointer list-none items-center gap-1 rounded-md border border-zinc-700 bg-zinc-800 px-2.5 py-1.5 text-sm font-medium text-zinc-200 transition hover:border-amber-400/60 hover:bg-zinc-700 sm:px-3"
-      >
-        <FolderOpen class="size-4 sm:hidden" />
-        <span class="max-sm:sr-only">Open</span>
-        <ChevronDown class="size-4 transition group-open:rotate-180 max-sm:hidden" />
-      </summary>
-      <ul
-        class="absolute right-0 z-20 mt-2 max-h-80 w-60 max-sm:right-2 overflow-y-auto rounded-lg border border-zinc-700 bg-zinc-900 p-1 shadow-xl shadow-black/60"
-      >
-        {#if signedIn}
-          <li class={menuHeading}>Your songs</li>
-          {#each songs as s (s.id)}
-            <li>
-              <a
-                id={'open-song-' + s.id}
-                href={resolve('/songs/[id]', { id: s.id })}
-                onclick={() => (menuOpen = false)}
-                class={[menuItem, song?.id === s.id ? 'text-amber-300' : 'text-zinc-200']}
-              >
-                {s.name}
-              </a>
-            </li>
-          {:else}
-            <li class="px-3 py-2 text-sm text-zinc-500">No saved songs yet</li>
-          {/each}
-          <li>
-            <a
-              id="manage-songs"
-              href={resolve('/songs')}
-              onclick={() => (menuOpen = false)}
-              class={[menuItem, 'text-zinc-400']}>All my songs and sharing…</a
-            >
-          </li>
-        {/if}
-        <li id="examples-heading" class={menuHeading}>Examples</li>
-        {#each start.examples as ex (ex.slug)}
-          <li>
-            <a
-              id={'open-example-' + ex.slug}
-              href={resolve('/examples/[slug]', { slug: ex.slug })}
-              onclick={() => (menuOpen = false)}
-              class={[
-                menuItem,
-                !song && start.example?.slug === ex.slug ? 'text-amber-300' : 'text-zinc-200'
-              ]}
-            >
-              {ex.name}
-            </a>
-          </li>
-        {/each}
-      </ul>
-    </details>
+    <SongMenu
+      examples={start.examples}
+      openExample={song ? null : (start.example?.slug ?? null)}
+      openSong={song}
+      {signedIn}
+    />
   </div>
 </div>
 

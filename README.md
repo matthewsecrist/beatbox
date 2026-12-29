@@ -204,6 +204,7 @@ npx wrangler d1 migrations apply beatbox-preview --remote --config wrangler.prev
 | `src/lib/types.ts`                                                             | Shared shapes: synth params, drums, loops, sections, window events                                                          |
 | `src/lib/song.svelte.ts`                                                       | `SongStore`: the open song as a Yjs document, with undo/redo                                                                |
 | `src/lib/drafts.ts`                                                            | Autosaved drafts: songs with unsaved changes, kept in `localStorage`                                                        |
+| `src/lib/SongMenu.svelte`, `src/lib/song_list.svelte.ts`                       | The Open menu: search, the user's songs (loaded as it's scrolled) and the examples                                          |
 | `src/lib/UnsavedDialog.svelte`                                                 | The "You have unsaved changes" dialog                                                                                       |
 | `src/lib/Workspace.svelte`                                                     | The page: song bar, save/load, and the working copy of the open song                                                        |
 | `src/lib/Synth.svelte`                                                         | Synth editor (presets, pads, sound tabs) and the keyboard bar                                                               |

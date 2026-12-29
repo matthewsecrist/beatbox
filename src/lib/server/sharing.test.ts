@@ -114,7 +114,7 @@ test("the dashboard lists the user's own songs, newest change first, with share 
   await sharing.recordView(songId, 'user:x')
   await sharing.setLiked(other, songId, true)
 
-  expect(await sharing.listSongStats(me)).toStrictEqual([
+  expect((await sharing.listSongStats(me)).songs).toStrictEqual([
     {
       id: later.id,
       likes: 0,
@@ -132,4 +132,35 @@ test("the dashboard lists the user's own songs, newest change first, with share 
       views: 1
     }
   ])
+})
+
+test('the dashboard is paged and searched, counting what matches', async () => {
+  await shared()
+  for (const name of ['Jam 2', 'Jam 3', 'Waltz']) await createSong(me, { name })
+  await createSong(other, { name: 'Jam 4' })
+  const list = async (options: Parameters<typeof sharing.listSongStats>[1]) => {
+    const { songs, ...rest } = await sharing.listSongStats(me, { perPage: 2, ...options })
+    return { ...rest, names: songs.map((s) => s.name) }
+  }
+
+  const first = await list({ q: 'jam' })
+  const second = await list({ page: 2, q: 'jam' })
+  expect(first).toMatchObject({ page: 1, pages: 2, shared: 1, total: 3 })
+  expect([...first.names, ...second.names].sort()).toStrictEqual(['Jam', 'Jam 2', 'Jam 3'])
+  // Past the end (its last song was deleted, say) is the last page.
+  expect(await list({ page: 9, q: 'jam' })).toStrictEqual(second)
+  expect(await list({ onlyShared: true })).toStrictEqual({
+    names: ['Jam'],
+    page: 1,
+    pages: 1,
+    shared: 1,
+    total: 4
+  })
+  expect(await list({ q: 'zzz' })).toStrictEqual({
+    names: [],
+    page: 1,
+    pages: 1,
+    shared: 0,
+    total: 0
+  })
 })

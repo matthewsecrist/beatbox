@@ -187,7 +187,40 @@ test('presets and songs are listed by name', async () => {
     await music.createSong(me, { name })
   }
   expect((await music.listPresets(me)).map((p) => p.name)).toStrictEqual(['Arp', 'Lead', 'Pad'])
-  expect((await music.listSongs(me)).map((s) => s.name)).toStrictEqual(['Arp', 'Lead', 'Pad'])
+  expect((await music.listSongs(me)).songs.map((s) => s.name)).toStrictEqual(['Arp', 'Lead', 'Pad'])
+})
+
+test('songs are listed a batch at a time, each carrying on where the last ended', async () => {
+  for (const name of ['E', 'B', 'D', 'A', 'C']) await music.createSong(me, { name })
+  await music.createSong(other, { name: 'BB' })
+  const names = async (after?: string) => {
+    const { next, songs } = await music.listSongs(me, {
+      limit: 2,
+      ...(after === undefined ? {} : { after })
+    })
+    return { names: songs.map((s) => s.name), next }
+  }
+
+  expect(await names()).toStrictEqual({ names: ['A', 'B'], next: 'B' })
+  // Deleting a song already listed doesn't shift the rest.
+  const [first] = (await music.listSongs(me)).songs
+  await music.deleteSong(me, first?.id ?? '')
+  expect(await names('B')).toStrictEqual({ names: ['C', 'D'], next: 'D' })
+  expect(await names('D')).toStrictEqual({ names: ['E'], next: null })
+})
+
+test('songs are searched by any part of their name, ignoring case', async () => {
+  for (const name of ['Night Drive', 'midnight', '100% Pure', 'Day_1', 'Day 1']) {
+    await music.createSong(me, { name })
+  }
+  await music.createSong(other, { name: 'Night Shift' })
+  const search = async (q: string) => (await music.listSongs(me, { q })).songs.map((s) => s.name)
+
+  expect(await search('NIGHT')).toStrictEqual(['Night Drive', 'midnight'])
+  // % and _ are ordinary characters, not wildcards.
+  expect(await search('%')).toStrictEqual(['100% Pure'])
+  expect(await search('y_1')).toStrictEqual(['Day_1'])
+  expect(await search('zzz')).toStrictEqual([])
 })
 
 test('songs keep their parts, drop unknown params, and reject invalid ones', async () => {
@@ -286,7 +319,7 @@ test('updating overwrites the song; a missing song gives null', async () => {
   const song = await music.createSong(me, { name: 'Jam' })
   await music.updateSong(me, song.id, { drums: drums(120), name: 'Jam v2' })
 
-  expect((await music.listSongs(me)).map((s) => s.name)).toStrictEqual(['Jam v2'])
+  expect((await music.listSongs(me)).songs.map((s) => s.name)).toStrictEqual(['Jam v2'])
   expect((await savedSong(song.id)).drums?.bpm).toBe(120)
   expect(await music.updateSong(me, crypto.randomUUID(), { name: 'Nope' })).toBe(null)
 })
@@ -302,14 +335,17 @@ test('saving without a name picks the next free Untitled name', async () => {
   // Re-saving keeps its own name.
   await music.updateSong(me, first.id, { name: '' })
 
-  expect((await music.listSongs(me)).map((s) => s.name)).toStrictEqual(['Untitled', 'Untitled 2'])
+  expect((await music.listSongs(me)).songs.map((s) => s.name)).toStrictEqual([
+    'Untitled',
+    'Untitled 2'
+  ])
 })
 
 test("songs and presets belong to their user; other users' are missing", async () => {
   const song = await music.createSong(other, { name: 'Theirs' })
   const preset = await music.savePreset(other, { name: 'Theirs', params: {} })
 
-  expect(await music.listSongs(me)).toStrictEqual([])
+  expect((await music.listSongs(me)).songs).toStrictEqual([])
   expect(await music.listPresets(me)).toStrictEqual([])
   expect(await music.getSong(me, song.id)).toBe(null)
   expect(await music.getPreset(me, preset.id)).toBe(null)
@@ -326,7 +362,7 @@ test('names only need to be unique per user', async () => {
   await music.createSong(me, { name: '' })
   await music.savePreset(me, { name: 'Bass', params: { volume: 0.9 } })
 
-  expect((await music.listSongs(me)).map((s) => s.name)).toStrictEqual(['Jam', 'Untitled'])
+  expect((await music.listSongs(me)).songs.map((s) => s.name)).toStrictEqual(['Jam', 'Untitled'])
   const [theirs] = await music.listPresets(other)
   expect((await music.getPreset(other, theirs?.id ?? ''))?.params).toStrictEqual({ volume: 0.1 })
 })
@@ -341,7 +377,7 @@ test("deleting a song removes it with its likes and views; other users' songs ar
   expect(await music.deleteSong(me, mine.id)).toBe(true)
   expect(await music.deleteSong(me, mine.id)).toBe(false)
 
-  expect(await music.listSongs(me)).toStrictEqual([])
+  expect((await music.listSongs(me)).songs).toStrictEqual([])
   expect((await music.getSong(other, theirs.id))?.name).toBe('Theirs')
   expect(await db.select().from(songLikes)).toStrictEqual([])
   expect(await db.select().from(songViews)).toStrictEqual([])

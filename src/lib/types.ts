@@ -485,7 +485,14 @@ export type SaveKitReply = { error: string } | { id: string; kits: PresetSummary
 export type SavePresetReply =
   { error: string } | { id: string; name: string; ok: true; presets: PresetSummary[] }
 
-export type SaveSongReply = { error: string } | { song: PresetSummary; songs: PresetSummary[] }
+export type SaveSongReply = { error: string } | { song: PresetSummary }
+
+// One batch of the user's songs, by name; `next` asks for the one after it (null at
+// the end).
+export interface SongBatch {
+  next: null | string
+  songs: PresetSummary[]
+}
 
 // What both song pages load.
 // What the "You have unsaved changes" dialog says, and does if you go ahead.
@@ -516,5 +523,4 @@ export interface WorkspaceData {
   // examples can be opened.
   signedIn: boolean
   song: null | SavedSong
-  songs: PresetSummary[]
 }
