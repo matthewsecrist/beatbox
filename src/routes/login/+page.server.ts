@@ -5,14 +5,15 @@ import { fail, redirect } from '@sveltejs/kit'
 
 import type { Actions, PageServerLoad } from './$types'
 
-// Where to go after signing in: back to a shared song (?next=/s/<shareId>) if the
-// visitor came from one, else home. Only this site's share pages are allowed, so
-// the link can't send anyone elsewhere. (`resolve` gives paths relative to the
+// Where to go after signing in: back to a shared song (?next=/s/<shareId>) or an
+// example (?next=/examples/<slug>, with any unsaved changes to it) if the visitor
+// came from one, else home. Only those pages are allowed, so the link can't send
+// anyone elsewhere. (`resolve` gives paths relative to the
 // page here, hence the URLs to make them absolute.)
 function next(url: URL, value: unknown = url.searchParams.get('next')): string {
   const home = new URL(resolve('/'), url).pathname
-  const share = new RegExp(`^${home}s/[\\w-]+$`)
-  return typeof value === 'string' && share.test(value) ? value : home
+  const allowed = new RegExp(`^${home}(s|examples)/[\\w-]+$`)
+  return typeof value === 'string' && allowed.test(value) ? value : home
 }
 
 export const load = (({ locals, url }) => {

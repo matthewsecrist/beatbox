@@ -8,7 +8,7 @@ see the [README](../README.md).
 Without one, the home page is a new song with every instrument,
 factory preset and the arranger working, but **Save** becomes **Sign in to save**,
 **Open ▾** lists only the examples, and synth presets and drum kits can't be saved. An unsaved song is kept in
-the browser while you sign in and comes back, still unsaved, once you're signed
+the browser and comes back, still unsaved, once you're signed
 in (even if the link opens in another tab of the same browser). Sign-in is by magic link (Better
 Auth): enter your email and follow the link you're sent; it works once, for five
 minutes. Everything you save (songs, with their loops and arrangement, synth presets
@@ -558,10 +558,24 @@ the notation, and a bad note or bar length fails the tests.
 The song bar at the top saves everything together: synth, chord and
 arp settings, drums, effects, loops and arrangement. **Save** stores the song (a blank name becomes
 "Untitled N"). **New** starts a fresh song, and **Open ▾** loads a saved one or
-an example; both ask first if you have unsaved changes. An example opens as a new,
+an example; both ask first if you have unsaved changes (see below). An example opens as a new,
 unsaved song: change it as you like, and **Save** makes your own copy. **Play song**
 plays the arrangement from the start; with no sections yet, it starts the drums and
 every recorded pad instead. **Stop** stops whatever is playing.
+
+### Unsaved changes
+
+Every change is autosaved as a draft in your browser about half a second after you make it,
+signed in or not. If the page goes away before you save (a swipe back, a closed tab, a
+crash), open the same song again and your changes are back, with a choice to drop them and
+return to the saved version (or start over, for a new song). There's one draft per saved
+song, one per example and one for the new song, and they stay in that browser on that
+computer: **Save** is what puts a song in your account.
+
+Leaving with unsaved changes asks first: keep editing, save, or leave (the draft
+stays). Only **New** on a song you've never saved loses it, and it says so. Closing or
+reloading the tab shows the browser's own version of the question. In browsers that allow it,
+a sideways touchpad swipe over the editor no longer goes back a page.
 
 ## Undo and redo
 

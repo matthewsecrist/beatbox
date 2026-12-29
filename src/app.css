@@ -15,3 +15,10 @@ body {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* While a song can be edited, a sideways swipe on a touchpad scrolls and nothing
+   more: it doesn't go back a page. (Not every browser listens; see drafts.ts.) */
+html:has(#song-form),
+html:has(#song-form) body {
+  overscroll-behavior-x: none;
+}

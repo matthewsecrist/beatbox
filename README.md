@@ -203,7 +203,8 @@ npx wrangler d1 migrations apply beatbox-preview --remote --config wrangler.prev
 | `src/routes/+page.server.ts`, `src/routes/songs/[id]/`                         | The page for a new song and for a saved one                                                                                 |
 | `src/lib/types.ts`                                                             | Shared shapes: synth params, drums, loops, sections, window events                                                          |
 | `src/lib/song.svelte.ts`                                                       | `SongStore`: the open song as a Yjs document, with undo/redo                                                                |
-| `src/lib/pending_song.ts`                                                      | A signed-out visitor's song, kept in `localStorage` while they sign in                                                      |
+| `src/lib/drafts.ts`                                                            | Autosaved drafts: songs with unsaved changes, kept in `localStorage`                                                        |
+| `src/lib/UnsavedDialog.svelte`                                                 | The "You have unsaved changes" dialog                                                                                       |
 | `src/lib/Workspace.svelte`                                                     | The page: song bar, save/load, and the working copy of the open song                                                        |
 | `src/lib/Synth.svelte`                                                         | Synth editor (presets, pads, sound tabs) and the keyboard bar                                                               |
 | `src/lib/PianoRoll.svelte`                                                     | Note editor for a loop pad                                                                                                  |
@@ -227,6 +228,9 @@ npx wrangler d1 migrations apply beatbox-preview --remote --config wrangler.prev
   the song only through its methods, so every edit lands in one `Y.UndoManager`
   history. **Save** sends its contents to the server as JSON, which validates and
   stores it (the database doesn't store Yjs data).
+- Until then, `Workspace.svelte` autosaves every change as a draft in the browser
+  (`src/lib/drafts.ts`), one per song, and restores it when that song is opened again.
+  Saving or discarding drops the draft. Leaving with unsaved changes asks first.
 - Opening a song remounts the page with a fresh store (and history) for it.
 - Instruments coordinate in the browser through window events:
   `beatbox:transport` for starting everything and Stop, `beatbox:song` for Play song, `beatbox:scene` for arrangement
