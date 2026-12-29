@@ -119,18 +119,31 @@ test('Above the Ridge cues every string part at the next written bar', () => {
   const song = getExample('above-the-ridge')
   if (!song) throw new Error('Missing Above the Ridge')
   const { arrangement, loops } = new SongStore(song).toSongDoc()
+  const carried = new Set<number>()
   for (const loop of loops) {
+    let held = 0
     let bar = 1
-    for (const section of arrangement) {
-      if (!section.pads.includes(loop.slot)) continue
+    for (const [index, section] of arrangement.entries()) {
+      if (!section.pads.includes(loop.slot)) {
+        expect(held).toBe(0)
+        continue
+      }
+      if (held > 0) carried.add(index)
       expect(section.padStarts?.[loop.slot] ?? 1).toBe(bar)
       const start = ((bar - 1) * 240) / (loop.bpm ?? 96)
       bar += section.bars
       const end = ((bar - 1) * 240) / (loop.bpm ?? 96)
       const events = loop.events.filter((e) => e.t >= start && e.t < end)
       expect(events.length).toBeGreaterThan(0)
-      expect(events.filter((e) => e.on).length).toBe(events.length / 2)
+      for (const event of events) held += event.on ? 1 : -1
     }
+    expect(held).toBe(0)
     expect(((bar - 1) * 240) / (loop.bpm ?? 96)).toBe(loop.length)
+  }
+  for (let i = 1; i < arrangement.length; i++) {
+    expect(carried.has(i)).toBe(true)
+    expect(
+      Math.abs((arrangement[i]?.bpm ?? 96) - (arrangement[i - 1]?.bpm ?? 96))
+    ).toBeLessThanOrEqual(10)
   }
 })
