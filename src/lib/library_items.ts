@@ -993,6 +993,34 @@ export const LOOP_SPECS: LoopSpec[] = [
     sound: 'Lo-fi Keys'
   },
 
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Solo Violin Bow',
+    score: 'A4 - - - - - . . A4 - - . A4 - - .',
+    sound: 'Solo Violin'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Solo Viola Bow',
+    score: 'D4 - - - - - . . D4 - - . D4 - - .',
+    sound: 'Solo Viola'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Solo Cello Bow',
+    score: 'G3 - - - - - . . G3 - - . G3 - - .',
+    sound: 'Solo Cello'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Double Bass Bow',
+    score: 'A2 - - - - - . . A2 - - . A2 - - .',
+    sound: 'Double Bass'
+  },
   // Pop
   {
     genre: 'Pop',

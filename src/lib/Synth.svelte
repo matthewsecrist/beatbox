@@ -956,6 +956,33 @@
   {@render slider('noise_level', 'Noise', 0, 1, 0.01, fmtPctOrOff)}
 {/snippet}
 
+{#snippet bowed()}<label class="block space-y-1" for="synth-bow_body"
+    >{@render caption('bow_body', 'Body')}<select
+      id="synth-bow_body"
+      class={select}
+      value={edited.bow_body}
+      disabled={store.readOnly}
+      onchange={(e) =>
+        store.setParam('bow_body', e.currentTarget.value as SynthParams['bow_body'], soundPad)}
+      ><option value="violin">Violin</option><option value="viola">Viola</option><option
+        value="cello">Cello</option
+      ><option value="bass">Double bass</option></select
+    ></label
+  >{@render slider('bow_pressure', 'Pressure', 0, 1, 0.01, fmtPct)}{@render slider(
+    'bow_speed',
+    'Speed',
+    0,
+    1,
+    0.01,
+    fmtPct
+  )}{@render slider('bow_position', 'Position', 0, 1, 0.01, fmtPct)}{@render slider(
+    'bow_noise',
+    'Noise',
+    0,
+    1,
+    0.01,
+    fmtPct
+  )}{@render slider('bow_vibrato', 'Vibrato', 0, 1, 0.01, fmtPct)}{/snippet}
 {#snippet pluck()}
   {@render slider('pluck_brightness', 'Brightness', 0, 1, 0.01, fmtPct)}
   {@render slider('pluck_decay', 'Ring time', 0.1, 10, 0.1, fmtSec)}
@@ -1485,11 +1512,15 @@
               class={select}
             >
               <option value="synth">Synth</option>
-              <option value="pluck">Plucked string</option>
+              <option value="bow">Bowed string</option><option value="pluck">Plucked string</option>
             </select>
           </label>
           <div class="grid gap-4 sm:grid-cols-2">
-            {#if edited.sound_mode === 'pluck'}
+            {#if edited.sound_mode === 'bow'}{@render panel(
+                'Bowed string',
+                bowed,
+                'bow'
+              )}{:else if edited.sound_mode === 'pluck'}
               {@render panel('Plucked string', pluck, 'pluck')}
             {:else}
               {@render panel('Osc 1', osc1, 'osc')}

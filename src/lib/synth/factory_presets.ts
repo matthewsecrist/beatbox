@@ -1,6 +1,7 @@
 import type { SynthParams } from '../types.js'
 
 import { DEFAULT_VOICE } from '../vocals/characters.js'
+import { DEFAULT_BOW } from './bow.js'
 import { DEFAULT_ENVELOPES } from './envelopes.js'
 import { DEFAULT_FORMANTS } from './formants.js'
 import { DEFAULT_MATRIX } from './matrix.js'
@@ -10,6 +11,7 @@ import { DEFAULT_TABLES } from './wavetable_dsp.js'
 
 // Keep the original Strings patch as the common starting point.
 const strings: Omit<SynthParams, 'volume'> = {
+  ...DEFAULT_BOW,
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
   ...DEFAULT_MATRIX,
@@ -101,6 +103,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Square-wave lead crushed to 6-bit, with a dotted echo: an old console's hero theme.
     name: '8-Bit Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -168,6 +171,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Acid Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -238,6 +242,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // High-pass: a thin, shimmering pad that leaves the low end to the bass.
     name: 'Airy Pad',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -307,6 +312,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // the narrow band loud.
     name: 'Auto-Wah Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -374,6 +380,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Bell',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -441,6 +448,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Brass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -510,6 +518,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A soft whistle with breath around it: a pan flute or a whistled hook.
     name: 'Breathy Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -579,6 +588,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // filter keeping the top end from getting harsh.
     name: 'Buzz Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -647,6 +657,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Chiptune',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -741,6 +752,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // The string supplies the decay; the amp only damps it when the key is released.
     name: 'Clean Guitar',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -808,6 +820,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Deep Sub',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -878,6 +891,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Each note punches in a fifth high and drops onto its pitch.
     name: 'Dirty 808',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -945,6 +959,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Driven Guitar',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1013,6 +1028,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A short, bright chord stab that the long dotted echo and the room carry on after: dub's skank.
     name: 'Dub Chord',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1080,6 +1096,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Dubstep Wobble',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1147,6 +1164,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Electric Piano',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1215,6 +1233,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Flute',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1283,6 +1302,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Folded saws: a snarling, vowel-like bass that moves as the filter wobbles.
     name: 'Fold Growl',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1351,6 +1371,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A fuzz-pedal guitar lead: hard-clipped saws with a singer's vibrato.
     name: 'Fuzz Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1420,6 +1441,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // held notes.
     name: 'Garage Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1488,6 +1510,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // High-pass with a sharp peak that zaps down to the cutoff on each note.
     name: 'Glass Pluck',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1557,6 +1580,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // between, and it opens a little on each note.
     name: 'Hollow Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1624,6 +1648,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Hoover',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1697,6 +1722,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A notch swept deep and fast, through a slow flanger: a jet's roar.
     name: 'Jet Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1765,6 +1791,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Three octaves of pitch falling away in a moment: "pew".
     name: 'Laser',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1833,6 +1860,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Electric piano crushed to 8-bit in a small room: keys sampled off an old record.
     name: 'Lo-fi Keys',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1901,6 +1929,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Two fat saws through a squelchy low-pass, a sub for weight and a little tube.
     name: 'Moog Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -1968,6 +1997,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Muted Guitar',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2037,6 +2067,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // same hat; hold it for an open one).
     name: 'Noise Hat',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2105,6 +2136,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Saws and surf: the noise swells and ebbs with the filter, like waves on a beach.
     name: 'Ocean Pad',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2172,6 +2204,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Organ',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2240,6 +2273,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // The rock organ: Organ played through a cranked valve amp.
     name: 'Overdrive Organ',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2308,6 +2342,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A slow, wide notch sweep: the swirl of a phaser pedal.
     name: 'Phaser Pad',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2375,6 +2410,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Pluck',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2443,6 +2479,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Pulse Pad',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2511,6 +2548,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Keys through a wide band and a little crunch: an old radio or a phone line.
     name: 'Radio Keys',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2578,6 +2616,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Reese Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2648,6 +2687,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // the low end away while a fast tremolo stutters.
     name: 'Riser',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2715,6 +2755,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Square Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2787,6 +2828,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A short plucked saw on top and a round sub underneath: the house bass.
     name: 'Sub Pluck Bass',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2854,6 +2896,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Supersaw Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2927,6 +2970,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // and a click of noise the filter shuts at once.
     name: 'Synth Kick',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -2995,6 +3039,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // A snare on the keys: a short pitched body under a burst of noise.
     name: 'Synth Snare',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3063,6 +3108,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     name: 'Talking Bass',
     params: {
       ...DEFAULT_UNISON,
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3149,6 +3195,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Vibrato Lead',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3218,6 +3265,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Electric piano with a hiss of tape under every note: lo-fi keys.
     name: 'Vinyl Keys',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3287,6 +3335,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // (an envelope follower), "wow" on every hit.
     name: 'Wah Clav',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3354,6 +3403,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
   {
     name: 'Warm Pad',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3420,6 +3470,62 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     }
   },
   {
+    name: 'Solo Violin',
+    params: {
+      ...strings,
+      attack: 0.045,
+      bow_body: 'violin',
+      bow_position: 0.18,
+      filter_cutoff: 5400,
+      filter_env_amount: 0,
+      release: 0.26,
+      sound_mode: 'bow',
+      sustain: 0.93
+    }
+  },
+  {
+    name: 'Solo Viola',
+    params: {
+      ...strings,
+      attack: 0.045,
+      bow_body: 'viola',
+      bow_position: 0.3,
+      filter_cutoff: 5400,
+      filter_env_amount: 0,
+      release: 0.26,
+      sound_mode: 'bow',
+      sustain: 0.93
+    }
+  },
+  {
+    name: 'Solo Cello',
+    params: {
+      ...strings,
+      attack: 0.045,
+      bow_body: 'cello',
+      bow_position: 0.4,
+      filter_cutoff: 5400,
+      filter_env_amount: 0,
+      release: 0.26,
+      sound_mode: 'bow',
+      sustain: 0.93
+    }
+  },
+  {
+    name: 'Double Bass',
+    params: {
+      ...strings,
+      attack: 0.045,
+      bow_body: 'bass',
+      bow_position: 0.52,
+      filter_cutoff: 5400,
+      filter_env_amount: 0,
+      release: 0.26,
+      sound_mode: 'bow',
+      sustain: 0.93
+    }
+  },
+  {
     name: 'Warm Strings',
     params: {
       ...strings,
@@ -3439,6 +3545,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Noise alone through a resonant low-pass that drifts: the whistle of wind, gusting.
     name: 'Wind',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
@@ -3507,6 +3614,7 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
     // Four octaves gone in a blink: a video-game zap, or a click on top of a beat.
     name: 'Zap',
     params: {
+      ...DEFAULT_BOW,
       ...DEFAULT_VOICE,
       ...DEFAULT_TABLES,
       ...DEFAULT_MATRIX,
