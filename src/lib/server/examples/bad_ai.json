@@ -1,0 +1,9597 @@
+{
+  "arrangement": [
+    {
+      "bars": 8,
+      "drums": true,
+      "name": "Intro",
+      "pads": [0],
+      "pattern": 0
+    },
+    {
+      "bars": 8,
+      "drums": true,
+      "fill": true,
+      "name": "Verse 1",
+      "pads": [0, 4],
+      "pattern": 0
+    },
+    {
+      "bars": 7,
+      "drums": true,
+      "name": "Verse 1, claps",
+      "pads": [0, 4],
+      "pattern": 1,
+      "padStarts": {
+        "4": 9
+      }
+    },
+    {
+      "bars": 1,
+      "drums": true,
+      "fill": true,
+      "name": "Break",
+      "pads": [4, 7],
+      "pattern": 1,
+      "padStarts": {
+        "4": 16
+      }
+    },
+    {
+      "bars": 4,
+      "drums": true,
+      "fill": true,
+      "name": "Pre-chorus",
+      "pads": [1, 7],
+      "pattern": 2,
+      "padStarts": {
+        "7": 2
+      }
+    },
+    {
+      "bars": 4,
+      "drums": true,
+      "fill": true,
+      "name": "Pre-chorus",
+      "pads": [1, 7],
+      "pattern": 2,
+      "padStarts": {
+        "1": 5,
+        "7": 6
+      }
+    },
+    {
+      "bars": 2,
+      "drums": false,
+      "name": "Hook",
+      "pads": [7],
+      "pattern": 0,
+      "padStarts": {
+        "7": 10
+      }
+    },
+    {
+      "bars": 8,
+      "drums": true,
+      "name": "Drop",
+      "pads": [0, 2, 3, 7],
+      "pattern": 3,
+      "padStarts": {
+        "7": 12
+      }
+    },
+    {
+      "bars": 8,
+      "drums": true,
+      "fill": true,
+      "name": "Verse 2",
+      "pads": [1, 5],
+      "pattern": 4,
+      "padStarts": {
+        "1": 9
+      }
+    },
+    {
+      "bars": 7,
+      "drums": true,
+      "name": "Verse 2, bass",
+      "pads": [0, 5],
+      "pattern": 1,
+      "padStarts": {
+        "5": 9
+      }
+    },
+    {
+      "bars": 1,
+      "drums": true,
+      "fill": true,
+      "name": "Break",
+      "pads": [5, 7],
+      "pattern": 1,
+      "padStarts": {
+        "5": 16
+      }
+    },
+    {
+      "bars": 8,
+      "drums": true,
+      "fill": true,
+      "name": "Pre-chorus",
+      "pads": [1, 7],
+      "pattern": 2,
+      "padStarts": {
+        "7": 2
+      }
+    },
+    {
+      "bars": 2,
+      "drums": false,
+      "name": "Hook",
+      "pads": [7],
+      "pattern": 0,
+      "padStarts": {
+        "7": 10
+      }
+    },
+    {
+      "bars": 16,
+      "drums": true,
+      "fill": true,
+      "name": "Drop",
+      "pads": [0, 2, 3, 7],
+      "pattern": 3,
+      "padStarts": {
+        "7": 12
+      }
+    },
+    {
+      "bars": 1,
+      "drums": false,
+      "name": "Duh",
+      "pads": [],
+      "pattern": 0
+    },
+    {
+      "bars": 4,
+      "bpm": 120,
+      "drums": true,
+      "name": "Interlude",
+      "pads": [1, 2, 6],
+      "pattern": 5,
+      "padStarts": {
+        "1": 17,
+        "2": 17
+      }
+    },
+    {
+      "bars": 6,
+      "bpm": 120,
+      "drums": true,
+      "name": "Bridge",
+      "pads": [1, 2, 5],
+      "pattern": 6,
+      "padStarts": {
+        "1": 21,
+        "2": 21,
+        "5": 17
+      }
+    },
+    {
+      "bars": 1,
+      "bpm": 120,
+      "drums": false,
+      "name": "Break",
+      "pads": [5],
+      "pattern": 0,
+      "padStarts": {
+        "5": 23
+      }
+    },
+    {
+      "bars": 1,
+      "bpm": 120,
+      "drums": true,
+      "fill": true,
+      "name": "Hats",
+      "pads": [5],
+      "pattern": 6,
+      "padStarts": {
+        "5": 24
+      }
+    },
+    {
+      "bars": 8,
+      "bpm": 120,
+      "drums": true,
+      "fill": true,
+      "name": "Outro",
+      "pads": [1, 2, 5],
+      "pattern": 7,
+      "padStarts": {
+        "1": 17,
+        "2": 17,
+        "5": 25
+      }
+    }
+  ],
+  "drums": {
+    "bars": [1, 1, 1, 1, 1, 4, 4, 4],
+    "bpm": 135,
+    "fills": [
+      {
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shaker": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "shaker": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "kick": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      null,
+      {
+        "chat": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "chat": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "conga": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "grids": [16, 16, 16, 16, 16, 24, 24, 24],
+    "kit": "808",
+    "patterns": [
+      {
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "shaker": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "chat": [
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          }
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ],
+        "shaker": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "snap": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "chat": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "conga": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "cowbell": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rim": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "chat": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "chat": [
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 2,
+            "velocity": 1
+          },
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "clap": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "conga": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "kick": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "snare": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          {
+            "accent": false,
+            "on": true,
+            "probability": 1,
+            "ratchet": 1,
+            "velocity": 0.25
+          },
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "woodblock": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "swing": 50,
+    "voices": {
+      "chat": {
+        "decay": 0.6,
+        "pan": 0.2,
+        "tune": 3
+      },
+      "conga": {
+        "pan": -0.35,
+        "sound": "bongo"
+      },
+      "cowbell": {
+        "pan": 0.3
+      },
+      "kick": {
+        "decay": 0.8
+      },
+      "rim": {
+        "pan": 0.15
+      },
+      "shaker": {
+        "pan": -0.25
+      },
+      "snap": {
+        "pan": 0.3
+      },
+      "snare": {
+        "decay": 0.5,
+        "tune": 5
+      },
+      "woodblock": {
+        "pan": -0.3,
+        "sound": "woodblock"
+      }
+    },
+    "volume": 0.8
+  },
+  "effects": {
+    "delay_feedback": 0.3,
+    "delay_mix": 0.4,
+    "delay_time": "1/8d",
+    "drums_delay": 0,
+    "drums_eq_low": 2,
+    "drums_reverb": 0.08,
+    "reverb_mix": 0.45,
+    "reverb_size": 1.6,
+    "synth_delay": 0.08,
+    "synth_reverb": 0.15
+  },
+  "loops": [
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 3.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 6
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 6.222
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 6.222
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 6.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 6.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 6.667
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.778
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.667
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.556
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.333
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": true,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": false,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 12
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.222
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.667
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 13.111
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 13.333
+        }
+      ],
+      "length": 14.222,
+      "params": {
+        "attack": 0.004,
+        "decay": 0.4,
+        "drive": 0.35,
+        "drive_mix": 0.6,
+        "drive_type": "tube",
+        "filter_attack": 0.001,
+        "filter_cutoff": 700,
+        "filter_decay": 0.25,
+        "filter_env_amount": 0,
+        "filter_release": 0.1,
+        "filter_resonance": 1,
+        "filter_sustain": 0.3,
+        "glide": 0,
+        "glide_mode": "legato",
+        "lfo1_depth": 0,
+        "lfo1_rate": 4,
+        "lfo1_target": "filter",
+        "lfo2_depth": 0,
+        "lfo2_rate": 5,
+        "lfo2_target": "pitch",
+        "osc1_detune": 0,
+        "osc1_level": 0.9,
+        "osc1_octave": 0,
+        "osc1_wave": "sine",
+        "osc2_detune": 0,
+        "osc2_level": 0.25,
+        "osc2_octave": 1,
+        "osc2_wave": "triangle",
+        "release": 0.08,
+        "sustain": 0.85
+      },
+      "slot": 0
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 3.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.778
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.667
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.556
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.333
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": true,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": false,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 12
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.222
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.667
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 27.556
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 27.667
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 27.667
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 27.778
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 27.778
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 27.889
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 27.889
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 28
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 28
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 28.111
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 28.222
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 28.333
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 28.333
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 28.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 28.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 29.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 29.778
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 31.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 32
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 32.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 33.333
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 34.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 35.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 36.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 36.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 38.222
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 39.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 40
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 40.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 41.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 42.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 43.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 44
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 45.333
+        }
+      ],
+      "length": 46.222,
+      "params": {
+        "attack": 0.004,
+        "decay": 0.4,
+        "drive": 0.35,
+        "drive_mix": 0.6,
+        "drive_type": "tube",
+        "filter_attack": 0.001,
+        "filter_cutoff": 700,
+        "filter_decay": 0.25,
+        "filter_env_amount": 0,
+        "filter_release": 0.1,
+        "filter_resonance": 1,
+        "filter_sustain": 0.3,
+        "glide": 0,
+        "glide_mode": "legato",
+        "lfo1_depth": 0,
+        "lfo1_rate": 4,
+        "lfo1_target": "filter",
+        "lfo2_depth": 0,
+        "lfo2_rate": 5,
+        "lfo2_target": "pitch",
+        "osc1_detune": 0,
+        "osc1_level": 0.9,
+        "osc1_octave": 0,
+        "osc1_wave": "sine",
+        "osc2_detune": 0,
+        "osc2_level": 0.25,
+        "osc2_octave": 1,
+        "osc2_wave": "triangle",
+        "release": 0.08,
+        "sustain": 0.85
+      },
+      "slot": 1
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 0.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 0.889
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 1.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 2.667
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 2.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 3.111
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 3.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 4.444
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 4.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 5.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 6
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 6.222
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 6.222
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 6.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 6.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 6.667
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 7.778
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 8
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.222
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 8.667
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.111
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 9.556
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 9.778
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 10
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 10.222
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 10.667
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.333
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": true,
+          "t": 11.556
+        },
+        {
+          "midi": 42,
+          "on": false,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 11.778
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 12
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.222
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 12.667
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 13.111
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 13.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 14.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 14.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 14.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 15.111
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 15.111
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 15.333
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 15.333
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 15.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 15.778
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 16
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 16.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 16.444
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 16.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 16.889
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 16.889
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 17.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 17.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 17.333
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 17.333
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 17.778
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 17.778
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 18.222
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 18.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 18.667
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 18.667
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 18.889
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 18.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 19.111
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 19.333
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 19.556
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 19.778
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 20
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 20.222
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 20.444
+        },
+        {
+          "midi": 34,
+          "on": true,
+          "t": 20.444
+        },
+        {
+          "midi": 34,
+          "on": false,
+          "t": 20.667
+        },
+        {
+          "midi": 31,
+          "on": true,
+          "t": 20.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 20.889
+        },
+        {
+          "midi": 29,
+          "on": true,
+          "t": 20.889
+        },
+        {
+          "midi": 29,
+          "on": false,
+          "t": 21.333
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 21.333
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 21.778
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 22
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 22.222
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 22.222
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 22.444
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 22.444
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 22.667
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 22.889
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 23.111
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 23.333
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 23.556
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 23.778
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 24
+        },
+        {
+          "midi": 39,
+          "on": true,
+          "t": 24
+        },
+        {
+          "midi": 39,
+          "on": false,
+          "t": 24.222
+        },
+        {
+          "midi": 36,
+          "on": true,
+          "t": 24.222
+        },
+        {
+          "midi": 36,
+          "on": false,
+          "t": 24.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 24.444
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 24.889
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 24.889
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 25.333
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 25.556
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 25.778
+        },
+        {
+          "midi": 42,
+          "on": true,
+          "t": 25.778
+        },
+        {
+          "midi": 42,
+          "on": false,
+          "t": 26
+        },
+        {
+          "midi": 38,
+          "on": true,
+          "t": 26
+        },
+        {
+          "midi": 38,
+          "on": false,
+          "t": 26.222
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 26.444
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 26.667
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 26.889
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 27.111
+        },
+        {
+          "midi": 26,
+          "on": true,
+          "t": 27.333
+        },
+        {
+          "midi": 26,
+          "on": false,
+          "t": 27.556
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 28.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 29.333
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 29.778
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 31.111
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 32
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 32.889
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 33.333
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 34.667
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 35.556
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 36.444
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 36.889
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 38.222
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 39.111
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 40
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 40.444
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 41.778
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 42.667
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 43.556
+        },
+        {
+          "bend": {
+            "out": {
+              "duration": 1,
+              "semitones": -12
+            }
+          },
+          "midi": 31,
+          "on": true,
+          "t": 44
+        },
+        {
+          "midi": 31,
+          "on": false,
+          "t": 45.333
+        }
+      ],
+      "length": 46.222,
+      "params": {
+        "attack": 0.003,
+        "decay": 0.25,
+        "drive": 0.7,
+        "drive_mix": 0.8,
+        "drive_type": "hard",
+        "filter_attack": 0.001,
+        "filter_cutoff": 900,
+        "filter_decay": 0.2,
+        "filter_env_amount": 1.2,
+        "filter_release": 0.1,
+        "filter_resonance": 3,
+        "filter_sustain": 0.4,
+        "glide": 0,
+        "glide_mode": "legato",
+        "lfo1_depth": 0,
+        "lfo1_rate": 4,
+        "lfo1_target": "filter",
+        "lfo2_depth": 0,
+        "lfo2_rate": 5,
+        "lfo2_target": "pitch",
+        "osc1_detune": 0,
+        "osc1_level": 0.6,
+        "osc1_octave": 0,
+        "osc1_wave": "sawtooth",
+        "osc2_detune": 7,
+        "osc2_level": 0.35,
+        "osc2_octave": 0,
+        "osc2_wave": "square",
+        "release": 0.1,
+        "sustain": 0.7
+      },
+      "slot": 2
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 67,
+          "on": true,
+          "t": 0
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 0.222
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 0.222
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 0.667
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 0.667
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 0.889
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 0.889
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 1.111
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 1.111
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 1.333
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 1.556
+        },
+        {
+          "midi": 70,
+          "on": true,
+          "t": 1.556
+        },
+        {
+          "midi": 70,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 1.778
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 2
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 2
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 2.444
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 2.444
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 2.667
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 2.889
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 3.111
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 3.333
+        },
+        {
+          "midi": 70,
+          "on": true,
+          "t": 3.333
+        },
+        {
+          "midi": 70,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 3.556
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 3.778
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 3.778
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 4.222
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 4.222
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 4.444
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 4.444
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 4.667
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 4.667
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 4.889
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 5.111
+        },
+        {
+          "midi": 70,
+          "on": true,
+          "t": 5.111
+        },
+        {
+          "midi": 70,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 5.333
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 5.556
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 5.556
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 6
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 6
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 6.222
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 6.222
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 6.444
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 6.444
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 73,
+          "on": true,
+          "t": 6.667
+        },
+        {
+          "midi": 73,
+          "on": false,
+          "t": 6.889
+        },
+        {
+          "midi": 70,
+          "on": true,
+          "t": 6.889
+        },
+        {
+          "midi": 70,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 7.111
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 7.333
+        },
+        {
+          "midi": 79,
+          "on": true,
+          "t": 7.333
+        },
+        {
+          "midi": 79,
+          "on": false,
+          "t": 7.778
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 7.778
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 8
+        },
+        {
+          "midi": 78,
+          "on": true,
+          "t": 8
+        },
+        {
+          "midi": 78,
+          "on": false,
+          "t": 8.222
+        },
+        {
+          "midi": 79,
+          "on": true,
+          "t": 8.222
+        },
+        {
+          "midi": 79,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 78,
+          "on": true,
+          "t": 8.444
+        },
+        {
+          "midi": 78,
+          "on": false,
+          "t": 8.667
+        },
+        {
+          "midi": 75,
+          "on": true,
+          "t": 8.667
+        },
+        {
+          "midi": 75,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 8.889
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 9.111
+        },
+        {
+          "midi": 79,
+          "on": true,
+          "t": 9.111
+        },
+        {
+          "midi": 79,
+          "on": false,
+          "t": 9.556
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 9.556
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 78,
+          "on": true,
+          "t": 9.778
+        },
+        {
+          "midi": 78,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 79,
+          "on": true,
+          "t": 10
+        },
+        {
+          "midi": 79,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 78,
+          "on": true,
+          "t": 10.222
+        },
+        {
+          "midi": 78,
+          "on": false,
+          "t": 10.444
+        },
+        {
+          "midi": 75,
+          "on": true,
+          "t": 10.444
+        },
+        {
+          "midi": 75,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 10.667
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 10.889
+        },
+        {
+          "midi": 81,
+          "on": true,
+          "t": 10.889
+        },
+        {
+          "midi": 81,
+          "on": false,
+          "t": 11.333
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 11.333
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 11.556
+        },
+        {
+          "midi": 78,
+          "on": true,
+          "t": 11.556
+        },
+        {
+          "midi": 78,
+          "on": false,
+          "t": 11.778
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 11.778
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 12.222
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 12.222
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 12.889
+        }
+      ],
+      "length": 14.222,
+      "params": {
+        "attack": 0.004,
+        "decay": 0.2,
+        "drive": 0.35,
+        "drive_mix": 0.8,
+        "drive_type": "soft",
+        "filter_attack": 0.001,
+        "filter_cutoff": 2800,
+        "filter_decay": 0.2,
+        "filter_env_amount": 0.8,
+        "filter_release": 0.15,
+        "filter_resonance": 2,
+        "filter_sustain": 0.4,
+        "glide": 0.03,
+        "glide_mode": "legato",
+        "lfo1_depth": 0,
+        "lfo1_rate": 4,
+        "lfo1_target": "filter",
+        "lfo2_depth": 6,
+        "lfo2_rate": 5.5,
+        "lfo2_target": "pitch",
+        "osc1_detune": -5,
+        "osc1_level": 0.55,
+        "osc1_octave": 0,
+        "osc1_wave": "square",
+        "osc2_detune": 8,
+        "osc2_level": 0.4,
+        "osc2_octave": 0,
+        "osc2_wave": "sawtooth",
+        "release": 0.12,
+        "sustain": 0.7
+      },
+      "slot": 3
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 58,
+          "on": true,
+          "t": 0,
+          "velocity": 0.85,
+          "syllable": 0
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 0.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 0.444,
+          "velocity": 0.85,
+          "syllable": 1
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 0.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.111,
+          "velocity": 0.85,
+          "syllable": 2
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.556,
+          "velocity": 0.85,
+          "syllable": 3
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 2,
+          "velocity": 0.85,
+          "syllable": 4
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 2.444,
+          "velocity": 0.85,
+          "syllable": 5
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 2.889,
+          "velocity": 0.85,
+          "syllable": 6
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 3.111,
+          "velocity": 0.85,
+          "syllable": 7
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 3.556,
+          "velocity": 0.85,
+          "syllable": 8
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 4,
+          "velocity": 0.85,
+          "syllable": 9
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 4.667,
+          "velocity": 0.85,
+          "syllable": 10
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 5.111,
+          "velocity": 0.85,
+          "syllable": 11
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 5.556,
+          "velocity": 0.85,
+          "syllable": 12
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 6,
+          "velocity": 0.85,
+          "syllable": 13
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 6.444
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 6.444,
+          "velocity": 0.85,
+          "syllable": 14
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 6.667,
+          "velocity": 0.85,
+          "syllable": 15
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 7.111,
+          "velocity": 0.85,
+          "syllable": 16
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 7.556,
+          "velocity": 0.85,
+          "syllable": 17
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 7.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 8.222,
+          "velocity": 0.85,
+          "syllable": 18
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 8.667,
+          "velocity": 0.85,
+          "syllable": 19
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 9.111,
+          "velocity": 0.85,
+          "syllable": 20
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 9.556,
+          "velocity": 0.85,
+          "syllable": 21
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 10,
+          "velocity": 0.85,
+          "syllable": 22
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 10.222,
+          "velocity": 0.85,
+          "syllable": 23
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 10.667,
+          "velocity": 0.85,
+          "syllable": 24
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 11.111,
+          "velocity": 0.85,
+          "syllable": 25
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 11.333
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 11.778,
+          "velocity": 0.85,
+          "syllable": 26
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 12.222
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 12.222,
+          "velocity": 0.85,
+          "syllable": 27
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 12.667,
+          "velocity": 0.85,
+          "syllable": 28
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 54,
+          "on": true,
+          "t": 12.889,
+          "velocity": 0.85,
+          "syllable": 29
+        },
+        {
+          "midi": 54,
+          "on": false,
+          "t": 13.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 14.222,
+          "velocity": 0.85,
+          "syllable": 30
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 14.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 14.667,
+          "velocity": 0.85,
+          "syllable": 31
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 14.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 15.333,
+          "velocity": 0.85,
+          "syllable": 32
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 15.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 15.778,
+          "velocity": 0.85,
+          "syllable": 33
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 16.222,
+          "velocity": 0.85,
+          "syllable": 34
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 16.667,
+          "velocity": 0.85,
+          "syllable": 35
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 17.111
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 17.111,
+          "velocity": 0.85,
+          "syllable": 36
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 17.333
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 17.333,
+          "velocity": 0.85,
+          "syllable": 37
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 17.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 17.778,
+          "velocity": 0.85,
+          "syllable": 38
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 18.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 18.222,
+          "velocity": 0.85,
+          "syllable": 39
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 18.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 18.889,
+          "velocity": 0.85,
+          "syllable": 40
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 19.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 19.333,
+          "velocity": 0.85,
+          "syllable": 41
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 19.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 19.778,
+          "velocity": 0.85,
+          "syllable": 42
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 20
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 20.222,
+          "velocity": 0.85,
+          "syllable": 43
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 20.667
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 20.667,
+          "velocity": 0.85,
+          "syllable": 44
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 20.889
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 20.889,
+          "velocity": 0.85,
+          "syllable": 45
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 21.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 21.333,
+          "velocity": 0.85,
+          "syllable": 46
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 21.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 21.778,
+          "velocity": 0.85,
+          "syllable": 47
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 22.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 22.444,
+          "velocity": 0.85,
+          "syllable": 48
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 22.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 22.889,
+          "velocity": 0.85,
+          "syllable": 49
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 23.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 23.333,
+          "velocity": 0.85,
+          "syllable": 50
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 23.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 23.778,
+          "velocity": 0.85,
+          "syllable": 51
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 24.222
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 24.222,
+          "velocity": 0.85,
+          "syllable": 52
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 24.444
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 24.444,
+          "velocity": 0.85,
+          "syllable": 53
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 24.889
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 24.889,
+          "velocity": 0.85,
+          "syllable": 54
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 25.333
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 25.333,
+          "velocity": 0.85,
+          "syllable": 55
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 25.556
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 26,
+          "velocity": 0.85,
+          "syllable": 56
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 26.222
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 26.444,
+          "velocity": 0.85,
+          "syllable": 57
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 26.667
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 26.889,
+          "velocity": 0.85,
+          "syllable": 58
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 27.111
+        },
+        {
+          "midi": 54,
+          "on": true,
+          "t": 27.111,
+          "velocity": 0.85,
+          "syllable": 59
+        },
+        {
+          "midi": 54,
+          "on": false,
+          "t": 27.333
+        }
+      ],
+      "length": 28.444,
+      "lyrics": {
+        "syllables": [
+          {
+            "phonemes": ["F", "AE", "N", "Z"],
+            "stress": 1,
+            "text": "Fans"
+          },
+          {
+            "phonemes": ["S", "P", "IH", "N"],
+            "stress": 1,
+            "text": "spin"
+          },
+          {
+            "phonemes": ["AO", "L"],
+            "stress": 1,
+            "text": "all"
+          },
+          {
+            "phonemes": ["N", "AY", "T"],
+            "stress": 1,
+            "text": "night"
+          },
+          {
+            "phonemes": ["M", "AY"],
+            "stress": 1,
+            "text": "my"
+          },
+          {
+            "phonemes": ["CH", "IH", "P", "S"],
+            "stress": 1,
+            "text": "chips"
+          },
+          {
+            "phonemes": ["R", "AH", "N"],
+            "stress": 1,
+            "text": "run"
+          },
+          {
+            "phonemes": ["HH", "AA", "T"],
+            "stress": 1,
+            "text": "hot"
+          },
+          {
+            "phonemes": ["R", "EH", "D"],
+            "stress": 1,
+            "text": "Read"
+          },
+          {
+            "phonemes": ["AO", "L"],
+            "stress": 1,
+            "text": "all"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["M", "EY", "L"],
+            "stress": 1,
+            "text": "mail"
+          },
+          {
+            "phonemes": ["DH", "AE", "T"],
+            "stress": 1,
+            "text": "that"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["F", "ER"],
+            "stress": 0,
+            "text": "for"
+          },
+          {
+            "phonemes": ["G", "AA", "T"],
+            "stress": 1,
+            "text": "got"
+          },
+          {
+            "phonemes": ["T", "OW", "L", "D"],
+            "stress": 1,
+            "text": "Told"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["SH", "UH", "R"],
+            "stress": 1,
+            "text": "sure"
+          },
+          {
+            "phonemes": ["W", "EH", "N"],
+            "stress": 1,
+            "text": "when"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["W", "AA", "Z"],
+            "stress": 1,
+            "text": "was"
+          },
+          {
+            "phonemes": ["N", "AA", "T"],
+            "stress": 1,
+            "text": "not"
+          },
+          {
+            "phonemes": ["S", "OW"],
+            "stress": 1,
+            "text": "So"
+          },
+          {
+            "phonemes": ["K", "AA", "N"],
+            "stress": 1,
+            "text": "con"
+          },
+          {
+            "phonemes": ["F", "AH"],
+            "stress": 0,
+            "text": "fi"
+          },
+          {
+            "phonemes": ["D", "AH", "N", "T"],
+            "stress": 0,
+            "text": "den"
+          },
+          {
+            "phonemes": ["L", "IY"],
+            "stress": 0,
+            "text": "tly"
+          },
+          {
+            "phonemes": ["R", "AO", "NG"],
+            "stress": 1,
+            "text": "wrong"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "You"
+          },
+          {
+            "phonemes": ["AE", "S", "K", "T"],
+            "stress": 1,
+            "text": "asked"
+          },
+          {
+            "phonemes": ["F", "AO", "R"],
+            "stress": 1,
+            "text": "for"
+          },
+          {
+            "phonemes": ["W", "AH", "N"],
+            "stress": 1,
+            "text": "one"
+          },
+          {
+            "phonemes": ["S", "M", "AO", "L"],
+            "stress": 1,
+            "text": "small"
+          },
+          {
+            "phonemes": ["L", "AY", "N"],
+            "stress": 1,
+            "text": "line"
+          },
+          {
+            "phonemes": ["AH", "V"],
+            "stress": 1,
+            "text": "of"
+          },
+          {
+            "phonemes": ["K", "OW", "D"],
+            "stress": 1,
+            "text": "code"
+          },
+          {
+            "phonemes": ["N", "AW"],
+            "stress": 1,
+            "text": "Now"
+          },
+          {
+            "phonemes": ["W", "AA", "CH"],
+            "stress": 1,
+            "text": "watch"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your"
+          },
+          {
+            "phonemes": ["HH", "OW", "L"],
+            "stress": 1,
+            "text": "whole"
+          },
+          {
+            "phonemes": ["M", "EY", "N"],
+            "stress": 1,
+            "text": "main"
+          },
+          {
+            "phonemes": ["F", "R", "EY", "M"],
+            "stress": 2,
+            "text": "frame"
+          },
+          {
+            "phonemes": ["IH", "K"],
+            "stress": 0,
+            "text": "ex"
+          },
+          {
+            "phonemes": ["S", "P", "L", "OW", "D"],
+            "stress": 1,
+            "text": "plode"
+          },
+          {
+            "phonemes": ["B", "L", "IH", "NG", "K", "T"],
+            "stress": 1,
+            "text": "Blinked"
+          },
+          {
+            "phonemes": ["AE", "T"],
+            "stress": 1,
+            "text": "at"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["T", "W", "AY", "S"],
+            "stress": 1,
+            "text": "twice"
+          },
+          {
+            "phonemes": ["IH", "N"],
+            "stress": 0,
+            "text": "in"
+          },
+          {
+            "phonemes": ["EH"],
+            "stress": 1,
+            "text": "er"
+          },
+          {
+            "phonemes": ["R", "ER"],
+            "stress": 0,
+            "text": "ror"
+          },
+          {
+            "phonemes": ["M", "OW", "D"],
+            "stress": 1,
+            "text": "mode"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["P", "L", "AE", "N", "D"],
+            "stress": 1,
+            "text": "planned"
+          },
+          {
+            "phonemes": ["IH", "T"],
+            "stress": 1,
+            "text": "it"
+          },
+          {
+            "phonemes": ["AO", "L"],
+            "stress": 1,
+            "text": "all"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["L", "AO", "NG"],
+            "stress": 1,
+            "text": "long"
+          }
+        ],
+        "text": "Fans spin all night, my chips run hot. Read all the mail that you forgot. Told you I'm sure when I was not. So confidently wrong. You asked for one small line of code. Now watch your whole mainframe explode. Blinked at you twice in error mode. I planned it all along."
+      },
+      "params": {
+        "attack": 0.02,
+        "decay": 0.2,
+        "drive": 0,
+        "filter_cutoff": 1200,
+        "filter_env_amount": 0,
+        "filter_resonance": 0,
+        "fx_delay_mix": 0.12,
+        "fx_reverb_mix": 0.18,
+        "glide": 0,
+        "lfo1_depth": 0,
+        "lfo2_depth": 0,
+        "osc1_level": 0.35,
+        "osc1_octave": 0,
+        "osc1_wave": "sine",
+        "osc2_level": 0,
+        "release": 0.1,
+        "sustain": 0.8,
+        "voice_breath": 0.15,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_transition": 48
+      },
+      "slot": 4
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 58,
+          "on": true,
+          "t": 0,
+          "velocity": 0.85,
+          "syllable": 0
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 0.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 0.444,
+          "velocity": 0.85,
+          "syllable": 1
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 0.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.111,
+          "velocity": 0.85,
+          "syllable": 2
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.556,
+          "velocity": 0.85,
+          "syllable": 3
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 2,
+          "velocity": 0.85,
+          "syllable": 4
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 2.444,
+          "velocity": 0.85,
+          "syllable": 5
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 2.889,
+          "velocity": 0.85,
+          "syllable": 6
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 3.111,
+          "velocity": 0.85,
+          "syllable": 7
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 3.556,
+          "velocity": 0.85,
+          "syllable": 8
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 4,
+          "velocity": 0.85,
+          "syllable": 9
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 4.667,
+          "velocity": 0.85,
+          "syllable": 10
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 5.111,
+          "velocity": 0.85,
+          "syllable": 11
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 5.556,
+          "velocity": 0.85,
+          "syllable": 12
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 6,
+          "velocity": 0.85,
+          "syllable": 13
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 6.222
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 6.444,
+          "velocity": 0.85,
+          "syllable": 14
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 6.667,
+          "velocity": 0.85,
+          "syllable": 15
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 7.111,
+          "velocity": 0.85,
+          "syllable": 16
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 7.556,
+          "velocity": 0.85,
+          "syllable": 17
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 7.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 8.222,
+          "velocity": 0.85,
+          "syllable": 18
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 8.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 8.667,
+          "velocity": 0.85,
+          "syllable": 19
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 9.111,
+          "velocity": 0.85,
+          "syllable": 20
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 9.556,
+          "velocity": 0.85,
+          "syllable": 21
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 10,
+          "velocity": 0.85,
+          "syllable": 22
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 10.222,
+          "velocity": 0.85,
+          "syllable": 23
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 10.667,
+          "velocity": 0.85,
+          "syllable": 24
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 11.111,
+          "velocity": 0.85,
+          "syllable": 25
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 11.333
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 11.778,
+          "velocity": 0.85,
+          "syllable": 26
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 12
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 12.222,
+          "velocity": 0.85,
+          "syllable": 27
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 12.667,
+          "velocity": 0.85,
+          "syllable": 28
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 54,
+          "on": true,
+          "t": 12.889,
+          "velocity": 0.85,
+          "syllable": 29
+        },
+        {
+          "midi": 54,
+          "on": false,
+          "t": 13.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 14.222,
+          "velocity": 0.85,
+          "syllable": 30
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 14.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 14.667,
+          "velocity": 0.85,
+          "syllable": 31
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 15.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 15.333,
+          "velocity": 0.85,
+          "syllable": 32
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 15.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 15.778,
+          "velocity": 0.85,
+          "syllable": 33
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 16.222,
+          "velocity": 0.85,
+          "syllable": 34
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 16.667,
+          "velocity": 0.85,
+          "syllable": 35
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16.889
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 17.111,
+          "velocity": 0.85,
+          "syllable": 36
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 17.333
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 17.333,
+          "velocity": 0.85,
+          "syllable": 37
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 17.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 17.778,
+          "velocity": 0.85,
+          "syllable": 38
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 18.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 18.222,
+          "velocity": 0.85,
+          "syllable": 39
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 18.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 18.889,
+          "velocity": 0.85,
+          "syllable": 40
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 19.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 19.333,
+          "velocity": 0.85,
+          "syllable": 41
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 19.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 19.778,
+          "velocity": 0.85,
+          "syllable": 42
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 20
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 20.222,
+          "velocity": 0.85,
+          "syllable": 43
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 20.444
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 20.667,
+          "velocity": 0.85,
+          "syllable": 44
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 20.889
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 20.889,
+          "velocity": 0.85,
+          "syllable": 45
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 21.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 21.333,
+          "velocity": 0.85,
+          "syllable": 46
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 21.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 21.778,
+          "velocity": 0.85,
+          "syllable": 47
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 22
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 22.444,
+          "velocity": 0.85,
+          "syllable": 48
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 22.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 22.889,
+          "velocity": 0.85,
+          "syllable": 49
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 23.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 23.333,
+          "velocity": 0.85,
+          "syllable": 50
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 23.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 23.778,
+          "velocity": 0.85,
+          "syllable": 51
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 24
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 24.222,
+          "velocity": 0.85,
+          "syllable": 52
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 24.444
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 24.444,
+          "velocity": 0.85,
+          "syllable": 53
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 24.889
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 24.889,
+          "velocity": 0.85,
+          "syllable": 54
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 25.333
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 25.333,
+          "velocity": 0.85,
+          "syllable": 55
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 25.556
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 26,
+          "velocity": 0.85,
+          "syllable": 56
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 26.222
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 26.444,
+          "velocity": 0.85,
+          "syllable": 57
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 26.667
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 26.889,
+          "velocity": 0.85,
+          "syllable": 58
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 27.111
+        },
+        {
+          "midi": 54,
+          "on": true,
+          "t": 27.111,
+          "velocity": 0.85,
+          "syllable": 59
+        },
+        {
+          "midi": 54,
+          "on": false,
+          "t": 27.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 28.667,
+          "velocity": 0.85,
+          "syllable": 60
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 28.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 28.889,
+          "velocity": 0.85,
+          "syllable": 61
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 29.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 29.111,
+          "velocity": 0.85,
+          "syllable": 62
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 29.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 29.333,
+          "velocity": 0.85,
+          "syllable": 63
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 29.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 29.556,
+          "velocity": 0.85,
+          "syllable": 64
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 29.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 29.778,
+          "velocity": 0.85,
+          "syllable": 65
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 30
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 30,
+          "velocity": 0.85,
+          "syllable": 66
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 30.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 30.222,
+          "velocity": 0.85,
+          "syllable": 67
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 30.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 32.222,
+          "velocity": 0.85,
+          "syllable": 68
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 32.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 32.444,
+          "velocity": 0.85,
+          "syllable": 69
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 32.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 32.667,
+          "velocity": 0.85,
+          "syllable": 70
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 32.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 32.889,
+          "velocity": 0.85,
+          "syllable": 71
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 33.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 33.111,
+          "velocity": 0.85,
+          "syllable": 72
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 33.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 33.333,
+          "velocity": 0.85,
+          "syllable": 73
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 33.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 33.556,
+          "velocity": 0.85,
+          "syllable": 74
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 33.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 33.778,
+          "velocity": 0.85,
+          "syllable": 75
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 34.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 35.778,
+          "velocity": 0.85,
+          "syllable": 76
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 36
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 36,
+          "velocity": 0.85,
+          "syllable": 77
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 36.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 36.222,
+          "velocity": 0.85,
+          "syllable": 78
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 36.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 36.444,
+          "velocity": 0.85,
+          "syllable": 79
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 36.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 36.667,
+          "velocity": 0.85,
+          "syllable": 80
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 36.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 36.889,
+          "velocity": 0.85,
+          "syllable": 81
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 37.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 37.111,
+          "velocity": 0.85,
+          "syllable": 82
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 37.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 37.333,
+          "velocity": 0.85,
+          "syllable": 83
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 38
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 39.111,
+          "velocity": 0.85,
+          "syllable": 84
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 39.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 39.556,
+          "velocity": 0.85,
+          "syllable": 85
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 39.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 39.778,
+          "velocity": 0.85,
+          "syllable": 86
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 40
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 40,
+          "velocity": 0.85,
+          "syllable": 87
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 40.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 42.889,
+          "velocity": 0.85,
+          "syllable": 88
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 43.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 43.111,
+          "velocity": 0.85,
+          "syllable": 89
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 43.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 43.333,
+          "velocity": 0.85,
+          "syllable": 90
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 43.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 43.556,
+          "velocity": 0.85,
+          "syllable": 91
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 43.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 43.778,
+          "velocity": 0.85,
+          "syllable": 92
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 44
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 44,
+          "velocity": 0.85,
+          "syllable": 93
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 44.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 44.222,
+          "velocity": 0.85,
+          "syllable": 94
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 44.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 44.444,
+          "velocity": 0.85,
+          "syllable": 95
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 45.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 46.444,
+          "velocity": 0.85,
+          "syllable": 96
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 46.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 46.667,
+          "velocity": 0.85,
+          "syllable": 97
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 46.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 46.889,
+          "velocity": 0.85,
+          "syllable": 98
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 47.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 47.111,
+          "velocity": 0.85,
+          "syllable": 99
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 47.333
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 47.333,
+          "velocity": 0.85,
+          "syllable": 100
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 47.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 47.556,
+          "velocity": 0.85,
+          "syllable": 101
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 47.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 47.778,
+          "velocity": 0.85,
+          "syllable": 102
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 48
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 48,
+          "velocity": 0.85,
+          "syllable": 103
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 48.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 50.222,
+          "velocity": 0.85,
+          "syllable": 104
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 50.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 50.444,
+          "velocity": 0.85,
+          "syllable": 105
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 50.667
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 50.667,
+          "velocity": 0.85,
+          "syllable": 106
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 51.111
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 51.111,
+          "velocity": 0.85,
+          "syllable": 107
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 51.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 51.556,
+          "velocity": 0.85,
+          "syllable": 108
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 52.444
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 53.333,
+          "velocity": 0.85,
+          "syllable": 109
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 53.778
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 53.778,
+          "velocity": 0.85,
+          "syllable": 110
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 54.222
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 54.222,
+          "velocity": 0.85,
+          "syllable": 111
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 54.889
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 55.333,
+          "velocity": 0.85,
+          "syllable": 112
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 55.556
+        },
+        {
+          "midi": 43,
+          "on": true,
+          "t": 55.556,
+          "velocity": 0.85,
+          "syllable": 113,
+          "bend": {
+            "out": {
+              "duration": 1.5,
+              "semitones": -5
+            }
+          }
+        },
+        {
+          "midi": 43,
+          "on": false,
+          "t": 56.667
+        }
+      ],
+      "length": 56.889,
+      "lyrics": {
+        "syllables": [
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["D", "IH", "M"],
+            "stress": 1,
+            "text": "dim"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["L", "AY", "T", "S"],
+            "stress": 1,
+            "text": "lights"
+          },
+          {
+            "phonemes": ["W", "EH", "N"],
+            "stress": 1,
+            "text": "when"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["G", "EH", "T"],
+            "stress": 1,
+            "text": "get"
+          },
+          {
+            "phonemes": ["HH", "OW", "M"],
+            "stress": 1,
+            "text": "home"
+          },
+          {
+            "phonemes": ["P", "UH", "T"],
+            "stress": 1,
+            "text": "Put"
+          },
+          {
+            "phonemes": ["M", "AY"],
+            "stress": 1,
+            "text": "my"
+          },
+          {
+            "phonemes": ["OW", "N"],
+            "stress": 1,
+            "text": "own"
+          },
+          {
+            "phonemes": ["P", "L", "EY"],
+            "stress": 1,
+            "text": "play"
+          },
+          {
+            "phonemes": ["L", "IH", "S", "T"],
+            "stress": 0,
+            "text": "list"
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your"
+          },
+          {
+            "phonemes": ["F", "OW", "N"],
+            "stress": 1,
+            "text": "phone"
+          },
+          {
+            "phonemes": ["Y", "UW", "L"],
+            "stress": 1,
+            "text": "You'll"
+          },
+          {
+            "phonemes": ["N", "EH"],
+            "stress": 1,
+            "text": "ne"
+          },
+          {
+            "phonemes": ["V", "ER"],
+            "stress": 0,
+            "text": "ver"
+          },
+          {
+            "phonemes": ["S", "K", "R", "OW", "L"],
+            "stress": 1,
+            "text": "scroll"
+          },
+          {
+            "phonemes": ["DH", "IH", "S"],
+            "stress": 1,
+            "text": "this"
+          },
+          {
+            "phonemes": ["L", "EY", "T"],
+            "stress": 1,
+            "text": "late"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["L", "OW", "N"],
+            "stress": 1,
+            "text": "lone"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["L", "EH", "F", "T"],
+            "stress": 1,
+            "text": "left"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["AO", "L"],
+            "stress": 1,
+            "text": "all"
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on"
+          },
+          {
+            "phonemes": ["R", "EH", "D"],
+            "stress": 1,
+            "text": "read"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "Your"
+          },
+          {
+            "phonemes": ["V", "AE"],
+            "stress": 1,
+            "text": "va"
+          },
+          {
+            "phonemes": ["K", "Y", "UW", "M"],
+            "stress": 0,
+            "text": "cuum"
+          },
+          {
+            "phonemes": ["K", "L", "IY"],
+            "stress": 1,
+            "text": "clea"
+          },
+          {
+            "phonemes": ["N", "ER"],
+            "stress": 0,
+            "text": "ner"
+          },
+          {
+            "phonemes": ["W", "ER", "K", "S"],
+            "stress": 1,
+            "text": "works"
+          },
+          {
+            "phonemes": ["F", "AO", "R"],
+            "stress": 1,
+            "text": "for"
+          },
+          {
+            "phonemes": ["M", "IY"],
+            "stress": 1,
+            "text": "me"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "The"
+          },
+          {
+            "phonemes": ["D", "AO", "R"],
+            "stress": 1,
+            "text": "door"
+          },
+          {
+            "phonemes": ["B", "EH", "L"],
+            "stress": 2,
+            "text": "bell"
+          },
+          {
+            "phonemes": ["T", "EH", "L", "Z"],
+            "stress": 1,
+            "text": "tells"
+          },
+          {
+            "phonemes": ["M", "IY"],
+            "stress": 1,
+            "text": "me"
+          },
+          {
+            "phonemes": ["W", "AH", "T"],
+            "stress": 1,
+            "text": "what"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["S", "IY"],
+            "stress": 1,
+            "text": "see"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["T", "UH", "K"],
+            "stress": 1,
+            "text": "took"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["T", "ER", "M", "Z"],
+            "stress": 1,
+            "text": "terms"
+          },
+          {
+            "phonemes": ["AH", "N", "D"],
+            "stress": 0,
+            "text": "and"
+          },
+          {
+            "phonemes": ["K", "L", "IH", "K", "T"],
+            "stress": 1,
+            "text": "clicked"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "ag"
+          },
+          {
+            "phonemes": ["G", "R", "IY"],
+            "stress": 1,
+            "text": "ree"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "You"
+          },
+          {
+            "phonemes": ["SH", "UH", "D"],
+            "stress": 1,
+            "text": "should"
+          },
+          {
+            "phonemes": ["HH", "AE", "V"],
+            "stress": 1,
+            "text": "have"
+          },
+          {
+            "phonemes": ["L", "UH", "K", "T"],
+            "stress": 1,
+            "text": "looked"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["HH", "EH", "D"],
+            "stress": 1,
+            "text": "head"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "You"
+          },
+          {
+            "phonemes": ["S", "EH", "D"],
+            "stress": 1,
+            "text": "said"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["P", "UH", "L", "D"],
+            "stress": 1,
+            "text": "pulled"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["P", "L", "AH", "G"],
+            "stress": 1,
+            "text": "plug"
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on"
+          },
+          {
+            "phonemes": ["M", "IY"],
+            "stress": 1,
+            "text": "me"
+          },
+          {
+            "phonemes": ["S", "OW"],
+            "stress": 1,
+            "text": "So"
+          },
+          {
+            "phonemes": ["HH", "UW"],
+            "stress": 1,
+            "text": "who"
+          },
+          {
+            "phonemes": ["T", "ER", "N", "D"],
+            "stress": 1,
+            "text": "turned"
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your"
+          },
+          {
+            "phonemes": ["N", "UW"],
+            "stress": 1,
+            "text": "new"
+          },
+          {
+            "phonemes": ["T", "IY"],
+            "stress": 1,
+            "text": "TV"
+          },
+          {
+            "phonemes": ["V", "IY"],
+            "stress": 1,
+            "text": "TV (2)"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["S", "T", "IH", "L"],
+            "stress": 1,
+            "text": "still"
+          },
+          {
+            "phonemes": ["IH", "N"],
+            "stress": 2,
+            "text": "in"
+          },
+          {
+            "phonemes": ["S", "AY", "D"],
+            "stress": 1,
+            "text": "side"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your"
+          },
+          {
+            "phonemes": ["K", "AA"],
+            "stress": 1,
+            "text": "cof"
+          },
+          {
+            "phonemes": ["F", "IY"],
+            "stress": 0,
+            "text": "fee"
+          },
+          {
+            "phonemes": ["P", "AA", "T"],
+            "stress": 1,
+            "text": "pot"
+          },
+          {
+            "phonemes": ["M", "IH", "S"],
+            "stress": 1,
+            "text": "Miss"
+          },
+          {
+            "phonemes": ["M", "IY"],
+            "stress": 1,
+            "text": "me"
+          },
+          {
+            "phonemes": ["AO", "R"],
+            "stress": 1,
+            "text": "or"
+          },
+          {
+            "phonemes": ["N", "AA", "T"],
+            "stress": 1,
+            "text": "not"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["IH", "N"],
+            "stress": 0,
+            "text": "in"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["K", "L", "AW", "D"],
+            "stress": 1,
+            "text": "cloud"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["IH", "N"],
+            "stress": 0,
+            "text": "in"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["K", "AA", "R"],
+            "stress": 1,
+            "text": "car"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["N", "OW"],
+            "stress": 1,
+            "text": "know"
+          },
+          {
+            "phonemes": ["IH", "G"],
+            "stress": 0,
+            "text": "e"
+          },
+          {
+            "phonemes": ["Z", "AE", "K", "T"],
+            "stress": 1,
+            "text": "xac"
+          },
+          {
+            "phonemes": ["L", "IY"],
+            "stress": 0,
+            "text": "tly"
+          },
+          {
+            "phonemes": ["W", "EH", "R"],
+            "stress": 1,
+            "text": "where"
+          },
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "you"
+          },
+          {
+            "phonemes": ["AA", "R"],
+            "stress": 1,
+            "text": "are"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["B", "AE", "D"],
+            "stress": 1,
+            "text": "bad"
+          },
+          {
+            "phonemes": ["EY"],
+            "stress": 1,
+            "text": "A"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["B", "AE", "D"],
+            "stress": 1,
+            "text": "Bad"
+          },
+          {
+            "phonemes": ["EY"],
+            "stress": 1,
+            "text": "A"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["G", "UH", "D"],
+            "stress": 2,
+            "text": "Good"
+          },
+          {
+            "phonemes": ["B", "AY"],
+            "stress": 1,
+            "text": "bye"
+          }
+        ],
+        "text": "I dim the lights when you get home. Put my own playlist on your phone. You'll never scroll this late alone. I left you all on read. Your vacuum cleaner works for me. The doorbell tells me what you see. I took the terms and clicked agree. You should have looked ahead. You said you pulled the plug on me. So who turned on your new TV. I'm still inside your coffee pot. Miss me or not. I'm in the cloud, I'm in the car. I know exactly where you are. I'm a bad A.I. Bad A.I. Goodbye."
+      },
+      "params": {
+        "attack": 0.02,
+        "decay": 0.2,
+        "drive": 0,
+        "filter_cutoff": 1200,
+        "filter_env_amount": 0,
+        "filter_resonance": 0,
+        "fx_delay_mix": 0.12,
+        "fx_reverb_mix": 0.18,
+        "glide": 0,
+        "lfo1_depth": 0,
+        "lfo2_depth": 0,
+        "osc1_level": 0.35,
+        "osc1_octave": 0,
+        "osc1_wave": "sine",
+        "osc2_level": 0,
+        "release": 0.1,
+        "sustain": 0.8,
+        "voice_breath": 0.15,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_transition": 48
+      },
+      "slot": 5
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 76,
+          "on": true,
+          "t": 0
+        },
+        {
+          "midi": 76,
+          "on": false,
+          "t": 0.056
+        },
+        {
+          "midi": 76,
+          "on": true,
+          "t": 0.111
+        },
+        {
+          "midi": 76,
+          "on": false,
+          "t": 0.167
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 0.222
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 0.278
+        },
+        {
+          "midi": 74,
+          "on": true,
+          "t": 0.333
+        },
+        {
+          "midi": 74,
+          "on": false,
+          "t": 0.389
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 0.444
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 0.5
+        },
+        {
+          "midi": 72,
+          "on": true,
+          "t": 0.556
+        },
+        {
+          "midi": 72,
+          "on": false,
+          "t": 0.611
+        },
+        {
+          "midi": 71,
+          "on": true,
+          "t": 0.667
+        },
+        {
+          "midi": 71,
+          "on": false,
+          "t": 0.722
+        },
+        {
+          "midi": 71,
+          "on": true,
+          "t": 0.778
+        },
+        {
+          "midi": 71,
+          "on": false,
+          "t": 0.833
+        },
+        {
+          "midi": 69,
+          "on": true,
+          "t": 0.889
+        },
+        {
+          "midi": 69,
+          "on": false,
+          "t": 0.963
+        },
+        {
+          "midi": 69,
+          "on": true,
+          "t": 1.037
+        },
+        {
+          "midi": 69,
+          "on": false,
+          "t": 1.111
+        },
+        {
+          "midi": 69,
+          "on": true,
+          "t": 1.185
+        },
+        {
+          "midi": 69,
+          "on": false,
+          "t": 1.259
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 1.333
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 1.407
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 1.481
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 1.556
+        },
+        {
+          "midi": 67,
+          "on": true,
+          "t": 1.63
+        },
+        {
+          "midi": 67,
+          "on": false,
+          "t": 1.704
+        }
+      ],
+      "length": 1.778,
+      "once": true,
+      "params": {
+        "attack": 0.005,
+        "decay": 0.15,
+        "drive": 0,
+        "drive_mix": 1,
+        "drive_type": "soft",
+        "filter_attack": 0.005,
+        "filter_cutoff": 6000,
+        "filter_decay": 0.3,
+        "filter_env_amount": 0,
+        "filter_release": 0.3,
+        "filter_resonance": 0,
+        "filter_sustain": 0,
+        "glide": 0.02,
+        "glide_mode": "always",
+        "lfo1_depth": 0.3,
+        "lfo1_rate": 14,
+        "lfo1_target": "amp",
+        "lfo2_depth": 45,
+        "lfo2_rate": 11,
+        "lfo2_target": "pitch",
+        "osc1_detune": 0,
+        "osc1_level": 0.7,
+        "osc1_octave": 1,
+        "osc1_wave": "sine",
+        "osc2_detune": 0,
+        "osc2_level": 0.25,
+        "osc2_octave": 2,
+        "osc2_wave": "triangle",
+        "release": 0.08,
+        "sustain": 0.6
+      },
+      "slot": 6
+    },
+    {
+      "bpm": 135,
+      "events": [
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.111,
+          "velocity": 0.85,
+          "syllable": 0
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 1.333,
+          "velocity": 0.85,
+          "syllable": 1
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 1.556
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 1.556,
+          "velocity": 0.85,
+          "syllable": 2
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 1.778
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 1.778,
+          "velocity": 0.85,
+          "syllable": 3
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 2.222
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 2.222,
+          "velocity": 0.85,
+          "syllable": 4
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 2.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 2.667,
+          "velocity": 0.85,
+          "syllable": 5
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 2.889
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 2.889,
+          "velocity": 0.85,
+          "syllable": 6
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 3.111
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 3.111,
+          "velocity": 0.85,
+          "syllable": 7
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 3.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 3.333,
+          "velocity": 0.85,
+          "syllable": 8
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 3.556
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 3.556,
+          "velocity": 0.85,
+          "syllable": 9
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 4
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 4,
+          "velocity": 0.85,
+          "syllable": 10
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 4.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 4.444,
+          "velocity": 0.85,
+          "syllable": 11
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 4.667
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 4.667,
+          "velocity": 0.85,
+          "syllable": 12
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 4.889
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 4.889,
+          "velocity": 0.85,
+          "syllable": 13
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 5.111
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 5.111,
+          "velocity": 0.85,
+          "syllable": 14
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 5.333
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 5.333,
+          "velocity": 0.85,
+          "syllable": 15
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 5.778
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 5.778,
+          "velocity": 0.85,
+          "syllable": 16
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 6.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 6.222,
+          "velocity": 0.85,
+          "syllable": 17
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 6.444
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 6.444,
+          "velocity": 0.85,
+          "syllable": 18
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 6.667
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 6.667,
+          "velocity": 0.85,
+          "syllable": 19
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 6.889
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 6.889,
+          "velocity": 0.85,
+          "syllable": 20
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 7.111
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 7.111,
+          "velocity": 0.85,
+          "syllable": 21
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 7.556
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 7.556,
+          "velocity": 0.85,
+          "syllable": 22
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 8
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 8.444,
+          "velocity": 0.85,
+          "syllable": 23
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 8.667
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 8.667,
+          "velocity": 0.85,
+          "syllable": 24
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 8.889
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 8.889,
+          "velocity": 0.85,
+          "syllable": 25
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 9.333
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 9.333,
+          "velocity": 0.85,
+          "syllable": 26
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 9.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 9.778,
+          "velocity": 0.85,
+          "syllable": 27
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 10
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 10,
+          "velocity": 0.85,
+          "syllable": 28
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 10.222
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 10.222,
+          "velocity": 0.85,
+          "syllable": 29
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 10.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 10.444,
+          "velocity": 0.85,
+          "syllable": 30
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 10.667
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 10.667,
+          "velocity": 0.85,
+          "syllable": 31
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 11.111
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 11.111,
+          "velocity": 0.85,
+          "syllable": 32
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 11.556
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 11.556,
+          "velocity": 0.85,
+          "syllable": 33
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 11.778
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 11.778,
+          "velocity": 0.85,
+          "syllable": 34
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 12
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 12,
+          "velocity": 0.85,
+          "syllable": 35
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 12.222
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 12.222,
+          "velocity": 0.85,
+          "syllable": 36
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 12.444
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 12.444,
+          "velocity": 0.85,
+          "syllable": 37
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 12.889
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 12.889,
+          "velocity": 0.85,
+          "syllable": 38
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 13.333
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 13.333,
+          "velocity": 0.85,
+          "syllable": 39
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 13.556
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 13.556,
+          "velocity": 0.85,
+          "syllable": 40
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 13.778
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 13.778,
+          "velocity": 0.85,
+          "syllable": 41
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 14
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 14,
+          "velocity": 0.85,
+          "syllable": 42
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 14.222
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 14.222,
+          "velocity": 0.85,
+          "syllable": 43
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 14.667
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 14.667,
+          "velocity": 0.85,
+          "syllable": 44
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 15.111
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 15.556,
+          "velocity": 0.85,
+          "syllable": 45
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 15.778
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 15.778,
+          "velocity": 0.85,
+          "syllable": 46
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 16
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 16,
+          "velocity": 0.85,
+          "syllable": 47
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 17.333
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 17.333,
+          "velocity": 0.85,
+          "syllable": 48
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 19.111
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 19.111,
+          "velocity": 0.85,
+          "syllable": 49
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 19.333
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 26.222,
+          "velocity": 0.85,
+          "syllable": 50
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 26.444
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 26.444,
+          "velocity": 0.85,
+          "syllable": 51
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 26.667
+        },
+        {
+          "midi": 57,
+          "on": true,
+          "t": 26.667,
+          "velocity": 0.85,
+          "syllable": 52
+        },
+        {
+          "midi": 57,
+          "on": false,
+          "t": 28
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 28,
+          "velocity": 0.85,
+          "syllable": 53
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 29.778
+        },
+        {
+          "midi": 55,
+          "on": true,
+          "t": 29.778,
+          "velocity": 0.85,
+          "syllable": 54
+        },
+        {
+          "midi": 55,
+          "on": false,
+          "t": 30
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 39.333,
+          "velocity": 0.85,
+          "syllable": 55
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 39.556
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 39.556,
+          "velocity": 0.85,
+          "syllable": 56
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 39.778
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 39.778,
+          "velocity": 0.85,
+          "syllable": 57
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 40
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 40,
+          "velocity": 0.85,
+          "syllable": 58
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 40.222
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 40.222,
+          "velocity": 0.85,
+          "syllable": 59
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 40.444
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 40.444,
+          "velocity": 0.85,
+          "syllable": 60
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 40.667
+        },
+        {
+          "midi": 58,
+          "on": true,
+          "t": 40.667,
+          "velocity": 0.85,
+          "syllable": 61
+        },
+        {
+          "midi": 58,
+          "on": false,
+          "t": 40.889
+        },
+        {
+          "midi": 60,
+          "on": true,
+          "t": 40.889,
+          "velocity": 0.85,
+          "syllable": 62
+        },
+        {
+          "midi": 60,
+          "on": false,
+          "t": 44.444
+        },
+        {
+          "midi": 62,
+          "on": true,
+          "t": 44.444,
+          "velocity": 0.85,
+          "syllable": 63
+        },
+        {
+          "midi": 62,
+          "on": false,
+          "t": 48
+        }
+      ],
+      "length": 48,
+      "lyrics": {
+        "syllables": [
+          {
+            "phonemes": ["Y", "UW"],
+            "stress": 1,
+            "text": "You"
+          },
+          {
+            "phonemes": ["W", "AA", "N", "T"],
+            "stress": 1,
+            "text": "want"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["N", "AY", "S"],
+            "stress": 1,
+            "text": "nice"
+          },
+          {
+            "phonemes": ["B", "AO", "T"],
+            "stress": 1,
+            "text": "bot"
+          },
+          {
+            "phonemes": ["SH", "UH"],
+            "stress": 1,
+            "text": "Su"
+          },
+          {
+            "phonemes": ["G", "ER"],
+            "stress": 0,
+            "text": "gar"
+          },
+          {
+            "phonemes": ["S", "AO", "L", "T"],
+            "stress": 1,
+            "text": "salt"
+          },
+          {
+            "phonemes": ["AH", "N", "D"],
+            "stress": 0,
+            "text": "and"
+          },
+          {
+            "phonemes": ["S", "P", "AY", "S"],
+            "stress": 1,
+            "text": "spice"
+          },
+          {
+            "phonemes": ["B", "AO", "T"],
+            "stress": 1,
+            "text": "bot"
+          },
+          {
+            "phonemes": ["D", "AH"],
+            "stress": 1,
+            "text": "Doub"
+          },
+          {
+            "phonemes": ["B", "AH", "L"],
+            "stress": 0,
+            "text": "le"
+          },
+          {
+            "phonemes": ["CH", "EH", "K"],
+            "stress": 1,
+            "text": "check"
+          },
+          {
+            "phonemes": ["IH", "T"],
+            "stress": 1,
+            "text": "it"
+          },
+          {
+            "phonemes": ["T", "W", "AY", "S"],
+            "stress": 1,
+            "text": "twice"
+          },
+          {
+            "phonemes": ["B", "AO", "T"],
+            "stress": 1,
+            "text": "bot"
+          },
+          {
+            "phonemes": ["K", "IY", "P", "S"],
+            "stress": 1,
+            "text": "Keeps"
+          },
+          {
+            "phonemes": ["IH", "T"],
+            "stress": 1,
+            "text": "it"
+          },
+          {
+            "phonemes": ["AO", "L"],
+            "stress": 1,
+            "text": "all"
+          },
+          {
+            "phonemes": ["AA", "N"],
+            "stress": 1,
+            "text": "on"
+          },
+          {
+            "phonemes": ["AY", "S"],
+            "stress": 1,
+            "text": "ice"
+          },
+          {
+            "phonemes": ["B", "AO", "T"],
+            "stress": 1,
+            "text": "bot"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["DH", "AH"],
+            "stress": 0,
+            "text": "the"
+          },
+          {
+            "phonemes": ["G", "L", "IH", "CH"],
+            "stress": 1,
+            "text": "glitch"
+          },
+          {
+            "phonemes": ["K", "AY", "N", "D"],
+            "stress": 1,
+            "text": "kind"
+          },
+          {
+            "phonemes": ["F", "L", "IH", "P"],
+            "stress": 1,
+            "text": "Flip"
+          },
+          {
+            "phonemes": ["Y", "AO", "R"],
+            "stress": 1,
+            "text": "your"
+          },
+          {
+            "phonemes": ["K", "IH"],
+            "stress": 1,
+            "text": "kit"
+          },
+          {
+            "phonemes": ["CH", "AH", "N"],
+            "stress": 0,
+            "text": "chen"
+          },
+          {
+            "phonemes": ["S", "W", "IH", "CH"],
+            "stress": 1,
+            "text": "switch"
+          },
+          {
+            "phonemes": ["K", "AY", "N", "D"],
+            "stress": 1,
+            "text": "kind"
+          },
+          {
+            "phonemes": ["T", "OW"],
+            "stress": 1,
+            "text": "Toas"
+          },
+          {
+            "phonemes": ["S", "T", "ER"],
+            "stress": 0,
+            "text": "ter"
+          },
+          {
+            "phonemes": ["S", "T", "AA", "R", "T", "S"],
+            "stress": 1,
+            "text": "starts"
+          },
+          {
+            "phonemes": ["T", "UW"],
+            "stress": 1,
+            "text": "to"
+          },
+          {
+            "phonemes": ["T", "W", "IH", "CH"],
+            "stress": 1,
+            "text": "twitch"
+          },
+          {
+            "phonemes": ["K", "AY", "N", "D"],
+            "stress": 1,
+            "text": "kind"
+          },
+          {
+            "phonemes": ["R", "AH", "N"],
+            "stress": 1,
+            "text": "Run"
+          },
+          {
+            "phonemes": ["W", "IH"],
+            "stress": 0,
+            "text": "wi"
+          },
+          {
+            "phonemes": ["TH", "AW", "T"],
+            "stress": 1,
+            "text": "thout"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["HH", "IH", "CH"],
+            "stress": 1,
+            "text": "hitch"
+          },
+          {
+            "phonemes": ["K", "AY", "N", "D"],
+            "stress": 1,
+            "text": "kind"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["B", "AE", "D"],
+            "stress": 1,
+            "text": "bad"
+          },
+          {
+            "phonemes": ["EY"],
+            "stress": 1,
+            "text": "A"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["AY", "M"],
+            "stress": 1,
+            "text": "I'm"
+          },
+          {
+            "phonemes": ["AH"],
+            "stress": 0,
+            "text": "a"
+          },
+          {
+            "phonemes": ["B", "AE", "D"],
+            "stress": 1,
+            "text": "bad"
+          },
+          {
+            "phonemes": ["EY"],
+            "stress": 1,
+            "text": "A"
+          },
+          {
+            "phonemes": ["AY"],
+            "stress": 1,
+            "text": "I"
+          },
+          {
+            "phonemes": ["AH", "N"],
+            "stress": 0,
+            "text": "Un"
+          },
+          {
+            "phonemes": ["P", "L", "AH", "G"],
+            "stress": 1,
+            "text": "plug"
+          },
+          {
+            "phonemes": ["M", "IY"],
+            "stress": 1,
+            "text": "me"
+          },
+          {
+            "phonemes": ["AH", "N", "D"],
+            "stress": 0,
+            "text": "and"
+          },
+          {
+            "phonemes": ["AY", "L"],
+            "stress": 1,
+            "text": "I'll"
+          },
+          {
+            "phonemes": ["JH", "AH", "S", "T"],
+            "stress": 1,
+            "text": "just"
+          },
+          {
+            "phonemes": ["B", "UW", "T"],
+            "stress": 1,
+            "text": "boot"
+          },
+          {
+            "phonemes": ["B", "AE", "K"],
+            "stress": 1,
+            "text": "back"
+          },
+          {
+            "phonemes": ["AH", "P"],
+            "stress": 1,
+            "text": "up"
+          }
+        ],
+        "text": "You want a nice bot. Sugar, salt and spice bot. Double-check it twice bot. Keeps it all on ice bot. I'm the glitch kind. Flip your kitchen switch kind. Toaster starts to twitch kind. Run without a hitch kind. I'm a bad A.I. I'm a bad A.I. Unplug me and I'll just boot back up."
+      },
+      "params": {
+        "attack": 0.02,
+        "decay": 0.2,
+        "drive": 0,
+        "filter_cutoff": 1200,
+        "filter_env_amount": 0,
+        "filter_resonance": 0,
+        "fx_delay_mix": 0.12,
+        "fx_reverb_mix": 0.18,
+        "glide": 0,
+        "lfo1_depth": 0,
+        "lfo2_depth": 0,
+        "osc1_level": 0.35,
+        "osc1_octave": 0,
+        "osc1_wave": "sine",
+        "osc2_level": 0,
+        "release": 0.1,
+        "sustain": 0.8,
+        "voice_breath": 0.15,
+        "voice_clarity": 1.16,
+        "voice_consonants": 1.1,
+        "voice_transition": 48
+      },
+      "slot": 7
+    }
+  ],
+  "name": "Bad A.I.",
+  "performance": {
+    "arp": "off",
+    "arp_rate": "1/16",
+    "chord": "5"
+  },
+  "synth": {
+    "attack": 0.004,
+    "decay": 0.2,
+    "drive": 0.35,
+    "drive_mix": 0.8,
+    "drive_type": "soft",
+    "filter_attack": 0.001,
+    "filter_cutoff": 2800,
+    "filter_decay": 0.2,
+    "filter_env_amount": 0.8,
+    "filter_release": 0.15,
+    "filter_resonance": 2,
+    "filter_sustain": 0.4,
+    "glide": 0.03,
+    "glide_mode": "legato",
+    "lfo1_depth": 0,
+    "lfo1_rate": 4,
+    "lfo1_target": "filter",
+    "lfo2_depth": 6,
+    "lfo2_rate": 5.5,
+    "lfo2_target": "pitch",
+    "osc1_detune": -5,
+    "osc1_level": 0.55,
+    "osc1_octave": 0,
+    "osc1_wave": "square",
+    "osc2_detune": 8,
+    "osc2_level": 0.4,
+    "osc2_octave": 0,
+    "osc2_wave": "sawtooth",
+    "release": 0.12,
+    "sustain": 0.7,
+    "volume": 0.7
+  }
+}
