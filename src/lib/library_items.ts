@@ -996,6 +996,48 @@ export const LOOP_SPECS: LoopSpec[] = [
   {
     genre: 'Pop',
     instrument: 'Strings',
+    name: 'Singing Cello Study',
+    score: 'D3~ - - - E3~ - - - F3~ - - - G3 - - .',
+    sound: 'Singing Cello'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Viola Shimmer Study',
+    score: 'A3 - - - - - - - - - - - - - - .',
+    sound: 'Viola Shimmer'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Violin Flutter Study',
+    score: 'E5 - - - - - - - - - - - - - - .',
+    sound: 'Violin Flutter'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Short Bow Study',
+    score: 'D5 - . . D5 - . . D5 - . . D5 - . .',
+    sound: 'Short Bow'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Pizzicato Cello Study',
+    score: 'C3 - . . C3 - . . C3 - . . C3 - . .',
+    sound: 'Pizzicato Cello'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
+    name: 'Walking Bass Study',
+    score: 'G2 - . . A2 - . . B2 - . . C3 - . .',
+    sound: 'Walking Bass'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Strings',
     name: 'Solo Violin Bow',
     score: 'A4 - - - - - . . A4 - - . A4 - - .',
     sound: 'Solo Violin'

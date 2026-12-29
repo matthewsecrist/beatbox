@@ -16,11 +16,14 @@ export const HELP = {
     'How quickly a note gets loud. Short is instant, like hitting a drum; long fades in slowly, like a violin swelling up.',
   automation:
     "Lets a setting change by itself while the song plays. Add a lane, then press + in a section and type where the setting starts and where it ends up: it slides smoothly from one to the other over that section, like turning a knob during a build-up. Sections without a value keep the song's own setting. It only moves when the song (or one section) plays, not a pad or the drums on their own.",
+  bow_articulation:
+    'Bowed strings only. Sustain follows the key. Legato carries bow contact over overlapping notes on this pad. Tremolo repeats the stroke. Staccato cuts it short. Pizzicato plucks the same body using Brightness and Ring time. Select before playing.',
   bow_body:
     'Violin has the brightest resonance. Viola, cello and double bass resonate progressively lower. The keyboard pitch stays the same.',
   bow_noise: 'Blend in the scrape of bow hair on the string.',
   bow_position: 'Move away from the bridge for a rounder tone.',
   bow_pressure: 'Press harder for a faster, brighter attack.',
+  bow_rate: 'Bow strokes per second, independent of song tempo.',
   bow_speed: 'Draw the bow faster to put more energy into the string.',
   bow_vibrato: 'Add a gentle pitch wobble up to 40 cents.',
   chord:

@@ -481,6 +481,8 @@ interface FilterEnv {
 interface Voice {
   amp: GainNode
   attack: number
+  bowBody?: SynthParams['bow_body'] | undefined
+  bowOff: number
   cleanup(): void
   connections: Map<
     string,
@@ -967,6 +969,7 @@ export function createSynth(
   function release(key: VoiceKey, time: number | undefined, at: number) {
     const v = voices.get(key)
     if (!v || !ctx) return
+    v.bowOff = at
     voices.delete(key)
     time ??= v.own ? v.release : params.release
     const t = Math.max(at, ctx.currentTime)
@@ -1029,8 +1032,26 @@ export function createSynth(
       if (!bus) return
     }
     if (bus) bus.users++
+    // Scheduled note-offs leave voices in alive until their release ends.
+    // Exclude simultaneous chord tones and release tails from bow contact.
+    let connected = false
+    if (p.sound_mode === 'bow' && p.bow_articulation === 'legato') {
+      for (const voice of alive) {
+        if (
+          voice.bowBody === p.bow_body &&
+          source(voice.key) === source(key) &&
+          t - voice.t0 >= CHORD &&
+          voice.bowOff > t
+        ) {
+          connected = true
+          break
+        }
+      }
+    }
     const pluck =
-      p.sound_mode !== 'synth' ? createPluck(ctx, t, p.sound_mode === 'bow' ? p : undefined) : null
+      p.sound_mode !== 'synth'
+        ? createPluck(ctx, t, p.sound_mode === 'bow' ? p : undefined, connected)
+        : null
     if (voices.has(key)) release(key, undefined, t)
     const oldest = voices.keys().next()
     if (voices.size >= MAX_VOICES && !oldest.done) release(oldest.value, 0.01, ctx.currentTime)
@@ -1105,7 +1126,11 @@ export function createSynth(
     trem.gain.value = tremLevel(p)
 
     // Velocity scales the envelope's peak, so a softer note is quieter all through.
-    const { attack, decay, sustain } = p
+    const { decay, sustain } = p
+    const short =
+      p.sound_mode === 'bow' &&
+      (p.bow_articulation === 'pizzicato' || p.bow_articulation === 'staccato')
+    const attack = connected || short ? Math.min(0.006, p.attack) : p.attack
     const peak = HEADROOM * velocity
     amp.gain.setValueAtTime(0, t)
     amp.gain.linearRampToValueAtTime(peak, t + attack)
@@ -1167,6 +1192,8 @@ export function createSynth(
     const v: Voice = {
       amp,
       attack,
+      bowBody: p.sound_mode === 'bow' && !short ? p.bow_body : undefined,
+      bowOff: Infinity,
       cleanup,
       connections: new Map(),
       decay,

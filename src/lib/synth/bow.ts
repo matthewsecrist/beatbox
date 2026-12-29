@@ -1,3 +1,4 @@
+import type { SynthParams } from '../types.js'
 export const bodies = {
   bass: [95, 260],
   cello: [175, 520],
@@ -52,6 +53,9 @@ export class Bow {
     if (this.head === this.line.length) this.head = 0
     return this.body(x)
   }
+  setContact(value: number): void {
+    this.contact = value
+  }
 }
 
 function resonance(rate: number, hz: number) {
@@ -70,15 +74,35 @@ function resonance(rate: number, hz: number) {
 }
 
 export const DEFAULT_BOW = {
+  bow_articulation: 'sustained',
   bow_body: 'cello',
   bow_noise: 0.1,
   bow_position: 0.35,
   bow_pressure: 0.55,
+  bow_rate: 7,
   bow_speed: 0.65,
   bow_vibrato: 0.2
 } as const
-export type BowSettings = { [K in keyof typeof DEFAULT_BOW]: K extends 'bow_body' ? Body : number }
+export type BowSettings = Pick<SynthParams, keyof typeof DEFAULT_BOW>
 export function bowSettings(p: BowSettings): BowSettings {
-  const { bow_body, bow_noise, bow_position, bow_pressure, bow_speed, bow_vibrato } = p
-  return { bow_body, bow_noise, bow_position, bow_pressure, bow_speed, bow_vibrato }
+  const {
+    bow_articulation,
+    bow_body,
+    bow_noise,
+    bow_position,
+    bow_pressure,
+    bow_rate,
+    bow_speed,
+    bow_vibrato
+  } = p
+  return {
+    bow_articulation,
+    bow_body,
+    bow_noise,
+    bow_position,
+    bow_pressure,
+    bow_rate,
+    bow_speed,
+    bow_vibrato
+  }
 }

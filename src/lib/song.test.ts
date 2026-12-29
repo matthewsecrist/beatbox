@@ -848,3 +848,18 @@ test('shared song and preset keep independent drift on keyboard and pad', () => 
   store.undo()
   expect(store.loops[2]?.params.unison_drift).toBeUndefined()
 })
+
+test('bow articulation on a pad survives sharing, undo and redo', () => {
+  const store = new SongStore(song, vi.fn())
+  store.setParam('sound_mode', 'bow', 2)
+  store.setParam('bow_articulation', 'tremolo', 2)
+  const doc = store.toSongDoc()
+  expect(new SongStore(doc, vi.fn()).toSongDoc().loops[0]?.params).toMatchObject({
+    bow_articulation: 'tremolo',
+    sound_mode: 'bow'
+  })
+  store.undo()
+  expect(store.toSongDoc().loops[0]?.params?.bow_articulation).not.toBe('tremolo')
+  store.redo()
+  expect(store.toSongDoc().loops[0]?.params?.bow_articulation).toBe('tremolo')
+})

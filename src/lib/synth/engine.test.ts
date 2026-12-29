@@ -1434,3 +1434,39 @@ test('bowed voices share the live limit and release on close', async () => {
   }
   expect(synth.voiceCounts().alive).toBe(0)
 })
+
+test('legato connects only overlaps on the same source, excluding chords and releases', async () => {
+  const { ctx, Worklet } = fakeAudio()
+  const connected: boolean[] = []
+  class Capture extends Worklet {
+    constructor(
+      context: BaseAudioContext,
+      name: string,
+      options: { processorOptions: { connected: boolean } }
+    ) {
+      super(context, name)
+      connected.push(options.processorOptions.connected)
+    }
+  }
+  vi.stubGlobal('AudioWorkletNode', Capture)
+  const synth = createSynth({ bow_articulation: 'legato', sound_mode: 'bow' }, () => ctx)
+  try {
+    await synth.ready()
+    synth.noteOn(60, 0, 'pad0:60')
+    synth.noteOff('pad0:60', 1)
+    synth.noteOn(64, 0, 'pad0:64')
+    synth.noteOff('pad0:64', 0.4)
+    synth.noteOn(62, 0.5, 'pad1:62')
+    synth.noteOn(67, 0.6, 'pad0:67')
+    synth.noteOff('pad0:67', 0.9)
+    synth.setTempo(140)
+    synth.noteOn(69, 1, 'pad0:69')
+    expect(connected).toEqual([false, false, false, true, false])
+    synth.cancelPending(() => true)
+    synth.allNotesOff()
+    expect(synth.voiceCounts().held).toBe(0)
+  } finally {
+    synth.close()
+    vi.unstubAllGlobals()
+  }
+})

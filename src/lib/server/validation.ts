@@ -26,10 +26,14 @@ const pan = z.number().min(-1).max(1).exactOptional()
 // Synth params the app knows about; anything else sent by a client is dropped.
 const params = z.object({
   attack: z.number().exactOptional(),
+  bow_articulation: z
+    .enum(['sustained', 'legato', 'tremolo', 'staccato', 'pizzicato'])
+    .exactOptional(),
   bow_body: z.enum(['bass', 'cello', 'viola', 'violin']).exactOptional(),
   bow_noise: z.number().min(0).max(1).exactOptional(),
   bow_position: z.number().min(0).max(1).exactOptional(),
   bow_pressure: z.number().min(0).max(1).exactOptional(),
+  bow_rate: z.number().min(2).max(14).exactOptional(),
   bow_speed: z.number().min(0).max(1).exactOptional(),
   bow_vibrato: z.number().min(0).max(1).exactOptional(),
   decay: z.number().exactOptional(),

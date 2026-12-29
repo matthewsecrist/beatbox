@@ -327,10 +327,12 @@ export type StepLocks = Pick<DrumStep, 'decay' | 'tune'>
 export interface SynthParams
   extends EnvelopeSettings, TableSettings, VocoderSettings, VoiceSettings {
   attack: number
+  bow_articulation: 'legato' | 'pizzicato' | 'staccato' | 'sustained' | 'tremolo'
   bow_body: 'bass' | 'cello' | 'viola' | 'violin'
   bow_noise: number
   bow_position: number
   bow_pressure: number
+  bow_rate: number
   bow_speed: number
   bow_vibrato: number
   decay: number

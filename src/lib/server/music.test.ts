@@ -134,6 +134,9 @@ test('invalid string source settings are rejected for presets, keyboard and pads
   for (const params of [
     { sound_mode: 'guitar' },
     { sound_mode: 1 },
+    { bow_rate: 15 },
+    { bow_rate: 1 },
+    { bow_articulation: 'strum' },
     { bow_body: 'guitar' },
     { bow_noise: 1.1 },
     { bow_position: -1 },
@@ -429,10 +432,12 @@ test('songs preserve pad start bars and reject invalid pad keys and bar values b
 
 test('bowed strings round trip on keys, pads and presets', async () => {
   const params = {
+    bow_articulation: 'tremolo',
     bow_body: 'viola',
     bow_noise: 0.2,
     bow_position: 0.35,
     bow_pressure: 0.41,
+    bow_rate: 7,
     bow_speed: 0.77,
     bow_vibrato: 0.23,
     sound_mode: 'bow'
