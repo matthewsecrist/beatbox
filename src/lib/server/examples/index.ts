@@ -3,6 +3,7 @@ import type { Example, ExampleSummary } from '../../types.js'
 import { songSchema } from '../validation.js'
 import aboveTheRidge from './above_the_ridge.json' with { type: 'json' }
 import acidHouse from './acid_house.json' with { type: 'json' }
+import badAi from './bad_ai.json' with { type: 'json' }
 import lofi from './lofi.json' with { type: 'json' }
 import midnightArcade from './midnight_arcade.json' with { type: 'json' }
 import neonRelay from './neon_relay.json' with { type: 'json' }
@@ -22,7 +23,8 @@ const SOURCES: [slug: string, song: unknown][] = [
   ['trap', trap],
   ['lofi', lofi],
   ['trance', trance],
-  ['waltz', waltz]
+  ['waltz', waltz],
+  ['bad-ai', badAi]
 ]
 
 // Checked like a song a client sends, so a bad edit to the JSON fails at startup.

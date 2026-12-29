@@ -147,3 +147,16 @@ test('Above the Ridge cues every string part at the next written bar', () => {
     ).toBeLessThanOrEqual(10)
   }
 })
+
+test('every note on Bad A.I.’s vocal pads sings a syllable', () => {
+  const example = getExample('bad-ai')
+  const vocals = example?.loops.filter((loop) => loop.lyrics) ?? []
+  expect(vocals.map((loop) => loop.slot)).toStrictEqual([4, 5, 7])
+  for (const { events, lyrics, slot } of vocals) {
+    expect(
+      events.filter((e) => e.on).map((e) => e.syllable),
+      `pad ${slot + 1}`
+    ).toStrictEqual(lyrics?.syllables.map((_, i) => i))
+    expect(example?.arrangement.some((s) => s.pads.includes(slot))).toBe(true)
+  }
+})
