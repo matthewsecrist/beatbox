@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 
 import type { SongDoc } from './types.js'
 
-import { keepPendingSong, takePendingSong } from './pending_song.js'
+import { draftKey, dropDraft, keepDraft, loadDraft } from './drafts.js'
 
 // An in-memory stand-in for localStorage; `full` makes writes throw like a full
 // (or private-mode) browser store.
@@ -45,31 +45,38 @@ const song: SongDoc = {
   synth: { filter_cutoff: 800 }
 }
 
-const HOUR = 60 * 60 * 1000
-
-test('a kept song is taken back once', () => {
+test('a draft stays until it is dropped', () => {
   const storage = new FakeStorage()
 
-  expect(keepPendingSong({ name: 'Jam', song }, storage, 0)).toBe(true)
-  expect(takePendingSong(storage, HOUR)).toStrictEqual({ name: 'Jam', song })
-  expect(takePendingSong(storage, HOUR)).toBe(null)
+  expect(keepDraft('new', { name: 'Jam', song }, storage)).toBe(true)
+  expect(loadDraft('new', storage)).toStrictEqual({ name: 'Jam', song })
+  expect(loadDraft('new', storage)).toStrictEqual({ name: 'Jam', song })
+
+  dropDraft('new', storage)
+  expect(loadDraft('new', storage)).toBe(null)
 })
 
-test('a song kept more than a day ago is dropped', () => {
+test('each song has its own draft', () => {
   const storage = new FakeStorage()
-  keepPendingSong({ name: 'Jam', song }, storage, 0)
+  const keys = [
+    draftKey(null, null),
+    draftKey(null, { slug: 'trance' }),
+    draftKey({ id: 'a' }, null),
+    // An example saved as the user's own copy is that song from then on.
+    draftKey({ id: 'b' }, { slug: 'trance' })
+  ]
+  for (const key of keys) keepDraft(key, { name: key, song }, storage)
 
-  expect(takePendingSong(storage, 25 * HOUR)).toBe(null)
-  expect(storage.length).toBe(0)
+  expect(storage.length).toBe(4)
+  for (const key of keys) expect(loadDraft(key, storage)?.name).toBe(key)
 })
 
-test('nothing kept, or something unreadable, gives null', () => {
+test('something unreadable gives null', () => {
   const storage = new FakeStorage()
-  expect(takePendingSong(storage)).toBe(null)
 
-  for (const junk of ['not json', '[]', '{"name":"x","keptAt":0}', 'null']) {
-    storage.setItem('beatbox:pending-song', junk)
-    expect(takePendingSong(storage, 0), junk).toBe(null)
+  for (const junk of ['not json', '[]', '{"name":"x"}', '{"name":"x","song":{}}', 'null']) {
+    storage.setItem('beatbox:draft:new', junk)
+    expect(loadDraft('new', storage), junk).toBe(null)
   }
 })
 
@@ -77,5 +84,5 @@ test('keeping reports failure when the browser refuses', () => {
   const storage = new FakeStorage()
   storage.full = true
 
-  expect(keepPendingSong({ name: 'Jam', song }, storage)).toBe(false)
+  expect(keepDraft('new', { name: 'Jam', song }, storage)).toBe(false)
 })

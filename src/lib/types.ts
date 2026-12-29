@@ -480,6 +480,18 @@ export type SavePresetReply =
 export type SaveSongReply = { error: string } | { song: PresetSummary; songs: PresetSummary[] }
 
 // What both song pages load.
+// What the "You have unsaved changes" dialog says, and does if you go ahead.
+export interface UnsavedPrompt {
+  // The button that goes ahead without saving.
+  action: string
+  // Going ahead loses the changes for good (no draft is kept).
+  loses: boolean
+  message: string
+  proceed: () => void
+  // The button that saves first; null when saving isn't a way out.
+  saveAction: null | string
+}
+
 export interface WorkspaceData {
   // The example this page opened, if any (`song` is then null).
   example: Example | null
