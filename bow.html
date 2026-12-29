@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Bow study</title>
+  <style>
+    body {
+      font: 18px system-ui;
+      background: #14202b;
+      color: white;
+      max-width: 34em;
+      margin: 10vh auto;
+    }
+    label {
+      display: block;
+      margin: 1em;
+    }
+    button,
+    select {
+      font: inherit;
+      padding: 0.5em;
+    }
+  </style>
+  <h1>Bow study</h1>
+  <label
+    >Body
+    <select id="body">
+      <option>cello</option>
+      <option>violin</option>
+    </select></label
+  >
+  <label>Pressure <input type="range" value="55" /></label>
+  <label>Speed <input type="range" value="65" /></label>
+  <label>Position <input type="range" value="35" /></label>
+  <button id="play">Draw bow</button>
+  <button id="reference">Compare Strings</button>
+  <p id="result"></p>
+  <script type="module">
+    import { Bow } from './src/lib/synth/bow.ts'
+    import { createSynth } from './src/lib/synth/engine.ts'
+    import { FACTORY_PRESETS } from './src/lib/synth/factory_presets.ts'
+    let ctx
+    async function play(reference) {
+      ctx ??= new AudioContext()
+      await ctx.resume()
+      const body = document.querySelector('select').value
+      const midi = body === 'cello' ? 48 : 69
+      const rate = ctx.sampleRate
+      const offline = new OfflineAudioContext(1, rate * 3, rate)
+      const p = [...document.querySelectorAll('input')].map((x) => x.value / 100)
+      const start = performance.now()
+      let buffer
+      if (reference) {
+        const synth = createSynth(
+          FACTORY_PRESETS.find((x) => x.name === 'Strings').params,
+          () => offline
+        )
+        synth.noteOn(midi, 0)
+        synth.noteOff(midi, 2)
+        buffer = await offline.startRendering()
+        synth.close()
+      } else {
+        const bow = new Bow(rate, body)
+        buffer = ctx.createBuffer(1, rate * 3, rate)
+        const data = buffer.getChannelData(0)
+        for (let i = 0; i < rate * 2.25; i++)
+          data[i] =
+            0.22 *
+            bow.sample(440 * 2 ** ((midi - 69) / 12), ...p, 0.1) *
+            Math.min(1, 9 - (4 * i) / rate)
+      }
+      document.querySelector('#result').textContent =
+        'Rendered in ' + (performance.now() - start).toFixed(1) + ' ms'
+      const src = ctx.createBufferSource()
+      src.buffer = buffer
+      src.connect(ctx.destination)
+      src.start()
+    }
+    document.querySelector('#play').onclick = () => play(false)
+    document.querySelector('#reference').onclick = () => play(true)
+  </script>
+</html>
