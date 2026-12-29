@@ -100,7 +100,7 @@ test('Above the Ridge keeps its string sections and balanced note events when op
   if (!song) throw new Error('Missing Above the Ridge')
   const loops = new SongStore(song).toSongDoc().loops
   expect(new Set(loops.map((l) => l.params?.bow_articulation))).toEqual(
-    new Set(['legato', 'staccato', 'sustained', 'tremolo', 'pizzicato'])
+    new Set(['legato', 'pizzicato', 'staccato', 'sustained', 'tremolo'])
   )
   for (const loop of loops) {
     expect(loop.params?.sound_mode).toBe('bow')
