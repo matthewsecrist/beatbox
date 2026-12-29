@@ -1,6 +1,7 @@
 import type { Example, ExampleSummary } from '../../types.js'
 
 import { songSchema } from '../validation.js'
+import aboveTheRidge from './above_the_ridge.json' with { type: 'json' }
 import acidHouse from './acid_house.json' with { type: 'json' }
 import lofi from './lofi.json' with { type: 'json' }
 import midnightArcade from './midnight_arcade.json' with { type: 'json' }
@@ -16,6 +17,7 @@ import waltz from './waltz.json' with { type: 'json' }
 const SOURCES: [slug: string, song: unknown][] = [
   ['midnight-arcade', midnightArcade],
   ['neon-relay', neonRelay],
+  ['above-the-ridge', aboveTheRidge],
   ['acid-house', acidHouse],
   ['trap', trap],
   ['lofi', lofi],

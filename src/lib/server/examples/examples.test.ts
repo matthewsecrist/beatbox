@@ -94,3 +94,23 @@ test('Neon Relay gives the chorus room for a single slow two-note melody', () =>
     expect(section.bars).toBe(8)
   }
 })
+
+test('Above the Ridge keeps its string sections and balanced note events when opened', () => {
+  const song = getExample('above-the-ridge')
+  if (!song) throw new Error('Missing Above the Ridge')
+  const loops = new SongStore(song).toSongDoc().loops
+  expect(new Set(loops.map((l) => l.params?.bow_articulation))).toEqual(
+    new Set(['legato', 'staccato', 'sustained', 'tremolo', 'pizzicato'])
+  )
+  for (const loop of loops) {
+    expect(loop.params?.sound_mode).toBe('bow')
+    const held = new Set<number>()
+    for (const event of loop.events) {
+      expect(held.has(event.midi)).toBe(!event.on)
+      if (event.on) held.add(event.midi)
+      else held.delete(event.midi)
+      expect(event.t).toBeLessThanOrEqual(loop.length)
+    }
+    expect(held.size).toBe(0)
+  }
+})
