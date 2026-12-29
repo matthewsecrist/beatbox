@@ -327,6 +327,12 @@ export type StepLocks = Pick<DrumStep, 'decay' | 'tune'>
 export interface SynthParams
   extends EnvelopeSettings, TableSettings, VocoderSettings, VoiceSettings {
   attack: number
+  bow_body: 'bass' | 'cello' | 'viola' | 'violin'
+  bow_noise: number
+  bow_position: number
+  bow_pressure: number
+  bow_speed: number
+  bow_vibrato: number
   decay: number
   // Distortion before the filter, 0-1; 0 = clean. `drive_mix` blends the clean
   // sound back in (1 = all driven).
@@ -402,7 +408,7 @@ export interface SynthParams
   pluck_decay: number
   release: number
   routes: Route[]
-  sound_mode: 'pluck' | 'synth'
+  sound_mode: 'bow' | 'pluck' | 'synth'
   // A sine one octave below osc 1 (following its pitch and detune), 0-1; 0 = off.
   sub_level: number
   sustain: number

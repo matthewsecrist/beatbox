@@ -1,3 +1,4 @@
+import { bowSettings, type BowSettings } from './bow.js'
 import workletUrl from './pluck_worklet.ts?worker&url'
 
 const preparations = new WeakMap<BaseAudioContext, Promise<void>>()
@@ -11,16 +12,17 @@ export interface PluckSource {
   node: AudioWorkletNode
   onended: (() => void) | null
   stop(at: number): void
+  updateBow?(p: BowSettings): void
 }
 
-export function createPluck(ctx: BaseAudioContext, at: number): PluckSource {
+export function createPluck(ctx: BaseAudioContext, at: number, bow?: BowSettings): PluckSource {
   if (!prepared.has(ctx))
     throw new Error('Synth is not ready: await synth.ready() before playing notes')
   const node = new AudioWorkletNode(ctx, 'beatbox-plucked-string', {
     numberOfInputs: 0,
     numberOfOutputs: 1,
     outputChannelCount: [1],
-    processorOptions: { start: at }
+    processorOptions: { bow: bow && bowSettings(bow), start: at }
   })
   const param = (name: string): AudioParam => {
     const value = node.parameters.get(name)
@@ -38,6 +40,7 @@ export function createPluck(ctx: BaseAudioContext, at: number): PluckSource {
       node.port.postMessage(time)
     }
   }
+  if (bow) source.updateBow = (p) => node.port.postMessage(bowSettings(p))
   node.port.onmessage = () => source.onended?.()
   node.onprocessorerror = () => source.onended?.()
   return source

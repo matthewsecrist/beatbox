@@ -68,3 +68,17 @@ function resonance(rate: number, hz: number) {
     return y
   }
 }
+
+export const DEFAULT_BOW = {
+  bow_body: 'cello',
+  bow_noise: 0.1,
+  bow_position: 0.35,
+  bow_pressure: 0.55,
+  bow_speed: 0.65,
+  bow_vibrato: 0.2
+} as const
+export type BowSettings = { [K in keyof typeof DEFAULT_BOW]: K extends 'bow_body' ? Body : number }
+export function bowSettings(p: BowSettings): BowSettings {
+  const { bow_body, bow_noise, bow_position, bow_pressure, bow_speed, bow_vibrato } = p
+  return { bow_body, bow_noise, bow_position, bow_pressure, bow_speed, bow_vibrato }
+}

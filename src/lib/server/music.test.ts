@@ -134,6 +134,12 @@ test('invalid string source settings are rejected for presets, keyboard and pads
   for (const params of [
     { sound_mode: 'guitar' },
     { sound_mode: 1 },
+    { bow_body: 'guitar' },
+    { bow_noise: 1.1 },
+    { bow_position: -1 },
+    { bow_speed: NaN },
+    { bow_pressure: 2 },
+    { bow_vibrato: Infinity },
     { pluck_brightness: -0.01 },
     { pluck_brightness: 1.01 },
     { pluck_brightness: '0.5' },
@@ -419,4 +425,26 @@ test('songs preserve pad start bars and reject invalid pad keys and bar values b
   expect((await savedSong(song.id)).arrangement).toStrictEqual(arrangement)
   const legacy = await music.createSong(me, { arrangement: [{ bars: 4 }], name: 'Legacy' })
   expect((await savedSong(legacy.id)).arrangement[0]).not.toHaveProperty('padStarts')
+})
+
+test('bowed strings round trip on keys, pads and presets', async () => {
+  const params = {
+    bow_body: 'viola',
+    bow_noise: 0.2,
+    bow_position: 0.35,
+    bow_pressure: 0.41,
+    bow_speed: 0.77,
+    bow_vibrato: 0.23,
+    sound_mode: 'bow'
+  }
+  const preset = await music.savePreset(me, { name: 'Viola', params })
+  expect((await music.getPreset(me, preset.id))?.params).toStrictEqual(params)
+  const song = await music.createSong(me, {
+    loops: [{ ...loop, params }],
+    name: 'Bow',
+    synth: params
+  })
+  const saved = await savedSong(song.id)
+  expect(saved.synth).toStrictEqual(params)
+  expect(saved.loops[0]?.params).toStrictEqual(params)
 })

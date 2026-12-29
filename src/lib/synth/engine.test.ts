@@ -1417,3 +1417,20 @@ test('unison shares one pitch route across all tones and keeps its oversampled l
   expect(nodes.filter((n) => n.kind === 'shaper' && n.oversample === '4x')).toHaveLength(1)
   synth.close()
 })
+
+test('bowed voices share the live limit and release on close', async () => {
+  const { ctx, Worklet } = fakeAudio()
+  vi.stubGlobal('AudioWorkletNode', Worklet)
+  const synth = createSynth({ sound_mode: 'bow' }, () => ctx)
+  try {
+    await synth.ready()
+    for (let i = 0; i < 20; i++) synth.noteOn(48 + i)
+    expect(synth.voiceCounts()).toEqual({ alive: 20, extraOscillators: 0, held: 16 })
+    synth.allNotesOff()
+    expect(synth.voiceCounts().held).toBe(0)
+  } finally {
+    synth.close()
+    vi.unstubAllGlobals()
+  }
+  expect(synth.voiceCounts().alive).toBe(0)
+})

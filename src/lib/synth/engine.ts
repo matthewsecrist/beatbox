@@ -17,6 +17,7 @@ import { DAMPING, DELAY_BEATS, impulse, MAX_DELAY } from '../effects.js'
 import { lowCpu } from '../playback_quality.js'
 import { DEFAULT_VOICE } from '../vocals/characters.js'
 import { createSinger } from '../vocals/singer.js'
+import { DEFAULT_BOW } from './bow.js'
 import { DEFAULT_ENVELOPES, type EnvelopeId, type ModEnvelope, startEnvelope } from './envelopes.js'
 import { createFormants, DEFAULT_FORMANTS, type Formants } from './formants.js'
 import { activeRoutes, DEFAULT_MATRIX, routed } from './matrix.js'
@@ -30,6 +31,7 @@ import { DEFAULT_TABLES, direction } from './wavetable_dsp.js'
 
 export const DEFAULT_PARAMS: SynthParams = {
   ...DEFAULT_UNISON,
+  ...DEFAULT_BOW,
   ...DEFAULT_VOICE,
   ...DEFAULT_TABLES,
   ...DEFAULT_MATRIX,
@@ -276,7 +278,7 @@ function driveGains(
   soundMode: SynthParams['sound_mode']
 ): { dry: number; level: number; push: number; wet: number } {
   const peak =
-    soundMode === 'pluck'
+    soundMode !== 'synth'
       ? 1
       : Math.max(p.osc1_level + p.osc2_level + p.sub_level + p.noise_level, 0.01)
   const push = DRIVE_MAX ** p.drive
@@ -367,7 +369,7 @@ function createDrive(ctx: BaseAudioContext, p: SynthParams, into: AudioNode): Dr
 // oversampled limiter for sources that can exceed it, even with Drive at zero.
 function needsLimiter(p: SynthParams) {
   return (
-    p.sound_mode === 'pluck' ||
+    p.sound_mode !== 'synth' ||
     p.unison_count > 1 ||
     p.formant_mix > 0 ||
     p.noise_level > 0 ||
@@ -1027,7 +1029,8 @@ export function createSynth(
       if (!bus) return
     }
     if (bus) bus.users++
-    const pluck = p.sound_mode === 'pluck' ? createPluck(ctx, t) : null
+    const pluck =
+      p.sound_mode !== 'synth' ? createPluck(ctx, t, p.sound_mode === 'bow' ? p : undefined) : null
     if (voices.has(key)) release(key, undefined, t)
     const oldest = voices.keys().next()
     if (voices.size >= MAX_VOICES && !oldest.done) release(oldest.value, 0.01, ctx.currentTime)
@@ -1396,6 +1399,7 @@ export function createSynth(
     updateDrive(ctx, v.drive, p, t, v.pluck ? 'pluck' : 'synth')
     tuneLayers(v.layers, p, v.midi, t, true)
     if (v.pluck) {
+      v.pluck.updateBow?.(p)
       v.pluck.brightness.setTargetAtTime(p.pluck_brightness, t, 0.01)
       v.pluck.decay.setTargetAtTime(p.pluck_decay, t, 0.01)
     }

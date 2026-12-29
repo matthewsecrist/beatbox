@@ -26,18 +26,24 @@ const pan = z.number().min(-1).max(1).exactOptional()
 // Synth params the app knows about; anything else sent by a client is dropped.
 const params = z.object({
   attack: z.number().exactOptional(),
+  bow_body: z.enum(['bass', 'cello', 'viola', 'violin']).exactOptional(),
+  bow_noise: z.number().min(0).max(1).exactOptional(),
+  bow_position: z.number().min(0).max(1).exactOptional(),
+  bow_pressure: z.number().min(0).max(1).exactOptional(),
+  bow_speed: z.number().min(0).max(1).exactOptional(),
+  bow_vibrato: z.number().min(0).max(1).exactOptional(),
   decay: z.number().exactOptional(),
   drive: z.number().min(0).max(1).exactOptional(),
   drive_mix: z.number().min(0).max(1).exactOptional(),
   drive_type: z.enum(['fold', 'hard', 'soft', 'tube']).exactOptional(),
   env1_attack: z.number().min(0.001).max(4).exactOptional(),
+
   env1_decay: z.number().min(0.001).max(4).exactOptional(),
   env1_release: z.number().min(0.01).max(4).exactOptional(),
   env1_sustain: z.number().min(0).max(1).exactOptional(),
   env2_attack: z.number().min(0.001).max(4).exactOptional(),
   env2_decay: z.number().min(0.001).max(4).exactOptional(),
   env2_release: z.number().min(0.01).max(4).exactOptional(),
-
   env2_sustain: z.number().min(0).max(1).exactOptional(),
   filter_attack: z.number().exactOptional(),
   filter_cutoff: z.number().exactOptional(),
@@ -111,7 +117,7 @@ const params = z.object({
     )
     .max(MAX_ROUTES)
     .exactOptional(),
-  sound_mode: z.enum(['synth', 'pluck']).exactOptional(),
+  sound_mode: z.enum(['bow', 'synth', 'pluck']).exactOptional(),
   sub_level: z.number().min(0).max(1).exactOptional(),
   sustain: z.number().exactOptional(),
   unison_count: z.number().int().min(1).max(7).exactOptional(),

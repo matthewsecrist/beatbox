@@ -16,6 +16,13 @@ export const HELP = {
     'How quickly a note gets loud. Short is instant, like hitting a drum; long fades in slowly, like a violin swelling up.',
   automation:
     "Lets a setting change by itself while the song plays. Add a lane, then press + in a section and type where the setting starts and where it ends up: it slides smoothly from one to the other over that section, like turning a knob during a build-up. Sections without a value keep the song's own setting. It only moves when the song (or one section) plays, not a pad or the drums on their own.",
+  bow_body:
+    'Violin has the brightest resonance. Viola, cello and double bass resonate progressively lower. The keyboard pitch stays the same.',
+  bow_noise: 'Blend in the scrape of bow hair on the string.',
+  bow_position: 'Move away from the bridge for a rounder tone.',
+  bow_pressure: 'Press harder for a faster, brighter attack.',
+  bow_speed: 'Draw the bow faster to put more energy into the string.',
+  bow_vibrato: 'Add a gentle pitch wobble up to 40 cents.',
   chord:
     'Makes one key play a whole chord: several notes that sound good together, built up from the key you press. Major sounds happy and bright, Minor sad or mysterious, and 7ths jazzy. Off plays just the one note.',
   chorus_depth:
@@ -172,6 +179,8 @@ export const HELP = {
   pad_once:
     "A pad normally loops: it plays its notes over and over until you stop it. Click the arrow in a pad's corner (it turns into a 1) and the pad plays once instead, then stops by itself: right for a riser, a crash of sound or a one-off effect. In the arrangement it plays once from the start of each section it's in, and stays quiet for the rest.",
   pan: "Where this sound sits between the left and right speakers. C is the middle; turning it one way fades the other side out. Each loop pad keeps its own, so you can put a guitar on the left and keys on the right: open a pad's piano roll (the pencil) to move that pad, or close it to move the keyboard. It's part of the sound, so presets bring it along. Double-click to centre it again.",
+  panel_bow:
+    'Choose the wooden body and how the bow meets the string. Changes to the body apply to the next note.',
   panel_chorus:
     'The chorus makes a sound wider and richer by adding copies of it that drift slightly in and out of tune, like a choir instead of one singer. Switched to Flanger, it makes a swooshing, jet-plane sweep instead. Each instrument has its own send to it.',
   panel_crush:
@@ -256,7 +265,7 @@ export const HELP = {
   section_pad_start:
     "Which bar of this pad's loop to start from when it begins in this section. 1 plays from the beginning; 5 skips straight to the second half of an eight-bar loop. It wraps back to bar 1 at the end, or stops there if the pad plays once. A pad carried over from the previous section keeps its place instead: this setting doesn't restart it.",
   sound_mode:
-    'Synth uses the two oscillators, sub and noise. Plucked string starts a vibrating string that rings and fades on its own, without guitar-body or strumming effects. Each preset and loop pad keeps its own choice; switching back keeps your oscillator settings.',
+    'Bowed string sustains while held. Synth uses the two oscillators, sub and noise. Plucked string starts a vibrating string that rings and fades on its own, without guitar-body or strumming effects. Each preset and loop pad keeps its own choice; switching back keeps your oscillator settings.',
   step_accent:
     'Click a lit square to make that hit extra loud and punchy (it gets a red dot). Accents on the big beats help the rhythm stand out.',
   step_hits:
