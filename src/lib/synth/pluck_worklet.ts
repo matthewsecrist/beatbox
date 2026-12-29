@@ -12,6 +12,7 @@ declare class AudioWorkletProcessor {
 class StringProcessor extends AudioWorkletProcessor {
   static get parameterDescriptors() {
     return [
+      { defaultValue: 1, minValue: 0, maxValue: 1, name: 'gate' },
       {
         automationRate: 'a-rate',
         defaultValue: 440,
@@ -50,7 +51,6 @@ class StringProcessor extends AudioWorkletProcessor {
     this.port.onmessage = (event: MessageEvent<unknown>) => {
       if (this.bow && typeof event.data === 'object' && event.data)
         this.settings = event.data as BowSettings
-      if (typeof event.data === 'number') this.stop = Math.min(this.stop, event.data)
     }
   }
 
@@ -61,14 +61,24 @@ class StringProcessor extends AudioWorkletProcessor {
   ): boolean {
     const output = outputs[0]?.[0]
     if (!output) return true
-    if (currentTime + output.length / sampleRate <= Math.min(this.start, this.stop)) return true
+    const gate = parameters.gate
+    if (
+      gate?.length === 1 &&
+      gate[0] === 1 &&
+      currentTime + output.length / sampleRate <= Math.min(this.start, this.stop)
+    )
+      return true
     const frequency = parameters.frequency
     const detune = parameters.detune
     const brightness = parameters.brightness?.[0] ?? 0.5
     const decay = parameters.decay?.[0] ?? 2
     for (let i = 0; i < output.length; i++) {
       const t = currentTime + i / sampleRate
-      if (t >= this.stop || (t >= this.start && this.string?.silent)) {
+      if (
+        gate?.[gate.length === 1 ? 0 : i] === 0 ||
+        t >= this.stop ||
+        (t >= this.start && this.string?.silent)
+      ) {
         output.fill(0, i)
         this.port.postMessage('ended')
         return false

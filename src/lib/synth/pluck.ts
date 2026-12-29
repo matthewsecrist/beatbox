@@ -37,7 +37,7 @@ export function createPluck(ctx: BaseAudioContext, at: number, bow?: BowSettings
     node,
     onended: null,
     stop(time) {
-      node.port.postMessage(time)
+      param('gate').setValueAtTime(0, time)
     }
   }
   if (bow) source.updateBow = (p) => node.port.postMessage(bowSettings(p))
