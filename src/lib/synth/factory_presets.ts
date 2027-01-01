@@ -97,6 +97,47 @@ const choir: Omit<SynthParams, 'volume'> = {
   unison_drift: 5
 }
 
+const solo: typeof strings = {
+  ...choir,
+  attack: 0.012,
+  formant_mix: 0.82,
+  fx_chorus_mix: 0,
+  osc1_level: 0.74,
+  osc2_level: 0.32,
+  release: 0.14,
+  unison_count: 1
+}
+const section: typeof strings = {
+  ...strings,
+  attack: 0.07,
+  fx_chorus_mix: 0.1,
+  lfo1_depth: 0,
+  lfo2_depth: 3,
+  release: 0.32,
+  unison_count: 3,
+  unison_detune: 11,
+  unison_drift: 4
+}
+const scanner: typeof strings = {
+  ...strings,
+  attack: 0.008,
+  filter_cutoff: 6000,
+  filter_env_amount: 0,
+  fx_chorus_mix: 0,
+  lfo1_depth: 0.78,
+  lfo1_rate: 1,
+  lfo1_target: 'table1',
+  lfo2_depth: 0,
+  osc1_detune: 0,
+  osc1_level: 0.74,
+  osc1_mode: 'wavetable',
+  osc1_position: 0.5,
+  osc2_detune: 0,
+  osc2_level: 0.2,
+  osc2_wave: 'sine',
+  release: 0.17
+}
+
 // Built-in sounds, listed by name. Loaded over DEFAULT_PARAMS; master volume is left as-is.
 export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'> }[] = [
   {
@@ -3941,6 +3982,432 @@ export const FACTORY_PRESETS: { name: string; params: Omit<SynthParams, 'volume'
       osc2_octave: -1,
       osc2_wave: 'sine',
       release: 0.12
+    }
+  },
+  {
+    name: 'Chapel Hum',
+    params: {
+      ...choir,
+      attack: 0.62,
+      formant_a: 'Oo',
+      formant_b: 'Oh',
+      formant_mix: 0.82,
+      formant_morph: 0.15,
+      fx_reverb_mix: 0.32,
+      osc2_wave: 'triangle',
+      release: 1.7
+    }
+  },
+  {
+    name: 'Silver Choir',
+    params: {
+      ...choir,
+      attack: 0.19,
+      formant_a: 'Eh',
+      formant_b: 'Ee',
+      formant_mix: 0.72,
+      lfo2_depth: 7,
+      noise_level: 0.025,
+      release: 0.55,
+      unison_width: 1
+    }
+  },
+  {
+    name: 'Low Mass',
+    params: {
+      ...choir,
+      attack: 0.31,
+      formant_a: 'Oh',
+      formant_b: 'Ah',
+      fx_reverb_mix: 0.21,
+      osc2_level: 0.55,
+      osc2_octave: -1,
+      unison_detune: 5
+    }
+  },
+  {
+    name: 'Vowel Tide',
+    params: {
+      ...choir,
+      formant_a: 'Oo',
+      formant_b: 'Ee',
+      formant_mix: 0.91,
+      lfo1_depth: 0.92,
+      lfo1_rate: 0.37,
+      lfo1_target: 'morph',
+      unison_count: 2
+    }
+  },
+  {
+    name: 'Scat Keys',
+    params: {
+      ...solo,
+      attack: 0.009,
+      decay: 0.14,
+      formant_a: 'Eh',
+      formant_b: 'Ah',
+      routes: [{ amount: 0.85, bypass: false, source: 'env1', target: 'morph' }],
+      sustain: 0.27
+    }
+  },
+  {
+    name: 'Siren Call',
+    params: {
+      ...solo,
+      attack: 0.08,
+      formant_a: 'Ah',
+      formant_b: 'Oo',
+      fx_delay_mix: 0.17,
+      glide: 0.19,
+      lfo2_depth: 14
+    }
+  },
+  {
+    name: 'Bubble Bass',
+    params: {
+      ...solo,
+      env1_decay: 0.17,
+      formant_a: 'Oo',
+      formant_b: 'Eh',
+      pitch_env_amount: 7,
+      pitch_env_decay: 0.055,
+      routes: [{ amount: 0.88, bypass: false, source: 'env1', target: 'morph' }],
+      sub_level: 0.3
+    }
+  },
+  {
+    name: 'Jawbreaker',
+    params: {
+      ...solo,
+      drive: 0.39,
+      formant_a: 'Oh',
+      formant_b: 'Ee',
+      lfo1_depth: 1,
+      lfo1_note: '1/8',
+      lfo1_sync: true,
+      lfo1_target: 'morph',
+      sub_level: 0.24
+    }
+  },
+  {
+    name: 'Talkbox Lead',
+    params: {
+      ...solo,
+      formant_a: 'Ee',
+      formant_b: 'Ah',
+      formant_morph: 0.16,
+      fx_chorus_mix: 0.3,
+      osc2_level: 0.28,
+      osc2_octave: 1,
+      routes: [{ amount: 0.8, bypass: false, source: 'velocity', target: 'morph' }]
+    }
+  },
+  {
+    name: 'Festival Brass',
+    params: {
+      ...section,
+      attack: 0.045,
+      filter_attack: 0.08,
+      filter_env_amount: 2,
+      osc2_wave: 'square',
+      release: 0.18
+    }
+  },
+  {
+    name: 'Velvet Fifths',
+    params: {
+      ...section,
+      attack: 0.72,
+      filter_cutoff: 910,
+      osc2_wave: 'triangle',
+      release: 1.6,
+      unison_drift: 9
+    }
+  },
+  {
+    name: 'Parade Reeds',
+    params: {
+      ...section,
+      filter_cutoff: 3300,
+      lfo2_depth: 12,
+      osc1_wave: 'square',
+      osc2_level: 0.23,
+      osc2_octave: 1,
+      unison_detune: 5
+    }
+  },
+  {
+    name: 'Wide Saw',
+    params: {
+      ...section,
+      attack: 0.01,
+      filter_cutoff: 6400,
+      fx_delay_mix: 0.14,
+      unison_count: 5,
+      unison_detune: 24,
+      unison_width: 1
+    }
+  },
+  {
+    name: 'Stack Bass',
+    params: {
+      ...section,
+      attack: 0.006,
+      filter_attack: 0.01,
+      filter_cutoff: 690,
+      release: 0.09,
+      sub_level: 0.35,
+      unison_width: 0.21
+    }
+  },
+  {
+    name: 'Glass Organ',
+    params: {
+      ...section,
+      attack: 0.014,
+      fx_chorus_mix: 0.36,
+      level: 0.78,
+      osc1_wave: 'sine',
+      osc2_octave: 1,
+      osc2_wave: 'square',
+      unison_detune: 4
+    }
+  },
+  {
+    name: 'Plectrum Ensemble',
+    params: {
+      ...section,
+      attack: 0.004,
+      decay: 0.21,
+      filter_attack: 0.004,
+      filter_env_amount: 2.6,
+      sustain: 0.06,
+      unison_drift: 2
+    }
+  },
+  {
+    name: 'Slow Cinema',
+    params: {
+      ...section,
+      attack: 0.87,
+      filter_attack: 1.4,
+      fx_reverb_mix: 0.27,
+      osc2_octave: 1,
+      release: 1.9,
+      unison_width: 0.96
+    }
+  },
+  {
+    name: 'Copper Wire',
+    params: {
+      ...scanner,
+      decay: 0.19,
+      osc1_amount: 0.42,
+      osc1_bank: 'metallic',
+      osc1_warp: 'bend',
+      sustain: 0.09
+    }
+  },
+  {
+    name: 'Reef Flute',
+    params: {
+      ...scanner,
+      attack: 0.14,
+      fx_reverb_mix: 0.23,
+      lfo2_depth: 6,
+      noise_level: 0.018,
+      osc1_bank: 'hollow'
+    }
+  },
+  {
+    name: 'Oil Slick',
+    params: {
+      ...scanner,
+      filter_cutoff: 2400,
+      lfo1_note: '1/4',
+      lfo1_sync: true,
+      osc1_amount: 0.33,
+      osc1_bank: 'monster',
+      osc1_warp: 'asymmetric',
+      sub_level: 0.25
+    }
+  },
+  {
+    name: 'Sun Bleach',
+    params: {
+      ...scanner,
+      filter_cutoff: 1850,
+      fx_chorus_mix: 0.28,
+      lfo1_rate: 0.76,
+      osc1_bank: 'analog-drift',
+      osc2_wave: 'triangle'
+    }
+  },
+  {
+    name: 'Aurora Veil',
+    params: {
+      ...scanner,
+      attack: 0.65,
+      lfo2_depth: 0.7,
+      lfo2_rate: 0.28,
+      lfo2_target: 'table2',
+      osc1_bank: 'spectral',
+      osc2_bank: 'liquid',
+      osc2_mode: 'wavetable',
+      release: 1.5
+    }
+  },
+  {
+    name: 'Pixel Pipe',
+    params: {
+      ...scanner,
+      fx_crush: 0.45,
+      lfo1_rate: 3,
+      osc1_amount: 0.74,
+      osc1_bank: 'basic',
+      osc1_warp: 'bend',
+      release: 0.045
+    }
+  },
+  {
+    name: 'Rain Harp',
+    params: {
+      ...scanner,
+      decay: 0.39,
+      fx_delay_mix: 0.15,
+      osc1_bank: 'liquid',
+      osc2_octave: 1,
+      release: 0.44,
+      sustain: 0.05
+    }
+  },
+  {
+    name: 'Whale Song',
+    params: {
+      ...scanner,
+      filter_cutoff: 2800,
+      lfo1_rate: 0.53,
+      osc1_bank: 'vocal',
+      osc2_level: 0.35,
+      osc2_octave: -1
+    }
+  },
+  {
+    name: 'Snap Bass',
+    params: {
+      ...solo,
+      env1_decay: 0.13,
+      filter_cutoff: 520,
+      formant_mix: 0,
+      level: 0.35,
+      routes: [
+        { amount: 0.67, bypass: false, source: 'env1', target: 'filter' },
+        { amount: 0.45, bypass: false, source: 'velocity', target: 'drive' }
+      ],
+      sub_level: 0.3
+    }
+  },
+  {
+    name: 'Steam Keys',
+    params: {
+      ...solo,
+      env1_decay: 0.09,
+      formant_mix: 0,
+      level: 0.68,
+      osc1_wave: 'triangle',
+      release: 0.38,
+      routes: [
+        { amount: 0.18, bypass: false, source: 'env1', target: 'noise' },
+        { amount: -0.24, bypass: false, source: 'velocity', target: 'filter' }
+      ]
+    }
+  },
+  {
+    name: 'Elastic Lead',
+    params: {
+      ...solo,
+      env1_decay: 0.075,
+      formant_mix: 0,
+      osc2_octave: 1,
+      routes: [
+        { amount: -0.04, bypass: false, source: 'env1', target: 'pitch' },
+        { amount: 0.65, bypass: false, source: 'env2', target: 'mix' }
+      ]
+    }
+  },
+  {
+    name: 'Bloom Pad',
+    params: {
+      ...section,
+      attack: 0.32,
+      env2_attack: 1.2,
+      release: 0.89,
+      routes: [
+        { amount: 0.88, bypass: false, source: 'env2', target: 'spread' },
+        { amount: 0.44, bypass: false, source: 'env2', target: 'filter' }
+      ],
+      unison_width: 0.08
+    }
+  },
+  {
+    name: 'Chopper Brass',
+    params: {
+      ...section,
+      level: 0.6,
+      lfo1_depth: 0.45,
+      lfo1_note: '1/8',
+      lfo1_sync: true,
+      lfo1_target: 'amp',
+      routes: [
+        { amount: 0.36, bypass: false, source: 'lfo1', target: 'filter' },
+        { amount: 0.43, bypass: false, source: 'env1', target: 'drive' }
+      ]
+    }
+  },
+  {
+    name: 'Tension Bell',
+    params: {
+      ...scanner,
+      decay: 0.69,
+      lfo1_depth: 0,
+      osc1_bank: 'bell',
+      osc1_warp: 'bend',
+      release: 0.68,
+      routes: [
+        { amount: 0.63, bypass: false, source: 'env1', target: 'warp1' },
+        { amount: -0.4, bypass: false, source: 'env2', target: 'table1' }
+      ],
+      sustain: 0.08
+    }
+  },
+  {
+    name: 'Pressure Wave',
+    params: {
+      ...scanner,
+      filter_cutoff: 1450,
+      lfo1_depth: 0,
+      osc1_bank: 'growl',
+      osc1_warp: 'asymmetric',
+      routes: [
+        { amount: 0.76, bypass: false, source: 'velocity', target: 'warp1' },
+        { amount: 0.48, bypass: false, source: 'env1', target: 'table1' }
+      ]
+    }
+  },
+  {
+    name: 'Reverse Halo',
+    params: {
+      ...scanner,
+      attack: 0.38,
+      env2_attack: 1.3,
+      fx_reverb_mix: 0.18,
+      osc1_bank: 'string',
+      osc2_wave: 'sawtooth',
+      release: 0.73,
+      routes: [
+        { amount: -0.68, bypass: false, source: 'env2', target: 'mix' },
+        { amount: 0.32, bypass: false, source: 'env2', target: 'gain' }
+      ]
     }
   }
 ]
