@@ -44,6 +44,237 @@ export interface LoopSpec {
 
 export const LOOP_SPECS: LoopSpec[] = [
   {
+    genre: 'Ambient',
+    instrument: 'Choir',
+    name: 'Stone Arches',
+    score: 'G3+D4 - - - - - - - - - - - - - - - | A3+C4 - - - - - - - - - - - . . . .',
+    sound: 'Chapel Hum'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Choir',
+    name: 'High Windows',
+    score: 'D4+F#4 - - - - - - - E4+A4 - - - - - - - | D4+B4 - - - - - - - - - D4+A4 - - - - -',
+    sound: 'Silver Choir'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Choir',
+    name: 'Vaulted Fifths',
+    score: 'C3+G3 - - - - - - - - - - - - - - - | Bb2+F3 - - - - - - - C3+G3 - - - - - - -',
+    sound: 'Low Mass'
+  },
+  {
+    genre: 'Trance',
+    instrument: 'Choir',
+    name: 'Turning Vowels',
+    score: 'A3+E4 - - - - - - - - - - - - - - - | F3+C4 - - - - - - - - - - - - - - -',
+    sound: 'Vowel Tide'
+  },
+  {
+    genre: 'Funk',
+    instrument: 'Vocal',
+    name: 'Offbeat Answers',
+    score: 'C4 - . (Eb4) G4 - - . . F4 - Eb4 C4 - - .',
+    sound: 'Scat Keys'
+  },
+  {
+    genre: 'Synthwave',
+    instrument: 'Vocal',
+    name: 'Rooftop Call',
+    score: 'A3~ - - - E4 - - - - - D4~ - B3 - - -',
+    sound: 'Siren Call'
+  },
+  {
+    genre: 'UK Garage',
+    instrument: 'Bass',
+    name: 'Bubble Skip',
+    score: 'G2 - - . . D3 - (G2) . . F3 - G2 - - .',
+    sound: 'Bubble Bass'
+  },
+  {
+    genre: 'Dubstep',
+    instrument: 'Bass',
+    name: 'Clamped Down',
+    score: 'F2 - - - - - . . F2 - Ab2 - C3 - - .',
+    sound: 'Jawbreaker'
+  },
+  {
+    genre: 'Electro',
+    instrument: 'Lead',
+    name: 'Signal Reply',
+    score: 'E4 - - G4 A4 - - - . . (G4) - B4 - - -',
+    sound: 'Talkbox Lead'
+  },
+  {
+    genre: 'Disco',
+    instrument: 'Chords',
+    name: 'Balcony Hits',
+    score: '. . D4+F4+A4 - - . . C4+E4+G4 - . . . A3+D4+F4 - - .',
+    sound: 'Festival Brass'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Pad',
+    name: 'Open Meadow',
+    score: 'C3+G3 - - - - - - - - - - - - - - - | E3+B3 - - - - - - - - - - - - - - -',
+    sound: 'Velvet Fifths'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Lead',
+    name: 'Paper March',
+    score: 'Bb3 - - C4 D4 - - - F4 - D4 - C4 - - -',
+    sound: 'Parade Reeds'
+  },
+  {
+    genre: 'Trance',
+    instrument: 'Lead',
+    name: 'Summit Run',
+    score: 'A4 - - E4 - - B4 - A4 - . C5 - - B4 -',
+    sound: 'Wide Saw'
+  },
+  {
+    genre: 'Electro',
+    instrument: 'Bass',
+    name: 'Stack Shuffle',
+    score: 'C2 - - - . . C3 - Bb2 - - G2 C2 - - -',
+    sound: 'Stack Bass'
+  },
+  {
+    genre: 'House',
+    instrument: 'Chords',
+    name: 'Sunday Lift',
+    score: '. . F3+A3+E4 - - - . . . . G3+B3+D4 - - - . .',
+    sound: 'Glass Organ'
+  },
+  {
+    genre: 'Latin',
+    instrument: 'Arp',
+    name: 'Courtyard Steps',
+    score: 'D4 - A4 - F4 - (E4) - D4 - - A3 C4 - E4 -',
+    sound: 'Plectrum Ensemble'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Strings',
+    name: 'Last Frame',
+    score: 'D3+A3 - - - - - - - - - - - - - - - | D3+Bb3 - - - - - - - - - - - - - - -',
+    sound: 'Slow Cinema'
+  },
+  {
+    genre: 'Techno',
+    instrument: 'Arp',
+    name: 'Coil Steps',
+    score: 'E3 - B3 - G4 - E4 - B3 - G4 - (D4) - A3 -',
+    sound: 'Copper Wire'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Lead',
+    name: 'Coral Passage',
+    score: 'F4 - - - - - - - G4 - - - C5 - - - | A4 - - - - - - - - - - - . . . .',
+    sound: 'Reef Flute'
+  },
+  {
+    genre: 'Dubstep',
+    instrument: 'Bass',
+    name: 'Tar Pit',
+    score: 'D2 - - - - - - - F2 - - . C2 - - -',
+    sound: 'Oil Slick'
+  },
+  {
+    genre: 'Lo-fi',
+    instrument: 'Chords',
+    name: 'Porch Tape',
+    score: 'E3+G3+D4 - - - - - - . A3+C4+G4 - - - - - - -',
+    sound: 'Sun Bleach'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Pad',
+    name: 'Polar Night',
+    score: 'B2+F#3+C#4 - - - - - - - - - - - - - - - | A2+E3+B3 - - - - - - - - - - - - - - -',
+    sound: 'Aurora Veil'
+  },
+  {
+    genre: 'Chiptune',
+    instrument: 'Lead',
+    name: 'Pipe Puzzle',
+    score: 'G4 - D5 - . B4 - G4 A4 - - - D4 - - -',
+    sound: 'Pixel Pipe'
+  },
+  {
+    genre: 'Pop',
+    instrument: 'Arp',
+    name: 'Roof Drops',
+    score: 'C4 - - G4 - - D5 - E5 - - G4 - - B4 -',
+    sound: 'Rain Harp'
+  },
+  {
+    genre: 'Drum & Bass',
+    instrument: 'Bass',
+    name: 'Deep Channel',
+    score: 'A2 - - - - - - - - - C3 - G2 - - - | E2 - - - - - - - - - - - . . . .',
+    sound: 'Whale Song'
+  },
+  {
+    genre: 'Funk',
+    instrument: 'Bass',
+    name: 'Thumb Accents',
+    score: 'E2 - - (E3) . . G2 - (A2) - B2 - E3 - - .',
+    sound: 'Snap Bass'
+  },
+  {
+    genre: 'Lo-fi',
+    instrument: 'Chords',
+    name: 'Steam Puffs',
+    score: 'A3+C4+G4 - - - . . (E3+G3+B3) - D3+F3+C4 - - - - - . .',
+    sound: 'Steam Keys'
+  },
+  {
+    genre: 'Electro',
+    instrument: 'Lead',
+    name: 'Spring Return',
+    score: 'D4 - - F4 A4 - - - - - (F4) - E4 - - -',
+    sound: 'Elastic Lead'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Pad',
+    name: 'Opening Sky',
+    score: 'E3+B3 - - - - - - - - - - - - - - - | G3+D4 - - - - - - - - - - - - - - -',
+    sound: 'Bloom Pad'
+  },
+  {
+    genre: 'Trance',
+    instrument: 'Chords',
+    name: 'Gate Runner',
+    score: 'A3+C4 - - - - - - - G3+B3 - - - - - - -',
+    sound: 'Chopper Brass'
+  },
+  {
+    genre: 'Ambient',
+    instrument: 'Arp',
+    name: 'Clock Tower',
+    score: 'B3 - - - F#4 - - - D5 - - - - - - - | A4 - - - - - D4 - F#4 - - - - - - -',
+    sound: 'Tension Bell'
+  },
+  {
+    genre: 'Techno',
+    instrument: 'Bass',
+    name: 'Push Pull',
+    score: 'A2 - - (A2) - - C3 - (E2) - . . A2 - - -',
+    sound: 'Pressure Wave'
+  },
+  {
+    genre: 'Synthwave',
+    instrument: 'Pad',
+    name: 'Moonrise',
+    score: 'F3+C4 - - - - - - - - - - - - - - - | G3+D4 - - - - - - - - - - - . . . .',
+    sound: 'Reverse Halo'
+  },
+  {
     genre: 'Trance',
     instrument: 'Pad',
     name: 'Prism Tide',

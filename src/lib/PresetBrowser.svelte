@@ -128,7 +128,8 @@
         reply.params,
         bpm,
         previewLoop,
-        item.instrument.includes('Bass') ? 48 : 60
+        item.instrument.includes('Bass') ? 48 : 60,
+        item.source === 'Factory' ? item.name : undefined
       )
       player = createPlayer(created, 'preset-preview:', loop, transport)
       player.start('now')
@@ -208,7 +209,8 @@
           Preset Browser
         </h2>
         <p id="preset-browser-description" class="mt-1 text-xs text-zinc-500">
-          Preview {previewLoop ? 'the selected loop' : 'an example note'} with the base sound. Load into
+          Preview {previewLoop ? 'the selected loop' : 'a demo loop or example note'} with the base sound.
+          Load into
           {target}.
         </p>
       </div>

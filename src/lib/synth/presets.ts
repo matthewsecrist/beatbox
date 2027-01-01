@@ -1,5 +1,6 @@
 import type { Loop, PresetSummary, SynthParams } from '../types.js'
 
+import { LIBRARY, libraryLoop } from '../library.js'
 import { LOOP_SPECS } from '../library_items.js'
 import { FACTORY_PRESETS } from './factory_presets.js'
 import { loopFromNotes } from './notes.js'
@@ -66,13 +67,18 @@ export function presetLabels(item: PresetItem, key: PresetFacet): string[] {
 }
 
 // Keep a selected loop's notes, velocities and recorded tempo, but audition only
-// the new preset's sound (its words are left out, or the voice would hide it). With no selected loop, play a two-beat example note.
+// the new preset's sound (its words are left out, or the voice would hide it). Factory demos precede the single-note fallback.
 export function presetPreviewLoop(
   params: Partial<SynthParams>,
   bpm: number,
   selected: Loop | null,
-  midi: number
+  midi: number,
+  factoryName?: string
 ): Loop {
+  if (!selected && factoryName) {
+    const demo = LIBRARY.find((item) => item.type === 'Loop' && item.sound === factoryName)
+    if (demo?.type === 'Loop') return libraryLoop({ ...demo, params }, 0, bpm)
+  }
   // Vocoder previews need words to demonstrate the carrier. Keep any
   // existing lyric assignments, or supply a two-syllable audition.
   if (params.vocoder_mix) {
