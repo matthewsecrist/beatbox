@@ -52,6 +52,17 @@ test('preset previews keep the selected score and timing without inheriting or c
   })
 })
 
+test('empty pads and pads with only note-offs use the same examples as no selection', () => {
+  const pad: Loop = { bpm: 90, events: [], length: 4, params: {}, slot: 2 }
+  for (const name of ['Chapel Hum', undefined]) {
+    const example = presetPreviewLoop({}, 120, null, 60, name)
+    expect(example.events.some((event) => event.on)).toBe(true)
+    expect(presetPreviewLoop({}, 120, pad, 60, name)).toEqual(example)
+    const released = { ...pad, events: [{ midi: 60, on: false as const, t: 1 }] }
+    expect(presetPreviewLoop({}, 120, released, 60, name)).toEqual(example)
+  }
+})
+
 test('vocoder previews supply speech and preserve existing lyric pads', () => {
   const params = { vocoder_mix: 0.8 }
   const loop = presetPreviewLoop(params, 120, null, 48)

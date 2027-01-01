@@ -49,6 +49,10 @@ export function filterPresets(
   })
 }
 
+export function hasPreviewNotes(loop: Loop | null): boolean {
+  return loop?.events.some((event) => event.on) ?? false
+}
+
 export function presetItems(saved: PresetSummary[]): PresetItem[] {
   return [
     ...factory,
@@ -71,10 +75,11 @@ export function presetLabels(item: PresetItem, key: PresetFacet): string[] {
 export function presetPreviewLoop(
   params: Partial<SynthParams>,
   bpm: number,
-  selected: Loop | null,
+  pad: Loop | null,
   midi: number,
   factoryName?: string
 ): Loop {
+  const selected = hasPreviewNotes(pad) ? pad : null
   if (!selected && factoryName) {
     const demo = LIBRARY.find((item) => item.type === 'Loop' && item.sound === factoryName)
     if (demo?.type === 'Loop') return libraryLoop({ ...demo, params }, 0, bpm)
