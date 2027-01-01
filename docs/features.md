@@ -77,8 +77,7 @@ your song, shared links, tempo and pad count unchanged.
 **Song settings** opens the song's [time signature](#time-signature) and effects:
 delay, reverb, sends, bitcrusher, sidechain and compressor. Under it, **Tracks** lists the synth (with a row per loop pad) and the drums,
 next to the arrangement: a column per section. Pick
-a track's name to open it in the editor below it: the synth's **Pads, Osc, Filter,
-Amp, Mod, Drive & Glide**, **FX**, **Mix** and **Voice** tabs, the drums' **Steps**, **Kit** and **Mix** tabs. The keyboard bar (octave, Chord/Arp
+a track's name to open it in the editor below it: the synth's **Sound**, **Pads**, **Mix** and **Voice** tabs, the drums' **Steps**, **Kit** and **Mix** tabs. The keyboard bar (octave, Chord/Arp
 and the keys) stays at the bottom whichever track is open.
 
 On a phone the song bar folds into two rows (Loops, Song settings, New and Open become
@@ -171,11 +170,11 @@ into a note played while the last is still held (hold one key, press the next:
 the 303 slide Acid Bass uses), **Always** into every note. Chords don't slide
 within themselves, and the keyboard, the arpeggiator (which lets go of each note
 before the next, so it slides only on **Always**) and each loop pad glide
-separately. The **Pitch Envelope** (on the Osc tab) bends each note in from its
+separately. The **Pitch Envelope** (in Advanced → Source) bends each note in from its
 **Amount** away (up to ±48 semitones; negative starts below, 0 is off) onto its
 pitch over its **Decay**, on top of glide and vibrato: a small, fast drop punches
 up an 808 (Dirty 808), a big one makes a laser (Laser) or a zap (Zap). **Sub &
-Noise** (also on the Osc tab) mix two more sources in before the drive: **Sub**,
+Noise** (also in Advanced → Source) mix two more sources in before the drive: **Sub**,
 a sine an octave below Osc 1 that follows its pitch, detune, glide, vibrato and
 pitch envelope, for weight under a bass (Reese Bass, Hollow Bass, Sub Pluck Bass,
 Garage Bass, Moog Bass); and **Noise**, white noise for breath (Flute, Breathy
@@ -194,13 +193,26 @@ an example note. The preset's own effects are included, without changing the
 song or applying song effects, mute, Chord or Arp. Previewing another sound,
 pressing Stop or closing the modal stops it.
 **Load** applies the sound to the keyboard, or to the pad whose piano roll is
-open, as one undo step. The oscillator (with sub, noise and the pitch envelope), filter,
-envelope (**Amp**), LFO (**Mod**), drive and glide controls, and the sound's own effects (**FX**), each have a tab in the
-synth editor.
+open, as one undo step. Switch between **Simple** and **Advanced** under **Sound** at any time.
+Both views edit the same sound. The device remembers the view and the stars
+you give presets in the browser. Use **Favorites** to filter the list.
+
+**Simple** adapts to the current instrument. Try changing the playing style of
+Solo Cello, moving between vowel sounds on Talking Bass, or moving Shape on
+a wavetable. **Variation** gently changes a few settings in one undo step.
+**Reset preset** restores the last loaded or saved sound while editing that target.
+With no preset selected, **Reset** restores the default sound.
+
+**Advanced** groups oscillators, strings and pitch under **Source**, filtering,
+vowels and the volume envelope under **Tone**, and LFOs and routing under
+**Modulation**. **Effects** contains drive, glide, chorus, bitcrusher, delay
+and reverb. The filter plot shows the base response before modulation.
+Drag A, D and R horizontally and S vertically on the envelope, or use the
+arrow keys. Each time control has its own scale.
 
 ### Plucked string
 
-**Sound** on the **Osc** tab switches to a sample-free vibrating-string
+**Sound** in **Advanced → Source** switches to a sample-free vibrating-string
 source instead of the oscillators, sub and noise. **Brightness** goes from soft
 and rounded to crisp and twangy; **Ring time** (0.1–10 s) sets its natural decay
 while a note is held. Use a short **Amp Attack** and high **Sustain** for a clear
@@ -455,7 +467,7 @@ for the metallic jet-plane sweep. Loop Browser previews play through the same ef
 
 ### Synth FX
 
-**FX** (the synth's own effects, part of its sound like Drive, so presets and loop
+**Effects** (the synth's own effects, part of its sound like Drive, so presets and loop
 pads keep their own): a **Chorus** (the same as the song's, chorus or flanger,
 with its own **Rate**, **Depth** and **Mix**), a **Bitcrusher** (off, or 12-bit
 down to 2-bit; bit depth only for now: no sample-rate reduction), a **Delay** (a

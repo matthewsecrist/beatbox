@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Play, Search, Square, X } from '@lucide/svelte'
+  import { Play, Search, Square, Star, X } from '@lucide/svelte'
   import { onMount } from 'svelte'
   import { SvelteMap } from 'svelte/reactivity'
 
@@ -29,20 +29,24 @@
   import { transport } from './transport.js'
 
   let {
+    favorites,
     loadPreset,
     onclose,
     onload,
     presets,
     previewLoop,
     selectedId,
+    star,
     target
   }: {
+    favorites: string[]
     loadPreset: (id: string) => Promise<LoadPresetReply>
     onclose: () => void
     onload: (id: string, name: string, params: Partial<SynthParams>) => void
     presets: PresetSummary[]
     previewLoop: Loop | null
     selectedId: string
+    star: (key: string) => void
     target: string
   } = $props()
 
@@ -51,8 +55,18 @@
   let status = $state('')
   const picked = new SvelteMap<PresetFacet, string[]>()
   const items = $derived(presetItems(presets))
-  const results = $derived(filterPresets(items, query, Object.fromEntries(picked)))
-  const filtering = $derived(query !== '' || [...picked.values()].some((labels) => labels.length))
+  let starsOnly = $state(false)
+  function starKey(item: PresetItem) {
+    return item.source === 'Factory' ? 'factory:' + item.name : 'saved:' + item.id
+  }
+  const results = $derived(
+    filterPresets(items, query, Object.fromEntries(picked)).filter(
+      (item) => !starsOnly || favorites.includes(starKey(item))
+    )
+  )
+  const filtering = $derived(
+    starsOnly || query !== '' || [...picked.values()].some((labels) => labels.length)
+  )
   const facets = $derived(
     PRESET_FACETS.map((facet) => {
       const counts: Record<string, number> = {}
@@ -226,6 +240,13 @@
             class="w-full rounded-md border border-zinc-700 bg-zinc-900 py-1.5 pr-2 pl-8 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400 focus:outline-none"
           />
         </label>
+        <button
+          type="button"
+          id="preset-favorites"
+          aria-pressed={starsOnly}
+          class="flex min-h-10 items-center gap-2 rounded-lg border border-zinc-700 px-3 text-sm text-amber-300 aria-pressed:bg-amber-400/15"
+          onclick={() => (starsOnly = !starsOnly)}><Star size={16} /> Favorites</button
+        >
         {#each facets as facet (facet.key)}
           <fieldset class="space-y-1">
             <legend class={heading}>{facet.label}</legend>
@@ -259,6 +280,7 @@
               onclick={() => {
                 query = ''
                 picked.clear()
+                starsOnly = false
               }}
               class="rounded px-1.5 py-0.5 text-amber-400 hover:bg-zinc-900">Clear filters</button
             >
@@ -268,10 +290,19 @@
         <ul id="preset-results" class="min-h-0 flex-1 space-y-1.5 overflow-y-auto px-4 pb-4">
           {#each results as item (item.id)}
             {@const playing = previewing === item.id}
+            {@const saved = favorites.includes(starKey(item))}
             <li
               data-preset-id={item.id}
               class="flex items-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900/80 px-2 py-1.5"
             >
+              <button
+                type="button"
+                aria-pressed={saved}
+                aria-label={'Favorite ' + item.name}
+                class="grid size-10 shrink-0 place-items-center rounded-md text-zinc-400 aria-pressed:text-amber-300"
+                onclick={() => star(starKey(item))}
+                ><Star size={17} fill={saved ? 'currentColor' : 'none'} /></button
+              >
               <button
                 type="button"
                 aria-pressed={playing}

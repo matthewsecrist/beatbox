@@ -403,7 +403,7 @@ export const LESSONS: Lesson[] = [
     summary: 'Waveforms, filters and envelopes: why some sounds are bright, dark, short or long.',
     title: 'Sound and timbre',
     tryIt:
-      'Open the synth’s Osc, Filter and Amp tabs and try the same controls. Or press Browse presets… to hear what a fully designed sound can do.'
+      'Open Sound → Advanced and explore Source and Tone and try the same controls. Or press Browse presets… to hear what a fully designed sound can do.'
   },
   {
     blocks: [
@@ -648,7 +648,7 @@ export const LESSONS: Lesson[] = [
       {
         body: [
           'Effects change a sound after it’s made, a bit like filters on a photo. A plain synth can sound like it’s in a cathedral, an echoing canyon or an old game console, just by adding effects.',
-          'Each synth sound has its own effects on the FX tab, and the whole song shares some more in Song settings.'
+          'Each synth sound has its own effects under Sound → Advanced → Effects, and the whole song shares some more in Song settings.'
         ],
         heading: 'What are effects?',
         kind: 'text'
@@ -714,7 +714,7 @@ export const LESSONS: Lesson[] = [
       'Reverb, echo, chorus, drive and bitcrusher: what each one does, and how not to overdo it.',
     title: 'Effects',
     tryIt:
-      'Open the synth’s FX tab and add a little echo and reverb to your lead. Then open Song settings and turn up the reverb send on the drums just a touch.'
+      'Open Sound → Advanced → Effects and add a little echo and reverb to your lead. Then open Song settings and turn up the reverb send on the drums just a touch.'
   },
   {
     blocks: [
